@@ -1,5 +1,12 @@
 # Changelog
 
+## a1.9a - 1 Dec 2026
+Name change: the studio is now **TranscriptuS: Verum Simulacrum** (asked: push the TranscriptuS name everywhere it can go).
+- Browser tab, document titles and the vault's project name now say TranscriptuS: Verum Simulacrum; version a1.9a.
+- Phone share sheet for the vault backup says "TranscriptuS vault".
+- readme brought up to date (was still a1.6 / Push&Pull): new name, per-essay songs, lyrics and art from a1.9.
+- Not touched (on purpose): the saved vault key, so all writing stays put; the Holographic export names (Holographic HTML / PDF, "Holographic Edition"); the repo name, so the Pages link stays the same; everything else.
+
 ## a1.9 - 26 Nov 2026
 Each essay its own song, art and link (asked: a new essay kept showing the 22hrs song, lyrics and reel link).
 - Player: shows the active essay's song. A new essay says "No song yet"; Load MP3 names the song after the file. Switching essays stops the other essay's MP3.

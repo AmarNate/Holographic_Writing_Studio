@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+const R=[]; const ok=(n,c,x='')=>R.push((c?'PASS ':'FAIL ')+n+(x?' — '+x:''));
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const ctx = await browser.newContext({ viewport: { width: 1904, height: 901 } });
+const page = await ctx.newPage(); const errs=[];
+page.on('pageerror', e=>errs.push(e.message));
+const url=new URL('../index.html', import.meta.url).href;
+await page.goto(url); await page.waitForTimeout(1500);
+const t=await page.title(); ok('tab title has new name', t.includes('TranscriptuS: Verum Simulacrum a1.9a'), t);
+const key=await page.evaluate(()=>Object.keys(localStorage)); ok('vault key unchanged', key.includes('nate_writing_studio_vault_v1'), key.join(','));
+// write a marker into the vault and reload
+await page.evaluate(()=>{const k='nate_writing_studio_vault_v1';const v=JSON.parse(localStorage.getItem(k));v.__probe='keep-me';localStorage.setItem(k,JSON.stringify(v));});
+await page.reload(); await page.waitForTimeout(1200);
+const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('nate_writing_studio_vault_v1')||'{}'));
+ok('vault survives reload', JSON.stringify(kept).length>1000, 'size '+JSON.stringify(kept).length);
+const html=await page.content();
+ok('Holographic export names kept', /Holographic HTML|Holographic Edition|Holographic PDF/.test(html));
+ok('no old name in page', !/Holographic Studio a1|Custom Writing Studio|Writing Studio vault/.test(html));
+ok('zero page errors', errs.length===0, errs.join(' | '));
+await page.screenshot({path:'/tmp/tchk/a19a_window.png'});
+console.log(R.join('\n')); await browser.close();
