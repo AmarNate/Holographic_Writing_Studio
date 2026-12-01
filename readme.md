@@ -1,4 +1,6 @@
-# The Push&Pull — Holographic Writing Studio (`a1.6`)
+# TranscriptuS: Verum Simulacrum (`a1.9a`)
+
+*Formerly the Push&Pull / Holographic Writing Studio. Designed and directed by Nate; built by Claude.*
 
 A zero-dependency, single-file holographic writing environment built for crafting multi-chamber personal essays and audio-synced reviews—created around **_The Push&Pull, Glitches, and the Shrouded Guardian_** by **Nate** ([@IZ.NENAD.AN](https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==)).
 
@@ -12,7 +14,7 @@ A zero-dependency, single-file holographic writing environment built for craftin
   - Dedicated **Cover & Title** chamber (`0. Cover & Title`) with customizable hero artwork, external reel links, and an interactive Table of Contents.
   - Structured chapters and sub-chambers with latched formatting relays (**Bold**, **Italic**, **Blockquote**, **Serif / Sans / Mono**), **Typewriter Flow**, **Echo Check**, and per-chamber **Unsaid Pockets**.
   - Separate **Piece** switcher and **+ New** piece creator backed by browser `localStorage`.
-- **KAIA — 22hrs Audio Dome:** Local MP3 loader with live timecode scrubbing, synced lyric sheet, and one-click timestamp cue chips (`Ctrl+Shift+K`) stamped straight into your draft.
+- **Per-Essay Audio Dome:** Each essay carries its own song, lyrics, cover art and link. Local MP3 loader with live timecode scrubbing, a synced lyric sheet you can paste and tap-to-time, and one-click timestamp cue chips (`Ctrl+Shift+K`) stamped straight into your draft. (KAIA — 22hrs keeps its own.)
 - **Rich Media & Multi-Format Export:**
   - Drag-and-drop, clipboard paste, or `+Pic` insertion for visual frames with saved caption presets and width toggles (`100%` / `72%` / `48%`).
   - Export to **Standalone Holographic HTML** (with an interactive left-rail TOC and page-by-page navigation), **Holographic Print PDF**, **Markdown (`.md`)**, or full **Vault Backup (`.json`)**.
@@ -41,7 +43,7 @@ Then visit `http://localhost:8080`.
 1. Push `index.html`, `README.md`, `.gitignore`, and `LICENSE` to your GitHub repository.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `main` (and `/ (root)`), and click **Save**.
-4. Your studio will go live at `https://<your-username>.github.io/<repo-name>/`.
+4. TranscriptuS will go live at `https://<your-username>.github.io/<repo-name>/`.
 
 ---
 
