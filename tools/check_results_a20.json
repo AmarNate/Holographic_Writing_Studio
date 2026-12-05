@@ -1,0 +1,392 @@
+[
+ {
+  "check": "version is the build's own (a2.0)",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.0"
+ },
+ {
+  "check": "vault key unchanged",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "calm: no work at rest",
+  "result": "PASS",
+  "note": "0.0 s per 2.5 s"
+ },
+ {
+  "check": "calm: no animations running at rest",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "light: 22hrs takes its colours from its art",
+  "result": "PASS",
+  "note": "#553dff"
+ },
+ {
+  "check": "surface shows the essay's art",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "selection: the floating bar opens",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "floating bar never covers the selected words",
+  "result": "PASS",
+  "note": "{'open': True, 'b': [710, 354, 1104.828125, 396], 'r': [856.578125, 405.90625, 957.890625, 426.90625], 'w': 1904, 'h': 901}"
+ },
+ {
+  "check": "floating bar stays inside the window",
+  "result": "PASS",
+  "note": "[710, 354, 1104.828125, 396]"
+ },
+ {
+  "check": "highlight: the words wear colour 2",
+  "result": "PASS",
+  "note": "['leaving a gap']"
+ },
+ {
+  "check": "highlight is saved",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Undo takes the highlight back",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Redo brings it back",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the same colour again takes it off",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "lit words: the words carry light",
+  "result": "PASS",
+  "note": "['never a trick']"
+ },
+ {
+  "check": "lit words have a bloom (a glow around a readable core)",
+  "result": "PASS",
+  "note": "color(srgb 1 0.309804 0.639216 / 0.8) 0px 0px 6px,"
+ },
+ {
+  "check": "look: Loud",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "strike through",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a highlight across two paragraphs: one mark per paragraph, no broken blocks",
+  "result": "PASS",
+  "note": "[['had died.', False], ['It pulls', False]]"
+ },
+ {
+  "check": "(kit) the whole passage is selected for Clear",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "clear: every highlight, light, look and strike gone; the words stay",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "Insert seam: a break appears",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert motes: a break appears",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert fissure: a break appears",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert held breath",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert centred: the paragraph takes it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert dropcap: the paragraph takes it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert pull: the paragraph takes it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Insert pull-side: the paragraph takes it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Back to plain",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a picture arrives with Design and Caption style",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Design: plain -> framed plate",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Design cycles through full bleed, left, right, half",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Caption style: over the picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "picture design is saved",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "removing a picture asks first, then removes it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Studio opens",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Size L: the writing grows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Letters: Mono",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Typewriter on",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Mark repeated words switch moves",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Light: one colour of your choosing",
+  "result": "PASS",
+  "note": "#3daeff"
+ },
+ {
+  "check": "Light: back to the art",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Moves: with the song",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Highlight names: saved and shown on the bar",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Esc closes Studio and does not start Focus",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Take snapshot: one dated file",
+  "result": "PASS",
+  "note": "TranscriptuS_2026-12-05_2125.json"
+ },
+ {
+  "check": "the file is the whole studio (every essay, settings)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "footer says when",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the shelf keeps it",
+  "result": "PASS",
+  "note": "1"
+ },
+ {
+  "check": "Roll back: the studio is as it was",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian"
+ },
+ {
+  "check": "rolling back kept a snapshot of 'now' first",
+  "result": "PASS",
+  "note": "today 21:25 · 1 essay · 41 words · 5 KB · before roll back|today 21:25 · 1 essay · 41 words · 5 KB"
+ },
+ {
+  "check": "Load snapshot: the other device's studio opens",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Load snapshot also opens an a1.9 vault file",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a damaged snapshot changes nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the shelf keeps the last 12",
+  "result": "PASS",
+  "note": "12"
+ },
+ {
+  "check": "HTML edition carries the highlight and its style",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "every control inside the window at 1904x901",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "bookends never over the writing at 1904x901",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the desk line clears the margin at 1904x901",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "every control inside the window at 1729x927",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "bookends never over the writing at 1729x927",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the desk line clears the margin at 1729x927",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "calm again after all of it",
+  "result": "PASS",
+  "note": "0.001 s"
+ },
+ {
+  "check": "phone: every control inside the screen",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone: Tools holds the desk line and the dock",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone: the floating bar docks above the phone bar, inside the screen",
+  "result": "PASS",
+  "note": "[True, 8, 394, 808, 402, 874]"
+ },
+ {
+  "check": "(review 3) phone: Snapshots opens the shelf (Load snapshot reachable)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "(review 6) phone: the Tools sheet closes when a panel opens",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "(review 6) phone: Studio opens on top, Tools closed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone: zero page errors",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "(kit) 'foo bar' selected across the first highlight",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "(review 1) extending a highlight merges into one, saved, no error",
+  "result": "PASS",
+  "note": "['foo bar']"
+ },
+ {
+  "check": "(review 4) clearing part of a highlight keeps its line break",
+  "result": "PASS",
+  "note": "word<mark class=\"hl hl-1\"><br>next line</mark>"
+ },
+ {
+  "check": "(review 5) Undo while reading the full essay changes nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "(review 2) no shelf + no file = roll back does nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "(review minor) the bar never sits on the desk line",
+  "result": "PASS",
+  "note": "[303, 108]"
+ },
+ {
+  "check": "zero page errors",
+  "result": "PASS",
+  "note": ""
+ }
+]

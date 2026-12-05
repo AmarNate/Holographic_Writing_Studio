@@ -1,4 +1,4 @@
-# TranscriptuS: Verum Simulacrum (`a1.9a`)
+# TranscriptuS: Verum Simulacrum (`a2.0`)
 
 *Formerly the Push&Pull / Holographic Writing Studio. Designed and directed by Nate; built by Claude.*
 
@@ -47,6 +47,14 @@ Then visit `http://localhost:8080`.
 
 ---
 
+## The look (a2.0)
+
+You write from underneath the song: it sits at the top edge and its light, coloured by the essay's own cover art, falls onto the page. A hollow T opens each chamber and an S closes it. Nothing moves unless you do something. Rules in `DESIGN.md`.
+
+## Snapshots
+
+**Take snapshot** saves the whole studio (every essay, picture, song timing, Unsaid line and setting) as one dated file, `TranscriptuS_YYYY-MM-DD_HHMM.json`. Put it in any folder (iCloud, Drive) and **Load snapshot** on the other device. Each device keeps a shelf of the last 12; rolling back or loading always keeps a snapshot of now first.
+
 ## Data & Privacy Note
 
-All writing, custom skins, and embedded images are stored locally inside your browser's `localStorage`. Nothing is sent to a server. If you clear browser site data or switch devices, use **Export → Export Full Vault Backup (`.json`)** to back up your work.
+All writing, settings and pictures stay inside your browser (`localStorage`, plus an IndexedDB shelf for snapshots). Nothing is sent to a server, and nothing of yours is in this repository. Phone and computer don't share a browser, so a snapshot file is how the studio travels.

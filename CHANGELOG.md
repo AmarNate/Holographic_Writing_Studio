@@ -1,5 +1,68 @@
 # Changelog
 
+## a2.0 - 5 Dec 2026
+TranscriptuS gets its own look (asked: a look designed from what it is, settings that make sense, highlights and editing options, snapshots in place of the rough vault). Built from the sketch he said yes to ("YES YES YES"); rules in DESIGN.md.
+
+**The look: writing from underneath the song.**
+- The song lives at the top edge (art, play, the waterline scrubber, the line being sung); its light falls onto the page.
+- The light takes the colours of the essay's own cover art (22hrs glows its RGB blue-violet; an essay without art glows pink/teal; Studio can set one colour).
+- A hollow T opens each chamber and a hollow S closes it (the bookends he holds). Every chamber in the margin and every chamber title speaks with a lit colon (the transcript's speaker label).
+- Calm: nothing moves unless he does something. The a1.x sparks, grid, scanlines, arcs and pillars are retired.
+
+**Editing**
+- Select words and a floating bar appears above them: B, I, strike, quote, four highlight colours, Lit (the words carry light: a pale core with a bloom), Aa looks (Whisper, Loud, Machine, Spoken) and Clear. The same colour again takes a highlight off.
+- + Insert: breaks (Seam, Motes, Fissure), Held breath, Centred line, Drop cap, Pull line, Side light, Back to plain.
+- Pictures are designs: Design cycles plain > framed plate > full bleed > float left > float right > half (two side by side); Caption style cycles under > over the picture > beside. Removing a picture asks first.
+- Undo/Redo (buttons and Ctrl+Z / Ctrl+Y) is now the studio's own history, per chamber: it steps through typing, highlights, inserts and picture designs alike. (The browser's own undo broke after a chamber redrew, and its insertHTML turned highlights into styled spans at a paragraph's end, so it was replaced, not tuned.)
+- All of it travels into the HTML and PDF editions, in the essay's light.
+
+**Studio (settings that say what they change)**
+- The page: Letters (Serif / Sans / Mono), Size (S / M / L), Art strip.
+- While you write: Typewriter (was "Flow"), Mark repeated words (was "Echoes").
+- The light: from the art or a colour; Moves: Still, or breathing with the song (only while it plays).
+- Glitch the title; name the four highlight colours (the name shows on the bar).
+- The a1.x skins stay reachable as "Older skins"; picking one now colours the light.
+
+**Snapshots**
+- Take snapshot (footer and dock) saves the whole studio as one dated file, TranscriptuS_YYYY-MM-DD_HHMM.json: every essay, picture, song timing, Unsaid line and setting. On the iPhone it opens the share sheet (save to Files / iCloud / Drive).
+- Load snapshot opens one on the other device; it also opens a1.8/a1.9 vault files.
+- A shelf on each device keeps the last 12; Roll back and Load both keep a snapshot of "now" first, so nothing is lost either way. Damaged files change nothing.
+- The footer says when the last snapshot was taken. The old Send / Import vault buttons live on the shelf under "Older vault files".
+
+**Depth (his note on the sheets: "bring back depth", "make the background more deep, this one is really neutral")**
+- The field is deeper and carries the song's colours (violet from above, the second colour from below) instead of a neutral blue-grey; the vignette is stronger.
+- A floor lies far below the page on a real 3D stage, its lines in the light's two colours, receding toward a horizon at 40%; still motes sit at three distances (far and sharp, near and soft), kept faint over the page. Both are drawn once, never animated.
+- Every plate has depth again: grain in the face, the edge facing the song catching its light, an inner bezel and a real shadow (buttons, floating bar, Studio, Snapshots, lyrics, art strip); the surface casts its shadow onto the page; the margin is a recessed channel with a lit edge.
+
+**Words that changed:** "Load MP3" > "Load song"; "Change Cover Art" > "Change cover art"; "Table of Contents" > "Contents"; "VAULT HELD · N WORDS" > "N WORDS · N CHAMBERS"; "Unsaid & Stray Fragments" > "Unsaid"; modal titles shortened; "Armed", "Last Tether", "Craft & Hologram" gone.
+
+**Not touched:** the vault key and every essay's text; 22hrs (art, link, timed lyrics); song, lyrics and Tap to time; Edit map; pieces; caption presets; exports' own layout; Esc still enters Focus when nothing is open (it closes Studio, Snapshots, Insert and the bar first now).
+
+**Checks:** tools/check_a20.py 69 PASS / 0 FAIL; tools/check_a19b.py 25 PASS / 0 FAIL on a2.0 (the two spark lines became one: the retired canvas never draws); an a1.9 vault opened in a2.0: both essays, every chamber's text, Unsaid lines and the letter choice unchanged; at rest 0.000 s of work. **Needs his hands:** real MP3, the iPhone share sheet for snapshots, iCloud/Drive round trip phone to PC, how the light and the lit words feel on his screen.
+
+## a1.9b - 5 Dec 2026
+Calm when idle, plus the cold review's data-safety fixes (asked: the page never goes idle; first an independent review, then fix what it finds).
+
+What the test before touching showed: the spark canvas redrew 60 times a second forever, about 14% of the main thread with nobody touching the page (0.434 s of work per 3 s). That is why screenshots and text reads timed out.
+
+- Calm: the sparks drift only while you are here (typing, pointer, scroll, touch) and for 4 s after; then the loop stops, one still frame stays, and nothing runs. Also rests in Focus, in a hidden tab, and with reduced motion on. Measured at rest: 0.000 s per 3 s.
+- Saving: a save that fails (browser storage full) now shows a red "Not saved" line that stays until a save works again. Before, it failed in silence and writing could be lost.
+- Unreadable vault: if the saved vault can't be read, its raw text is copied to a side key (..._unreadable_<date>) before anything else writes.
+- Import: a damaged vault file changes nothing; if there's no room to keep the old vault, it asks first instead of saying "That file isn't a studio vault"; Undo Last Import warns that writing since the import goes.
+- Two tabs: when another tab saves, this tab takes that vault instead of writing its old copy over it.
+- The browser is asked to keep the studio's storage (no eviction when unused).
+- Pictures: pasted PNG screenshots are stored as WebP (keeps transparency, a fraction of the size), so the store fills far slower.
+- Word count: words at the end of one paragraph and the start of the next no longer fuse (totals, sentence stats and Echoes were short). Counting reads the text inertly: pictures don't load, nothing in the text can run.
+- Titles, subtitles, author, handle and cue text are shown as written everywhere (studio, full essay, HTML and PDF editions): "Why <3" no longer breaks the page and no title can run code.
+- Links: only web addresses; "instagram.com/x" becomes https://instagram.com/x; a "javascript:" link is refused.
+- Export file names keep letters like Ć, Š and Cyrillic (was "utanje.md").
+- Markdown export: no "> undefined" when an essay has no subtitle.
+- The play button turns back to play when the song ends or is paused from outside.
+- Bold/italic latch no longer re-formats a selection when the page gets focus.
+- Not touched (on purpose): the look, every control and label, the vault key, skins, exports' design. The redesign is its own build (a2.0) after the sketch.
+- Named, not fixed here (the redesign replaces these parts): Esc with nothing open enters Focus; Flow's scroll jitter; the art toggle on the cover; skin wells don't preview; custom skins don't travel in the vault; Markdown drops pictures and bold; saving still writes on every keystroke.
+- Checks: tools/check_a19b.py, 26 PASS / 0 FAIL (tools/check_results_a19b.json); every visible control pressed on a1.9a and a1.9b, 25 each, zero page errors on both.
+
 ## a1.9a - 1 Dec 2026
 Name change: the studio is now **TranscriptuS: Verum Simulacrum** (asked: push the TranscriptuS name everywhere it can go).
 - Browser tab, document titles and the vault's project name now say TranscriptuS: Verum Simulacrum; version a1.9a.
