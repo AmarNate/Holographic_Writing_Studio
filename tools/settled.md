@@ -1,0 +1,11 @@
+# Settled - TranscriptuS
+Every correction Nate gave, in his words, and what proves it still holds. Every pass re-runs the whole list.
+
+| Settled | Since | Proof |
+|---|---|---|
+| Name is exactly "TranscriptuS: Verum Simulacrum" (capital T and S, colon right after the S) | a1.9a | tab title check |
+| The vault key never changes (nate_writing_studio_vault_v1), so all writing stays put | a1.9a | check "vault key unchanged" |
+| Essays live in the browser, never in the repo (privacy by design) | a1.9a | .gitignore keeps vault backups and exports out |
+| Each essay has its own song, lyrics, art and link; 22hrs keeps its own | a1.9 | check_a19.py lines |
+| The page is calm when nobody touches it | a1.9b | check "idle: no work at rest" |
+| Getting his own writing out is never limited | brief, 5 Dec 2026 | export lines in the function check |

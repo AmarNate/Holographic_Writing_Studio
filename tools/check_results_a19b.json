@@ -1,0 +1,132 @@
+[
+ {
+  "check": "version shows as the build's own (a1.9b)",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a1.9b"
+ },
+ {
+  "check": "vault key unchanged",
+  "result": "PASS",
+  "note": "nate_writing_studio_vault_v1"
+ },
+ {
+  "check": "idle: no work at rest (main thread under 0.02 s per 3 s)",
+  "result": "PASS",
+  "note": "0.0 s (a1.9a measured 0.434 s)"
+ },
+ {
+  "check": "idle: the field holds one still frame (not empty, not moving)",
+  "result": "PASS",
+  "note": "106118"
+ },
+ {
+  "check": "touch the page: the sparks drift again",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "and rest again 4 s after the last touch",
+  "result": "PASS",
+  "note": "0.0 s"
+ },
+ {
+  "check": "word count: 4 words across paragraphs count as 4 (was 2)",
+  "result": "PASS",
+  "note": "4"
+ },
+ {
+  "check": "counting words never runs anything inside the text",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "full essay view shows the title as written",
+  "result": "PASS",
+  "note": "Q&A <b>bold</b> <img src=x onerror=\"wind"
+ },
+ {
+  "check": "a title can't run code",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "contents list shows 'Why <3 me' whole",
+  "result": "PASS",
+  "note": "1. Why <3 me|1. Why <3 me||2. The Felt|2. The Felt||◆ Exposure|◆ Exposure||◆ Int"
+ },
+ {
+  "check": "export: title escaped in the HTML edition",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a javascript: link is refused",
+  "result": "PASS",
+  "note": "https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ=="
+ },
+ {
+  "check": "a bare address becomes https://",
+  "result": "PASS",
+  "note": "https://instagram.com/nate"
+ },
+ {
+  "check": "the cover link points there",
+  "result": "PASS",
+  "note": "https://instagram.com/nate"
+ },
+ {
+  "check": "storage full: a 'Not saved' warning stays on screen",
+  "result": "PASS",
+  "note": "Not saved: this browser's storage is full. Your te"
+ },
+ {
+  "check": "save works again: the warning goes",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a pasted PNG is stored as WebP",
+  "result": "PASS",
+  "note": "data:image/webp;base64,U"
+ },
+ {
+  "check": "export file name keeps Ć and Š",
+  "result": "PASS",
+  "note": "Ćutanje-i-Šapat.md"
+ },
+ {
+  "check": "markdown has no '> undefined'",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "song ends: the button shows play again",
+  "result": "PASS",
+  "note": "▶"
+ },
+ {
+  "check": "tab one takes tab two's save",
+  "result": "PASS",
+  "note": "Written in tab two"
+ },
+ {
+  "check": "damaged vault file: nothing changed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "good vault file: imported, the old one kept for Undo",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "unreadable vault: its text is kept aside, untouched",
+  "result": "PASS",
+  "note": "['nate_writing_studio_vault_v1_unreadable_202612051930']"
+ },
+ {
+  "check": "zero page errors",
+  "result": "PASS",
+  "note": ""
+ }
+]

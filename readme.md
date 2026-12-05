@@ -1,4 +1,4 @@
-# TranscriptuS: Verum Simulacrum (`a1.9a`)
+# TranscriptuS: Verum Simulacrum (`a1.9b`)
 
 *Formerly the Push&Pull / Holographic Writing Studio. Designed and directed by Nate; built by Claude.*
 
