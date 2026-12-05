@@ -117,7 +117,7 @@
  {
   "check": "unreadable vault: its text is kept aside, untouched",
   "result": "PASS",
-  "note": "['nate_writing_studio_vault_v1_unreadable_202612052010']"
+  "note": "['nate_writing_studio_vault_v1_unreadable_202612052025']"
  },
  {
   "check": "zero page errors",

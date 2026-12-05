@@ -232,7 +232,7 @@
  {
   "check": "Take snapshot: one dated file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-05_2109.json"
+  "note": "TranscriptuS_2026-12-05_2125.json"
  },
  {
   "check": "the file is the whole studio (every essay, settings)",
@@ -257,7 +257,7 @@
  {
   "check": "rolling back kept a snapshot of 'now' first",
   "result": "PASS",
-  "note": "today 21:09 · 1 essay · 41 words · 5 KB · before roll back|today 21:09 · 1 essay · 41 words · 5 KB"
+  "note": "today 21:25 · 1 essay · 41 words · 5 KB · before roll back|today 21:25 · 1 essay · 41 words · 5 KB"
  },
  {
   "check": "Load snapshot: the other device's studio opens",

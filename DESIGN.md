@@ -11,7 +11,8 @@ These rules come from that picture, not from tradition. Where a rule and the pic
 3. **The light carries the art.** Light takes the properties of what it passes through, so the cone, the seam and every lamp take two colours sampled from the essay's own cover art (`--song1`, `--song2`). An essay without art falls back to the pink/teal pair. Studio can set one colour instead.
 4. **The bookends.** A hollow **T** stands at the head of the page and a hollow **S** at its foot. They are outlines (held, not filled) and catch a little of the light. They never sit over text.
 5. **The colon.** A transcript speaker label: every chamber in the margin and every chamber title ends in a lit colon. It's the only punctuation the UI draws in colour.
-6. **Calm.** Nothing moves unless he does something. The only optional motion is the light breathing while the song plays (Studio > The light > Moves). No loops at rest, ever.
+6. **Depth.** The field is deep and tinted by the song, never neutral. A floor lies far below the page where the light falls, and still motes sit at three distances. Every plate has a grained face, a light catch on the edge facing the surface, an inner bezel and a real shadow. Nothing in the depth moves.
+7. **Calm.** Nothing moves unless he does something. The only optional motion is the light breathing while the song plays (Studio > The light > Moves). No loops at rest, ever.
 
 ## Layout (PC, 1904x901 is the judging window)
 
@@ -30,8 +31,8 @@ The surface stays at the top, under the safe area, and the page fills the middle
 
 | Token | Value | Use |
 |---|---|---|
-| `--field` | `#070a12` | the room (blue-black, never grey-black, never flat: the cone lifts it) |
-| `--plate` | `#11152a` to `#0c1020` | panels and the floating bar (face gradient, real shadow) |
+| `--field` | `#03040a` | the room: deep, tinted by the song from above and below, never neutral |
+| `--plate` | `#1c2140` to `#0d1022` | panels, buttons, the floating bar (grain, light catch, bezel, real shadow) |
 | `--ink` | `#dfe3f2` | writing (cool pale, not white) |
 | `--ink-hi` | `#f3eaf6` | headings |
 | `--dim` | `#8d97b3` | secondary text (contrast at least 6:1 on the field) |

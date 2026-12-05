@@ -11,10 +11,11 @@
      The look: writing from underneath the song. Rules in DESIGN.md.
      ========================================================== */
   :root {
-    --field: #070a12;
-    --field-2: #0a0d18;
-    --plate-a: #151a2e;
-    --plate-b: #0c1020;
+    --field: #03040a;
+    --field-2: #070816;
+    --plate-a: #1c2140;
+    --plate-b: #0d1022;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
     --ink: #dfe3f2;
     --ink-hi: #f3eaf6;
     --dim: #9aa3bf;
@@ -47,7 +48,11 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    background: var(--field);
+    background:
+      radial-gradient(ellipse 90% 70% at 58% -8%, color-mix(in srgb, var(--song1) 9%, #0a0a22) 0%, transparent 62%),
+      radial-gradient(ellipse 70% 55% at 30% 108%, color-mix(in srgb, var(--song2) 7%, #050716) 0%, transparent 70%),
+      linear-gradient(#070818, var(--field) 55%);
+    background-color: var(--field);
     color: var(--ink);
     font-family: var(--font-sans);
     overflow: hidden;
@@ -68,12 +73,24 @@
   }
   .light-vignette {
     position: fixed; inset: 0; pointer-events: none; z-index: 1;
-    background: radial-gradient(ellipse 78% 88% at 55% 34%, transparent 58%, rgba(0,0,0,.42) 100%);
+    background: radial-gradient(ellipse 74% 84% at 56% 30%, transparent 52%, rgba(0,0,0,.62) 100%);
   }
   .light-grain {
     position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05; mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  /* depth: a floor far below the page, where the light falls; drawn once, never moves */
+  .depth-stage { position: fixed; left: var(--margin-w); right: 0; top: 0; bottom: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    perspective: 520px; perspective-origin: 50% 40%; }
+  .depth-floor {
+    position: absolute; left: -40vw; right: -40vw; bottom: -4vh; height: 130vh;
+    background:
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--song2) 34%, transparent) 0 1px, transparent 1px 84px),
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--song1) 30%, transparent) 0 1px, transparent 1px 64px);
+    transform: rotateX(78deg); transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.35) 40%, transparent 88%); mask-image: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.35) 40%, transparent 88%);
+  }
+  #depthMotes { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
   /* the light breathes only while the song plays, and only if he asked for it */
   @keyframes lightBreath { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
   html[data-motion="song"] body.song-playing .light-cone { animation: lightBreath 4.6s ease-in-out infinite; }
@@ -87,10 +104,10 @@
   .holo-mini-btn, .relay-switch, .holo-action-link, .t-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     height: 32px; padding: 0 12px; border-radius: 7px;
-    border: 1px solid var(--hair-2);
-    background: linear-gradient(#141a2c, #0d1120);
-    color: #c9cfe3; font: 500 12.5px/1 var(--font-sans); letter-spacing: .01em;
-    box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+    border: 1px solid #2f3658;
+    background: var(--grain), linear-gradient(#1d2340, #121630 55%, #0c0f22);
+    color: #d3d8ec; font: 500 12.5px/1 var(--font-sans); letter-spacing: .01em;
+    box-shadow: 0 4px 10px rgba(0,0,0,.6), 0 1px 2px rgba(0,0,0,.7), inset 0 1px 0 color-mix(in srgb, var(--song1) 18%, rgba(255,235,245,.10)), inset 0 0 0 1px rgba(0,0,0,.35);
     cursor: pointer; white-space: nowrap; text-decoration: none;
     transition: border-color .15s ease, color .15s ease, box-shadow .15s ease;
   }
@@ -98,13 +115,13 @@
     border-color: color-mix(in srgb, var(--song1) 55%, var(--hair-2)); color: var(--ink-hi);
   }
   .holo-mini-btn:active, .relay-switch:active, .holo-action-link:active, .t-btn:active {
-    box-shadow: inset 0 2px 6px rgba(0,0,0,.6); transform: translateY(1px);
+    box-shadow: inset 0 2px 7px rgba(0,0,0,.75), inset 0 0 0 1px rgba(0,0,0,.4); transform: translateY(1px);
   }
   .relay-switch.is-latched, .holo-mini-btn.is-on, .t-btn.is-on, #btnModeSingle.is-current, #btnModeFull.is-current {
     border-color: color-mix(in srgb, var(--song1) 70%, transparent) !important;
     color: #ffe1ef !important;
-    background: linear-gradient(color-mix(in srgb, var(--song1) 16%, #141a2c), #0d1120) !important;
-    box-shadow: 0 3px 8px rgba(0,0,0,.45), 0 0 12px color-mix(in srgb, var(--song1) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.05);
+    background: var(--grain), linear-gradient(color-mix(in srgb, var(--song1) 22%, #1d2340), #0e1124) !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,.6), 0 0 14px color-mix(in srgb, var(--song1) 26%, transparent), inset 0 1px 0 color-mix(in srgb, var(--song1) 40%, rgba(255,235,245,.12)), inset 0 0 0 1px rgba(0,0,0,.35);
   }
   .relay-led { display: none; }
   .holo-action-link.is-lit { color: #ffe1ef; border-color: color-mix(in srgb, var(--song1) 50%, var(--hair-2)); }
@@ -119,8 +136,9 @@
     position: fixed; left: 0; right: 0; top: 0; height: var(--surface-h); z-index: 30;
     display: grid; grid-template-columns: auto auto auto auto minmax(160px, 1fr) minmax(0, 470px) auto;
     align-items: center; gap: 16px; padding: 0 22px 0 18px;
-    background: linear-gradient(#141127, #0b0a17);
-    border-bottom: 1px solid #251f3a;
+    background: var(--grain), linear-gradient(#1a1636, #0f0d22 70%, #0a0918);
+    border-bottom: 1px solid #2c2448;
+    box-shadow: 0 14px 34px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,235,245,.06), inset 0 -1px 0 rgba(0,0,0,.6);
   }
   .audio-dome-wrap::after { /* the seam where the light enters */
     content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
@@ -167,6 +185,8 @@
   .hud-top-left {
     position: fixed; left: 0; top: var(--surface-h); bottom: 60px; width: var(--margin-w); z-index: 20;
     padding: 26px 22px 18px 26px; display: flex; flex-direction: column; gap: 14px;
+    background: linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.12) 85%, transparent);
+    box-shadow: inset -1px 0 0 color-mix(in srgb, var(--song1) 14%, rgba(255,255,255,.03));
   }
   .brand-row { display: flex; gap: 12px; align-items: flex-start; }
   .mark-emitter { flex: none; margin-top: 2px; filter: drop-shadow(0 0 6px rgba(155,92,255,.35)); }
@@ -245,7 +265,8 @@
 
   /* art strip above chambers */
   .holo-art-strip { display: flex; gap: 14px; align-items: center; padding: 10px 12px; margin: 0 0 26px; border-radius: 10px;
-    background: linear-gradient(color-mix(in srgb, var(--song1) 7%, #11152a), #0b0f1d); border: 1px solid #262a44; }
+    background: var(--grain), linear-gradient(color-mix(in srgb, var(--song1) 10%, #1a1f3c), #0d1022); border: 1px solid #312f55;
+    box-shadow: 0 12px 28px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, var(--song1) 25%, rgba(255,220,240,.08)), inset 0 0 0 1px rgba(0,0,0,.35); }
   .holo-art-strip.is-hidden { display: none; }
   .holo-art-thumb { width: 54px; height: 54px; border-radius: 6px; object-fit: cover; }
   .holo-art-title { font: 600 13.5px var(--font-serif); color: var(--ink-hi); }
@@ -358,8 +379,8 @@
   .holo-drawer {
     position: fixed; z-index: 40; top: calc(var(--surface-h) + 8px); right: 22px; width: 430px; max-height: calc(100vh - var(--surface-h) - 90px);
     display: none; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 12px;
-    background: linear-gradient(var(--plate-a), var(--plate-b)); border: 1px solid #33304f;
-    box-shadow: 0 24px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,200,230,.06);
+    background: var(--grain), linear-gradient(var(--plate-a), var(--plate-b)); border: 1px solid #3a3762;
+    box-shadow: 0 26px 64px rgba(0,0,0,.8), inset 0 1px 0 color-mix(in srgb, var(--song1) 26%, rgba(255,220,240,.10)), inset 0 0 0 1px rgba(0,0,0,.4);
   }
   .holo-drawer.is-open { display: flex; }
   .holo-drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 12px var(--font-mono); color: var(--dim); }
@@ -383,13 +404,13 @@
 
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px;
-    background: rgba(3,4,10,.72);
+    background: radial-gradient(ellipse at 50% 40%, rgba(6,6,18,.62), rgba(1,1,5,.86));
   }
   .modal-backdrop.is-open { display: flex; }
   .holo-modal {
     width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 26px 30px; border-radius: 14px;
-    background: linear-gradient(var(--plate-a), var(--plate-b) 60%, #0a0d19); border: 1px solid #33304f;
-    box-shadow: 0 30px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,200,230,.07);
+    background: var(--grain), linear-gradient(var(--plate-a), var(--plate-b) 60%, #0a0c1b); border: 1px solid #3a3762;
+    box-shadow: 0 32px 74px rgba(0,0,0,.82), inset 0 1px 0 color-mix(in srgb, var(--song1) 26%, rgba(255,220,240,.10)), inset 0 0 0 1px rgba(0,0,0,.4);
   }
   .modal-title { font: 400 26px var(--font-serif); color: var(--ink-hi); }
   .modal-title::after { content: ":"; color: var(--song1); }
@@ -425,6 +446,7 @@
   body.focus-mode .crescent-dock, body.focus-mode .audio-dome-wrap { display: none; }
   body.focus-mode .stage-viewport { left: 0; top: 0; bottom: 0; }
   body.focus-mode .light-cone { left: 50%; }
+  body.focus-mode .depth-stage { left: 0; }
 
   /* ---------- phone (iPhone 16 Pro: 402 x 874) ---------- */
   .mobile-bar, .mobile-scrim, .mobile-tools { display: none; }
@@ -440,6 +462,7 @@
     .dome-live-lyric { display: none; }
     .audio-dome-wrap::before { left: 50%; }
     .light-cone { left: 50%; width: 140vw; }
+    .depth-stage { left: 0; }
     .hud-top-left {
       top: 0; bottom: 0; width: min(86vw, 340px); z-index: 70; padding: calc(24px + env(safe-area-inset-top)) 20px 20px;
       background: linear-gradient(#11152a, #090c17); border-right: 1px solid #2b2c48; transform: translateX(-105%); transition: transform .24s ease;
@@ -488,8 +511,8 @@
   /* ---------- the floating bar (over a selection) ---------- */
   .float-bar {
     position: fixed; z-index: 55; display: none; align-items: center; gap: 2px; padding: 5px; border-radius: 10px;
-    background: linear-gradient(#1a1e34, #10131f); border: 1px solid #3a3160;
-    box-shadow: 0 14px 34px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,210,235,.07);
+    background: var(--grain), linear-gradient(#232848, #141831 60%, #0e1124); border: 1px solid #40386a;
+    box-shadow: 0 16px 38px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, var(--song1) 30%, rgba(255,220,240,.12)), inset 0 0 0 1px rgba(0,0,0,.4);
   }
   .float-bar.is-open { display: flex; }
   .fb-btn { min-width: 30px; height: 30px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #cbd1e6; font: 500 13px var(--font-sans); cursor: pointer; display: grid; place-items: center; }
@@ -612,6 +635,8 @@
 </head>
 <body data-chapter-mood="intro">
   <!-- the light: one source, the surface; coloured by the essay's art -->
+  <div class="depth-stage" aria-hidden="true"><div class="depth-floor"></div></div>
+  <canvas id="depthMotes" aria-hidden="true"></canvas>
   <div class="light-cone" aria-hidden="true"></div>
   <div class="light-grain" aria-hidden="true"></div>
   <div class="light-vignette" aria-hidden="true"></div>
@@ -4129,6 +4154,7 @@ ${a20ExportCss()}
       const root = document.documentElement;
       root.style.setProperty("--song1", c1);
       root.style.setProperty("--song2", c2);
+      drawDepthMotes();
     }
     let lastArtKey = "";
     function relight() {
@@ -4174,6 +4200,44 @@ ${a20ExportCss()}
       };
       img.onerror = () => setSongColours(A20.defaults.song1, A20.defaults.song2);
       img.src = src;
+    }
+    /* depth: still motes at three distances, drawn once (colours from the light), never animated */
+    function drawDepthMotes() {
+      const c = document.getElementById("depthMotes");
+      if (!c) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = window.innerWidth, H = window.innerHeight;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      const ctx = c.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const cs = getComputedStyle(document.documentElement);
+      const cols = [cs.getPropertyValue("--song1").trim() || "#ff4fa3", cs.getPropertyValue("--song2").trim() || "#43e0c8", "#b9c6ff"];
+      let seed = 20261205;                                     // the same sky every time: no jumping
+      const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const page = document.querySelector(".stage-column");
+      const pr = page ? page.getBoundingClientRect() : { left: W, right: W };
+      const layers = [{ n: 110, r: [0.5, 1.2], a: [0.45, 0.85], blur: 0 }, { n: 40, r: [1.3, 2.4], a: [0.28, 0.55], blur: 4 }, { n: 12, r: [3, 7], a: [0.12, 0.24], blur: 12 }];
+      layers.forEach((L) => {
+        for (let i = 0; i < L.n; i++) {
+          const x = rnd() * W, y = rnd() * H, rr = L.r[0] + rnd() * (L.r[1] - L.r[0]);
+          let a = L.a[0] + rnd() * (L.a[1] - L.a[0]);
+          const col = cols[Math.floor(rnd() * cols.length)];
+          if (x > pr.left - 20 && x < pr.right + 20) a *= 0.25;   // the writing stays clear
+          a *= 0.55 + 0.45 * (1 - y / H);                        // nearer the surface, nearer the light
+          ctx.globalAlpha = a;
+          if (L.blur) {
+            const g = ctx.createRadialGradient(x, y, 0, x, y, rr + L.blur);
+            g.addColorStop(0, col); g.addColorStop(1, "transparent");
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(x, y, rr + L.blur, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      });
+      ctx.globalAlpha = 1;
     }
     function refreshSurfaceArt() {
       const art = document.getElementById("surfaceArt");
@@ -4816,6 +4880,8 @@ ${a20ExportCss()}
       });
       document.getElementById("editorScroll").addEventListener("scroll", () => { if (bar.classList.contains("is-open")) positionFloatBar(); }, { passive: true });
       window.addEventListener("resize", () => { if (bar.classList.contains("is-open")) positionFloatBar(); });
+      let motesTimer = 0;
+      window.addEventListener("resize", () => { clearTimeout(motesTimer); motesTimer = setTimeout(drawDepthMotes, 150); });
       bar.addEventListener("mousedown", (e) => e.preventDefault());     // keep the selection while pressing the bar
       bar.addEventListener("click", (e) => {
         const b = e.target.closest("[data-fb]");

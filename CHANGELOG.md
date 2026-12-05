@@ -29,6 +29,11 @@ TranscriptuS gets its own look (asked: a look designed from what it is, settings
 - A shelf on each device keeps the last 12; Roll back and Load both keep a snapshot of "now" first, so nothing is lost either way. Damaged files change nothing.
 - The footer says when the last snapshot was taken. The old Send / Import vault buttons live on the shelf under "Older vault files".
 
+**Depth (his note on the sheets: "bring back depth", "make the background more deep, this one is really neutral")**
+- The field is deeper and carries the song's colours (violet from above, the second colour from below) instead of a neutral blue-grey; the vignette is stronger.
+- A floor lies far below the page on a real 3D stage, its lines in the light's two colours, receding toward a horizon at 40%; still motes sit at three distances (far and sharp, near and soft), kept faint over the page. Both are drawn once, never animated.
+- Every plate has depth again: grain in the face, the edge facing the song catching its light, an inner bezel and a real shadow (buttons, floating bar, Studio, Snapshots, lyrics, art strip); the surface casts its shadow onto the page; the margin is a recessed channel with a lit edge.
+
 **Words that changed:** "Load MP3" > "Load song"; "Change Cover Art" > "Change cover art"; "Table of Contents" > "Contents"; "VAULT HELD · N WORDS" > "N WORDS · N CHAMBERS"; "Unsaid & Stray Fragments" > "Unsaid"; modal titles shortened; "Armed", "Last Tether", "Craft & Hologram" gone.
 
 **Not touched:** the vault key and every essay's text; 22hrs (art, link, timed lyrics); song, lyrics and Tap to time; Edit map; pieces; caption presets; exports' own layout; Esc still enters Focus when nothing is open (it closes Studio, Snapshots, Insert and the bar first now).
