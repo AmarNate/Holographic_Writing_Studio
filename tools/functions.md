@@ -1,21 +1,22 @@
-# Function list - TranscriptuS a1.9b
-One line per control: what he presses, what it should do, how it's proven. Generated from every button/input id in index.html (25 visible controls pressed per build, zero page errors), plus the lines below.
+# Function list - TranscriptuS a2.0
+One line per control: what he presses, what it should do, how it's proven (check_a20 = tools/check_a20.py, a19b = tools/check_a19b.py).
 
 | Control | Should do | Proven by |
 |---|---|---|
-| Edit (btnEditMap) | rename/add/move/delete topics and subtopics | sweep + a1.8 checks |
-| Piece (btnSwitchPiece) / + New (btnNewDoc) | switch, delete, create essays | sweep, check_a19 |
-| Undo / Redo | step through edits | sweep |
-| B, I, "Q", • List, 1. List | format the selection or the next text | sweep |
-| +Cue (Ctrl+Shift+K) / live lyric click | stamp a [time "line"] chip at the caret | cue text shown escaped |
-| +Pic, paste, drop | insert a picture (PNG stored as WebP) | check "PNG stored as WebP" |
-| Serif / Sans / Mono | writing typeface | sweep |
-| Flow, Echoes, Glitch, Art, Skins | craft and look toggles | sweep |
-| Chamber / Full Essay | single chamber or the whole essay, read-only | check "full essay shows title as written" |
-| Prev / Next (Ctrl+Enter) | move between chambers | sweep |
-| Change Cover Art, Edit Link | cover picture; link (web addresses only) | link checks |
-| Load MP3, Play, scrubber, Lyrics (Edit, Tap to time, Mark, Back, Done) | the essay's song and timing | check "song ends: play again"; NEEDS HIS HANDS: real MP3 playback |
-| Focus [Esc] | hide the chrome | sweep |
-| Unsaid Pocket | per-chamber notes | sweep |
-| Export: PDF, HTML, Markdown, Vault JSON | files out | check "file name keeps Ć"; NEEDS HIS HANDS on phone share sheet |
-| Import Vault / Undo Last Import | replace from a file, keep the old one | import checks |
+| Load song, Play, waterline scrubber, live lyric (click = cue) | the essay's song | a19b "song ends"; NEEDS HIS HANDS: real MP3 |
+| Lyrics (Edit, Save, Tap to time, Mark, Back, Done, Close) | lyric sheet and timing | a1.9 checks; NEEDS HIS HANDS with a song |
+| Edit / Piece / + New, chamber list | map, pieces, chambers | sweep, migration check |
+| Undo / Redo, Ctrl+Z / Ctrl+Y | the studio's history per chamber | check_a20 Undo / Redo lines |
+| B, I, quote, lists (desk line) | latched typing format | sweep |
+| + Cue, + Picture | stamp a cue; add a picture | a19b; check_a20 picture lines |
+| + Insert: Seam, Motes, Fissure, Held breath, Centred, Drop cap, Pull line, Side light, Back to plain | breaks, pauses, pull lines | check_a20 Insert lines (9) |
+| Unsaid (n) | per-chamber parked lines | sweep, migration check |
+| Chamber / Full essay | write / read | a19b full-view line |
+| Floating bar: B, I, S, quote, 4 highlights, Lit 1-4, Aa looks 4, Clear | edit the selected words | check_a20 bar lines |
+| Picture: Design, Size, Caption, Caption style, remove | picture designs | check_a20 picture lines |
+| Prev / Next | move between chambers | sweep |
+| Focus, Studio, Export (PDF, HTML, Markdown), Take snapshot | dock | check_a20, a19b export lines |
+| Studio: Letters, Size, Art strip, Typewriter, Mark repeated words, Light from, colour, Moves, Glitch now, highlight names, Older skins, Done | settings | check_a20 Studio lines |
+| Snapshots: Take, Load, Save file, Roll back, Older vault: Send / Import / Undo import, Close | the studio travels | check_a20 snapshot lines, a19b import lines; NEEDS HIS HANDS: iPhone share sheet, iCloud round trip |
+| Esc | closes panels first; Focus only when nothing is open | check_a20 "Esc closes Studio" |
+| Phone: Chambers, Tools, floating bar docked | phone layout | check_a20 phone lines |

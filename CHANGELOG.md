@@ -1,5 +1,40 @@
 # Changelog
 
+## a2.0 - 5 Dec 2026
+TranscriptuS gets its own look (asked: a look designed from what it is, settings that make sense, highlights and editing options, snapshots in place of the rough vault). Built from the sketch he said yes to ("YES YES YES"); rules in DESIGN.md.
+
+**The look: writing from underneath the song.**
+- The song lives at the top edge (art, play, the waterline scrubber, the line being sung); its light falls onto the page.
+- The light takes the colours of the essay's own cover art (22hrs glows its RGB blue-violet; an essay without art glows pink/teal; Studio can set one colour).
+- A hollow T opens each chamber and a hollow S closes it (the bookends he holds). Every chamber in the margin and every chamber title speaks with a lit colon (the transcript's speaker label).
+- Calm: nothing moves unless he does something. The a1.x sparks, grid, scanlines, arcs and pillars are retired.
+
+**Editing**
+- Select words and a floating bar appears above them: B, I, strike, quote, four highlight colours, Lit (the words carry light: a pale core with a bloom), Aa looks (Whisper, Loud, Machine, Spoken) and Clear. The same colour again takes a highlight off.
+- + Insert: breaks (Seam, Motes, Fissure), Held breath, Centred line, Drop cap, Pull line, Side light, Back to plain.
+- Pictures are designs: Design cycles plain > framed plate > full bleed > float left > float right > half (two side by side); Caption style cycles under > over the picture > beside. Removing a picture asks first.
+- Undo/Redo (buttons and Ctrl+Z / Ctrl+Y) is now the studio's own history, per chamber: it steps through typing, highlights, inserts and picture designs alike. (The browser's own undo broke after a chamber redrew, and its insertHTML turned highlights into styled spans at a paragraph's end, so it was replaced, not tuned.)
+- All of it travels into the HTML and PDF editions, in the essay's light.
+
+**Studio (settings that say what they change)**
+- The page: Letters (Serif / Sans / Mono), Size (S / M / L), Art strip.
+- While you write: Typewriter (was "Flow"), Mark repeated words (was "Echoes").
+- The light: from the art or a colour; Moves: Still, or breathing with the song (only while it plays).
+- Glitch the title; name the four highlight colours (the name shows on the bar).
+- The a1.x skins stay reachable as "Older skins"; picking one now colours the light.
+
+**Snapshots**
+- Take snapshot (footer and dock) saves the whole studio as one dated file, TranscriptuS_YYYY-MM-DD_HHMM.json: every essay, picture, song timing, Unsaid line and setting. On the iPhone it opens the share sheet (save to Files / iCloud / Drive).
+- Load snapshot opens one on the other device; it also opens a1.8/a1.9 vault files.
+- A shelf on each device keeps the last 12; Roll back and Load both keep a snapshot of "now" first, so nothing is lost either way. Damaged files change nothing.
+- The footer says when the last snapshot was taken. The old Send / Import vault buttons live on the shelf under "Older vault files".
+
+**Words that changed:** "Load MP3" > "Load song"; "Change Cover Art" > "Change cover art"; "Table of Contents" > "Contents"; "VAULT HELD · N WORDS" > "N WORDS · N CHAMBERS"; "Unsaid & Stray Fragments" > "Unsaid"; modal titles shortened; "Armed", "Last Tether", "Craft & Hologram" gone.
+
+**Not touched:** the vault key and every essay's text; 22hrs (art, link, timed lyrics); song, lyrics and Tap to time; Edit map; pieces; caption presets; exports' own layout; Esc still enters Focus when nothing is open (it closes Studio, Snapshots, Insert and the bar first now).
+
+**Checks:** tools/check_a20.py 69 PASS / 0 FAIL; tools/check_a19b.py 25 PASS / 0 FAIL on a2.0 (the two spark lines became one: the retired canvas never draws); an a1.9 vault opened in a2.0: both essays, every chamber's text, Unsaid lines and the letter choice unchanged; at rest 0.000 s of work. **Needs his hands:** real MP3, the iPhone share sheet for snapshots, iCloud/Drive round trip phone to PC, how the light and the lit words feel on his screen.
+
 ## a1.9b - 5 Dec 2026
 Calm when idle, plus the cold review's data-safety fixes (asked: the page never goes idle; first an independent review, then fix what it finds).
 

@@ -42,7 +42,8 @@ async def main():
 
             await page.goto(BASE); await page.wait_for_timeout(1200)
             t = await page.title()
-            rec("version shows as the build's own (a1.9b)", "TranscriptuS: Verum Simulacrum a1." in t and "a1.9b" in t, t)
+            import re as _re
+            rec("version shows as the build's own", _re.search(r"TranscriptuS: Verum Simulacrum a\d+\.\d+[a-z]?", t) is not None, t)
             keys = await page.evaluate("Object.keys(localStorage)")
             rec("vault key unchanged", KEY in keys, ",".join(keys))
 
@@ -50,14 +51,18 @@ async def main():
             await page.wait_for_timeout(4500)
             c = await idle_cost(page)
             rec("idle: no work at rest (main thread under 0.02 s per 3 s)", c < 0.02, f"{c} s (a1.9a measured 0.434 s)")
-            before = await page.evaluate("document.getElementById('spatialCanvas').toDataURL()")
-            await page.wait_for_timeout(800)
-            still = await page.evaluate("document.getElementById('spatialCanvas').toDataURL()")
-            rec("idle: the field holds one still frame (not empty, not moving)", before == still and len(still) > 3000, len(still))
-            for i in range(8):
-                await page.mouse.move(300 + i * 40, 300 + i * 10); await page.wait_for_timeout(60)
-            moved = await page.evaluate("document.getElementById('spatialCanvas').toDataURL()")
-            rec("touch the page: the sparks drift again", moved != still)
+            retired = await page.evaluate("getComputedStyle(document.getElementById('spatialCanvas')).display === 'none'")
+            if retired:
+                rec("sparks retired (a2.0): their canvas is never drawn, so nothing loops", True)
+            else:
+                before = await page.evaluate("document.getElementById('spatialCanvas').toDataURL()")
+                await page.wait_for_timeout(800)
+                still = await page.evaluate("document.getElementById('spatialCanvas').toDataURL()")
+                rec("idle: the field holds one still frame (not empty, not moving)", before == still and len(still) > 3000, len(still))
+                for i in range(8):
+                    await page.mouse.move(300 + i * 40, 300 + i * 10); await page.wait_for_timeout(60)
+                moved = await page.evaluate("document.getElementById('spatialCanvas').toDataURL()")
+                rec("touch the page: the sparks drift again", moved != still)
             await page.wait_for_timeout(5000)
             c2 = await idle_cost(page, 2000)
             rec("and rest again 4 s after the last touch", c2 < 0.02, f"{c2} s")

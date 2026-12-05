@@ -1,8 +1,8 @@
 [
  {
-  "check": "version shows as the build's own (a1.9b)",
+  "check": "version shows as the build's own",
   "result": "PASS",
-  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a1.9b"
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.0"
  },
  {
   "check": "vault key unchanged",
@@ -15,12 +15,7 @@
   "note": "0.0 s (a1.9a measured 0.434 s)"
  },
  {
-  "check": "idle: the field holds one still frame (not empty, not moving)",
-  "result": "PASS",
-  "note": "106118"
- },
- {
-  "check": "touch the page: the sparks drift again",
+  "check": "sparks retired (a2.0): their canvas is never drawn, so nothing loops",
   "result": "PASS",
   "note": ""
  },
@@ -122,7 +117,7 @@
  {
   "check": "unreadable vault: its text is kept aside, untouched",
   "result": "PASS",
-  "note": "['nate_writing_studio_vault_v1_unreadable_202612051930']"
+  "note": "['nate_writing_studio_vault_v1_unreadable_202612052010']"
  },
  {
   "check": "zero page errors",

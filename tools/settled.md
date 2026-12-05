@@ -9,3 +9,9 @@ Every correction Nate gave, in his words, and what proves it still holds. Every 
 | Each essay has its own song, lyrics, art and link; 22hrs keeps its own | a1.9 | check_a19.py lines |
 | The page is calm when nobody touches it | a1.9b | check "idle: no work at rest" |
 | Getting his own writing out is never limited | brief, 5 Dec 2026 | export lines in the function check |
+| The look comes from what TranscriptuS is: writing from underneath the song; light from the essay's art; T and S bookends; colon speaker labels | a2.0 (5 Dec 2026, "YES YES YES") | DESIGN.md + check_a20 light lines |
+| Gemini's jargon goes (Armed, Last Tether, Vault held); settings say what they change | brief, 5 Dec 2026 | Studio rows |
+| No margin notes: he writes and edits, nothing else | 5 Dec 2026 | no notes control in the function list |
+| Highlights: four fixed colours he can name | 5 Dec 2026 | check "Highlight names" |
+| Snapshots: one tap, one dated file TranscriptuS_YYYY-MM-DD_HHMM; any folder; Load on the other device; shelf; roll back anytime | brief, 5 Dec 2026 | check_a20 snapshot lines |
+| Monetisation parked until he has researched the rules; no tiers | brief, 5 Dec 2026 | nothing limits export or snapshots |
