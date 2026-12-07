@@ -15,3 +15,5 @@ Every correction Nate gave, in his words, and what proves it still holds. Every 
 | Highlights: four fixed colours he can name | 5 Dec 2026 | check "Highlight names" |
 | Snapshots: one tap, one dated file TranscriptuS_YYYY-MM-DD_HHMM; any folder; Load on the other device; shelf; roll back anytime | brief, 5 Dec 2026 | check_a20 snapshot lines |
 | Monetisation parked until he has researched the rules; no tiers | brief, 5 Dec 2026 | nothing limits export or snapshots |
+| Its own icon, A (the bookends), and the home-screen name TS:VS | a2.1 (7 Dec 2026, his picks on the card) | icons/ from TSHome.icon; manifest short_name and apple-mobile-web-app-title |
+| The home: surface, light, transcript, write:; a quiet loop on the homes only (the studio stays calm) | a2.1 (7 Dec 2026, board 4 yes) | check_a20 home lines; calm lines run with the home gone |

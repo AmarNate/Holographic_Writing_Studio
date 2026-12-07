@@ -1,4 +1,4 @@
-# DESIGN - TranscriptuS: Verum Simulacrum (a2.0)
+# DESIGN - TranscriptuS: Verum Simulacrum (a2.1)
 
 **What it is.** A place where Nate writes from underneath the thing that pulled him in. The song sits above him like a surface, and its light falls on the page. He transcribes the truth of it, and the transcript ends where he decides.
 
@@ -12,7 +12,9 @@ These rules come from that picture, not from tradition. Where a rule and the pic
 4. **The bookends.** A hollow **T** stands at the head of the page and a hollow **S** at its foot. They are outlines (held, not filled) and catch a little of the light. They never sit over text.
 5. **The colon.** A transcript speaker label: every chamber in the margin and every chamber title ends in a lit colon. It's the only punctuation the UI draws in colour.
 6. **Depth.** The field is deep and tinted by the song, never neutral. A floor lies far below the page where the light falls, and still motes sit at three distances. Every plate has a grained face, a light catch on the edge facing the surface, an inner bezel and a real shadow. Nothing in the depth moves.
-7. **Calm.** Nothing moves unless he does something. The only optional motion is the light breathing while the song plays (Studio > The light > Moves). No loops at rest, ever.
+7. **Calm.** Nothing moves unless he does something. The only optional motion is the light breathing while the song plays (Studio > The light > Moves). No loops at rest, except on the home (rule 8).
+8. **The home (a2.1).** Before the page, you stand underneath the song: the surface lights, its cone falls, the hollow T catches it, "TranscriptuS" is written out and its colon lights last, "Verum Simulacrum" under it, the hollow S at the foot; the piece in use and **write:** below. While it waits, a quiet loop: the caret after the colon blinks and the light breathes (his ruling, 7 Dec 2026: the homes only). Shown on open and whenever a piece is opened or made; write: or Enter opens the piece. Layout (from the board): a page-wide column (up to 640 px), the waterline at 14% of the height, the T at 38%, the name at 57%, the piece at 73.5%, write: at 83%, the S at the foot on the right; its colours come from the essay's art.
+9. **The icon (a2.1).** A, the bookends: a hollow T at the head, a hollow S at the foot, the lit colon between them, under the surface's light, in the pink/teal pair (there is no song yet). Home-screen name **TS:VS**.
 
 ## Layout (PC, 1904x901 is the judging window)
 
@@ -52,6 +54,8 @@ No pure `#fff` anywhere. No black text, no paper-white fields.
 - **Pictures** `figure.holo-media-block[data-design=full|plate|left|right|half]` and `[data-cap=under|over|side]`.
 
 ## Measurable rules (checked by tools/check_a20.py)
+
+- The home is up on open and on every piece opened; write: and Enter take it away and its loop stops; it draws no pure white.
 
 - At rest the main thread does no work (under 0.02 s per 3 s).
 - The floating bar never overlaps the selected text and stays inside the window.

@@ -1,14 +1,20 @@
-"""a2.0 checks - the new page, the floating bar, Insert, picture designs, Studio, Snapshots.
+"""a2.0 + a2.1 checks - the home (a2.1), the new page, the floating bar, Insert, picture designs, Studio, Snapshots.
 Run from the repo root:  python3 tools/check_a20.py
 Each line proves a real result (an element made, a value saved, a file caught), never just "no error"."""
 import asyncio, json, os, re, subprocess, sys, time, base64, struct, zlib
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from serve_here import serve
 
 PORT = 8773
 BASE = f"http://127.0.0.1:{PORT}/index.html"
 KEY = "nate_writing_studio_vault_v1"
 OUT = "/tmp/a20shots"; os.makedirs(OUT, exist_ok=True)
 results = []
+
+# after the home's own lines, a reload (Load snapshot) or a piece switch does not stop the other checks at the home
+HOME_SEEN = """window.addEventListener('load', () => { if (sessionStorage.getItem('tsHomeChecked') && window.TSHome) {
+  window.TSHome.show = () => {}; window.TSHome.hide(true); } });"""
 
 def rec(name, ok, note=""):
     results.append({"check": name, "result": "PASS" if ok else "FAIL", "note": str(note)[:160]})
@@ -49,22 +55,51 @@ async def open_chamber_with_text(page):
     await page.wait_for_timeout(300)
 
 async def main():
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(1)
     try:
         async with async_playwright() as p:
             br = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
             ctx = await br.new_context(viewport={"width": 1904, "height": 901}, accept_downloads=True)
+            await serve(ctx, PORT)
+            await ctx.add_init_script(HOME_SEEN)
             page = await ctx.new_page()
             errors = []; page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("console", lambda m: errors.append("CSP: " + m.text) if "Content Security Policy" in m.text else None)
             answers = []
             async def ans(dg):
                 await (dg.accept(answers.pop(0)) if answers else dg.accept())
             page.on("dialog", lambda dg: asyncio.ensure_future(ans(dg)))
 
             await page.goto(BASE); await page.wait_for_timeout(1300)
+            # ---- the home (a2.1)
+            if not await page.evaluate("!!window.TSHome"):
+                rec("home: up when the studio opens", False, "this build has no home")
+            else:
+                rec("home: up when the studio opens", await page.evaluate("TSHome.isOpen() && !document.getElementById('tsHome').hidden"))
+                rec("home: a quiet loop while it waits (the homes only)", await page.evaluate("TSHome.running()"))
+                await page.evaluate("TSHome.hold('rest')")
+                lit = await page.evaluate("""() => { const c = document.querySelector('#tsHome canvas'), g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data;
+                    let n = 0, w = 0; for (let i = 0; i < d.length; i += 16) { if (Math.max(d[i], d[i+1], d[i+2]) > 90) n++; if (d[i] > 250 && d[i+1] > 250 && d[i+2] > 250) w++; } return [n, w]; }""")
+                rec("home: the surface, the bookends and the transcript are drawn", lit[0] > 1500, f"{lit[0]} lit samples")
+                rec("home: no pure white", lit[1] == 0, f"{lit[1]} white samples")
+                piece = await page.evaluate("document.querySelector('.ts-home-piece').textContent")
+                rec("home: the piece in use under it", piece == await page.evaluate("getActiveDoc().title"), piece)
+                await page.click(".ts-home-go"); await page.wait_for_timeout(600)
+                rec("home: write: takes it away and its loop stops", await page.evaluate("!TSHome.isOpen() && !TSHome.running() && document.getElementById('tsHome').hidden"))
+                await page.click("#btnSwitchPiece"); await page.wait_for_timeout(250)
+                await page.click(".piece-card-btn >> nth=0"); await page.wait_for_timeout(400)
+                rec("home: opening a piece goes through its home", await page.evaluate("TSHome.isOpen()"))
+                await page.keyboard.press("Enter"); await page.wait_for_timeout(600)
+                rec("home: Enter on write: opens the piece", await page.evaluate("!TSHome.isOpen()"))
+                await page.click("#btnSwitchPiece"); await page.wait_for_timeout(250)
+                await page.click(".piece-card-btn >> nth=0"); await page.wait_for_timeout(400)
+                focus0 = await page.evaluate("document.body.classList.contains('focus-mode')")
+                await page.keyboard.press("Escape"); await page.wait_for_timeout(150)
+                focus1 = await page.evaluate("document.body.classList.contains('focus-mode')")
+                rec("home: keys behind it do nothing while it is up (Esc)", focus0 == focus1 and await page.evaluate("TSHome.isOpen()"), f"{focus0} -> {focus1}")
+                await page.click(".ts-home-go"); await page.wait_for_timeout(600)
+                await page.evaluate("sessionStorage.setItem('tsHomeChecked', '1')")
             t = await page.title()
-            rec("version is the build's own (a2.0)", "TranscriptuS: Verum Simulacrum a2." in t, t)
+            rec("version is the build's own (a2.x)", "TranscriptuS: Verum Simulacrum a2." in t, t)
             rec("vault key unchanged", KEY in await page.evaluate("Object.keys(localStorage)"))
             await page.screenshot(path=f"{OUT}/pc_cover.png")
 
@@ -287,9 +322,14 @@ async def main():
 
             # ---- phone (iPhone 16 Pro)
             ph = await br.new_context(viewport={"width": 402, "height": 874}, device_scale_factor=3, is_mobile=True, has_touch=True)
+            await serve(ph, PORT)
             pp = await ph.new_page(); perr = []; pp.on("pageerror", lambda e: perr.append(str(e)))
             pp.on("dialog", lambda dg: asyncio.ensure_future(dg.accept()))
             await pp.goto(BASE); await pp.wait_for_timeout(1200)
+            if await pp.evaluate("!!window.TSHome"):
+                rec("phone: the home is up on open", await pp.evaluate("TSHome.isOpen()"))
+                await pp.tap(".ts-home-go"); await pp.wait_for_timeout(600)
+                rec("phone: write: opens the studio", await pp.evaluate("!TSHome.isOpen()"))
             await open_chamber_with_text(pp)
             await pp.screenshot(path=f"{OUT}/phone_chamber.png")
             out = await pp.evaluate("""() => [...document.querySelectorAll('button, label')].filter(e => { const r = e.getBoundingClientRect();
@@ -362,7 +402,7 @@ async def main():
             rec("zero page errors", not errors, " | ".join(errors))
             await br.close()
     finally:
-        srv.terminate()
+        pass
     passed = sum(r["result"] == "PASS" for r in results)
     print(f"\n{passed} PASS / {len(results) - passed} FAIL")
     json.dump(results, open("tools/check_results_a20.json", "w"), indent=1, ensure_ascii=False)

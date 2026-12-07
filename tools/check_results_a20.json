@@ -1,8 +1,53 @@
 [
  {
-  "check": "version is the build's own (a2.0)",
+  "check": "home: up when the studio opens",
   "result": "PASS",
-  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.0"
+  "note": ""
+ },
+ {
+  "check": "home: a quiet loop while it waits (the homes only)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "home: the surface, the bookends and the transcript are drawn",
+  "result": "PASS",
+  "note": "1805 lit samples"
+ },
+ {
+  "check": "home: no pure white",
+  "result": "PASS",
+  "note": "0 white samples"
+ },
+ {
+  "check": "home: the piece in use under it",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian"
+ },
+ {
+  "check": "home: write: takes it away and its loop stops",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "home: opening a piece goes through its home",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "home: Enter on write: opens the piece",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "home: keys behind it do nothing while it is up (Esc)",
+  "result": "PASS",
+  "note": "False -> False"
+ },
+ {
+  "check": "version is the build's own (a2.x)",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.1"
  },
  {
   "check": "vault key unchanged",
@@ -12,7 +57,7 @@
  {
   "check": "calm: no work at rest",
   "result": "PASS",
-  "note": "0.0 s per 2.5 s"
+  "note": "0.019 s per 2.5 s"
  },
  {
   "check": "calm: no animations running at rest",
@@ -232,7 +277,7 @@
  {
   "check": "Take snapshot: one dated file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-05_2125.json"
+  "note": "TranscriptuS_2026-12-07_1503.json"
  },
  {
   "check": "the file is the whole studio (every essay, settings)",
@@ -257,7 +302,7 @@
  {
   "check": "rolling back kept a snapshot of 'now' first",
   "result": "PASS",
-  "note": "today 21:25 · 1 essay · 41 words · 5 KB · before roll back|today 21:25 · 1 essay · 41 words · 5 KB"
+  "note": "today 15:03 · 1 essay · 41 words · 5 KB · before roll back|today 15:03 · 1 essay · 41 words · 5 KB"
  },
  {
   "check": "Load snapshot: the other device's studio opens",
@@ -318,6 +363,16 @@
   "check": "calm again after all of it",
   "result": "PASS",
   "note": "0.001 s"
+ },
+ {
+  "check": "phone: the home is up on open",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone: write: opens the studio",
+  "result": "PASS",
+  "note": ""
  },
  {
   "check": "phone: every control inside the screen",

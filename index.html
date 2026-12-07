@@ -3,11 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob: https:; media-src blob: data:;" />
-<title>The Push&amp;Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.0</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob: https:; media-src blob: data:; manifest-src 'self';" />
+<!-- a2.1: the home-screen app, its own icon (A, the bookends) and its label TS:VS -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="TS:VS" />
+<meta name="theme-color" content="#03040a" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<title>The Push&amp;Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.1</title>
 <style>
   /* ==========================================================
-     TranscriptuS: Verum Simulacrum - a2.0
+     TranscriptuS: Verum Simulacrum - a2.1 (a2.0 + the home and the icon, 7 Dec 2026)
      The look: writing from underneath the song. Rules in DESIGN.md.
      ========================================================== */
   :root {
@@ -571,6 +580,35 @@
     .studio-row { flex-wrap: wrap; }
     .hl-names { grid-template-columns: 1fr; }
   }
+
+  /* ---------- a2.1: the home. You start from underneath the song: the surface lights, its light falls, the
+     transcript opens with its speaker label. On open and whenever a piece is opened or made; gone on "write:".
+     The only place in TranscriptuS that moves at rest (his ruling, 7 Dec 2026: a quiet loop, the homes only). ---------- */
+  #tsHome { position: fixed; inset: 0; z-index: 400; background: var(--field); transition: opacity .4s ease; --words: 0; }
+  #tsHome.is-gone { opacity: 0; pointer-events: none; }
+  #tsHome canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ts-home-piece {
+    position: absolute; left: 50%; top: var(--piece-y); width: min(86vw, 560px); transform: translateX(-50%); margin: 0;
+    text-align: center; font: 400 15px/1.45 var(--font-sans); color: var(--dim); opacity: var(--words);
+  }
+  /* "write:" is a plate like every button of the studio: grained face, a light catch on the edge facing the surface,
+     an inner bezel and a real shadow; its colon is lit like every speaker label */
+  .ts-home-go {
+    position: absolute; left: 50%; top: var(--go-y); transform: translateX(-50%); opacity: var(--words);
+    min-width: 116px; height: 46px; padding: 0 22px; border-radius: 10px; cursor: pointer;
+    font: 500 18px var(--font-sans); letter-spacing: .02em; color: var(--ink-hi);
+    background: var(--grain), linear-gradient(color-mix(in srgb, var(--song1) 14%, var(--plate-a)), var(--plate-b));
+    border: 1px solid color-mix(in srgb, var(--song1) 45%, var(--hair-2));
+    box-shadow: 0 8px 18px rgba(0,0,0,.6), 0 1px 2px rgba(0,0,0,.7),
+      inset 0 1px 0 color-mix(in srgb, var(--song1) 30%, rgba(255,235,245,.10)), inset 0 0 0 1px rgba(0,0,0,.35);
+  }
+  .ts-home-go:hover, .ts-home-go:focus-visible {
+    outline: none; border-color: color-mix(in srgb, var(--song1) 70%, transparent);
+    box-shadow: 0 8px 18px rgba(0,0,0,.6), 0 0 16px color-mix(in srgb, var(--song1) 30%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--song1) 45%, rgba(255,235,245,.12)), inset 0 0 0 1px rgba(0,0,0,.35);
+  }
+  .ts-home-go:active { transform: translateX(-50%) translateY(1px); box-shadow: 0 3px 8px rgba(0,0,0,.6), inset 0 1px 3px rgba(0,0,0,.5); }
+  .ts-home-go .ts-colon { color: color-mix(in srgb, var(--song1) 70%, var(--ink-hi)); text-shadow: 0 0 10px var(--song1); margin-left: 1px; }
 </style>
 <style id="artEditCSS">
   /* a2.0 expressive edits - shared by the studio and the HTML / PDF editions */
@@ -634,6 +672,12 @@
 </style>
 </head>
 <body data-chapter-mood="intro">
+<!-- a2.1: the home (shown on open and whenever a piece is opened or made) -->
+<div id="tsHome" role="dialog" aria-label="TranscriptuS: Verum Simulacrum">
+  <canvas aria-hidden="true"></canvas>
+  <p class="ts-home-piece"></p>
+  <button type="button" class="ts-home-go" aria-label="write: open the piece">write<span class="ts-colon">:</span></button>
+</div>
   <!-- the light: one source, the surface; coloured by the essay's art -->
   <div class="depth-stage" aria-hidden="true"><div class="depth-floor"></div></div>
   <canvas id="depthMotes" aria-hidden="true"></canvas>
@@ -1053,7 +1097,7 @@ Closing</textarea></div>
   <input id="coverArtFileInput" type="file" accept="image/*" style="display:none;" />
   <div id="whisperToast" class="whisper-toast" role="status"></div>
   <script>
-    const DB = {"meta": {"project": "TranscriptuS: Verum Simulacrum", "version": "a2.0", "essayTitle": "The Push&Pull, Glitches, and the Shrouded Guardian", "author": "Nate", "handle": "@IZ.NENAD.AN", "reelUrl": "https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==", "essaySubtitle": "An introspective personal essay, combined with an audio review as a showcase of core pillars upon which the artist works and how this essay is built.", "visualizerCaption": "KAIA - 22hrs (Fan-made Visualizer); pivotal track and the inspiration for the essay", "visualizerArt": "data:image/jpeg;base64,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"}, "chapters": [{"id": "cover", "num": "0", "title": "Cover & Title", "subs": [{"id": "cover-main", "title": "Cover & Title", "isRoot": true, "isCover": true}]}, {"id": "intro", "num": "1", "title": "Introduction", "subs": [{"id": "intro-main", "title": "Introduction", "isRoot": true}]}, {"id": "felt", "num": "2", "title": "The Felt", "subs": [{"id": "felt-exposure", "title": "Exposure"}, {"id": "felt-intermission", "title": "Intermission"}, {"id": "felt-pulse", "title": "Pulse&BloodFlow"}]}, {"id": "pushpull", "num": "3", "title": "Push&Pull", "subs": [{"id": "pushpull-gamble", "title": "A Gamble"}, {"id": "pushpull-tether", "title": "Last Tether"}]}, {"id": "glitches", "num": "4", "title": "Glitches", "subs": [{"id": "glitches-trope", "title": "Cheap Trope vs. Distortion Masking"}, {"id": "glitches-visage", "title": "MultiFaced Visage"}, {"id": "glitches-trail", "title": "Unwoven Trail"}]}, {"id": "guardian", "num": "5", "title": "Shrouded Guardian", "subs": [{"id": "guardian-hei", "title": "He&I"}, {"id": "guardian-fidgets", "title": "The Clutch of Fidgets"}, {"id": "guardian-promise", "title": "Unfulfilled Promise"}, {"id": "guardian-hword", "title": "The H- Word"}]}, {"id": "sharplight", "num": "6", "title": "Sharp Light&Defined Edges", "subs": [{"id": "sharplight-main", "title": "Sharp Light&Defined Edges", "isRoot": true}]}, {"id": "unsaid", "num": "7", "title": "All Things Left Unsaid", "subs": [{"id": "unsaid-main", "title": "All Things Left Unsaid", "isRoot": true}]}, {"id": "closing", "num": "8", "title": "Closing Wordsmith", "subs": [{"id": "closing-main", "title": "Closing Wordsmith", "isRoot": true}]}], "lyrics": [{"t": "0:15", "line": "i been waitin' on you"}, {"t": "0:19", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "0:23", "line": "22 hours and i'm fading from view"}, {"t": "0:27", "line": "but i just wanna know about you"}, {"t": "0:31", "line": "just wanna know about you"}, {"t": "0:34", "line": "where ya been, boy?"}, {"t": "0:36", "line": "i was dancing on the ice, gettin' thin, boy"}, {"t": "0:40", "line": "and yeah, you got that thing, boy"}, {"t": "0:43", "line": "put your hands on me and it's the medicine, boy"}, {"t": "0:46", "line": "'cause 22 years got me feelin' like a lifetime"}, {"t": "0:50", "line": "22 years, maybe you could be the lifeline"}, {"t": "0:54", "line": "whatcha think, boy?"}, {"t": "0:56", "line": "can you handle all the baggage, or ya sink, boy?"}, {"t": "1:00", "line": "i been waitin' on you"}, {"t": "1:04", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "1:08", "line": "22 hours and i'm fading from view"}, {"t": "1:12", "line": "but i just wanna know about you"}, {"t": "1:16", "line": "just wanna know about you"}, {"t": "1:20", "line": "so don't let me fade away now"}, {"t": "1:24", "line": "just keep your eyes on me"}, {"t": "1:28", "line": "don't be another letdown"}, {"t": "1:32", "line": "oh baby, don't you see"}, {"t": "1:36", "line": "22 years got me feelin' like a lifetime"}, {"t": "1:40", "line": "22 years, maybe you could be the lifeline"}, {"t": "1:44", "line": "don't let me fade away now"}, {"t": "1:48", "line": "you don't know what i've seen"}, {"t": "1:54", "line": "what i've seen"}, {"t": "2:00", "line": "will you come for me?"}, {"t": "2:08", "line": "and you won't come for me"}, {"t": "2:16", "line": "and you won't come for me"}, {"t": "2:23", "line": "i been waitin' on you"}, {"t": "2:27", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "2:31", "line": "22 hours and i'm fading from view"}, {"t": "2:35", "line": "but i just wanna know about you"}, {"t": "2:39", "line": "just wanna know about you"}]};
+    const DB = {"meta": {"project": "TranscriptuS: Verum Simulacrum", "version": "a2.1", "essayTitle": "The Push&Pull, Glitches, and the Shrouded Guardian", "author": "Nate", "handle": "@IZ.NENAD.AN", "reelUrl": "https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==", "essaySubtitle": "An introspective personal essay, combined with an audio review as a showcase of core pillars upon which the artist works and how this essay is built.", "visualizerCaption": "KAIA - 22hrs (Fan-made Visualizer); pivotal track and the inspiration for the essay", "visualizerArt": "data:image/jpeg;base64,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"}, "chapters": [{"id": "cover", "num": "0", "title": "Cover & Title", "subs": [{"id": "cover-main", "title": "Cover & Title", "isRoot": true, "isCover": true}]}, {"id": "intro", "num": "1", "title": "Introduction", "subs": [{"id": "intro-main", "title": "Introduction", "isRoot": true}]}, {"id": "felt", "num": "2", "title": "The Felt", "subs": [{"id": "felt-exposure", "title": "Exposure"}, {"id": "felt-intermission", "title": "Intermission"}, {"id": "felt-pulse", "title": "Pulse&BloodFlow"}]}, {"id": "pushpull", "num": "3", "title": "Push&Pull", "subs": [{"id": "pushpull-gamble", "title": "A Gamble"}, {"id": "pushpull-tether", "title": "Last Tether"}]}, {"id": "glitches", "num": "4", "title": "Glitches", "subs": [{"id": "glitches-trope", "title": "Cheap Trope vs. Distortion Masking"}, {"id": "glitches-visage", "title": "MultiFaced Visage"}, {"id": "glitches-trail", "title": "Unwoven Trail"}]}, {"id": "guardian", "num": "5", "title": "Shrouded Guardian", "subs": [{"id": "guardian-hei", "title": "He&I"}, {"id": "guardian-fidgets", "title": "The Clutch of Fidgets"}, {"id": "guardian-promise", "title": "Unfulfilled Promise"}, {"id": "guardian-hword", "title": "The H- Word"}]}, {"id": "sharplight", "num": "6", "title": "Sharp Light&Defined Edges", "subs": [{"id": "sharplight-main", "title": "Sharp Light&Defined Edges", "isRoot": true}]}, {"id": "unsaid", "num": "7", "title": "All Things Left Unsaid", "subs": [{"id": "unsaid-main", "title": "All Things Left Unsaid", "isRoot": true}]}, {"id": "closing", "num": "8", "title": "Closing Wordsmith", "subs": [{"id": "closing-main", "title": "Closing Wordsmith", "isRoot": true}]}], "lyrics": [{"t": "0:15", "line": "i been waitin' on you"}, {"t": "0:19", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "0:23", "line": "22 hours and i'm fading from view"}, {"t": "0:27", "line": "but i just wanna know about you"}, {"t": "0:31", "line": "just wanna know about you"}, {"t": "0:34", "line": "where ya been, boy?"}, {"t": "0:36", "line": "i was dancing on the ice, gettin' thin, boy"}, {"t": "0:40", "line": "and yeah, you got that thing, boy"}, {"t": "0:43", "line": "put your hands on me and it's the medicine, boy"}, {"t": "0:46", "line": "'cause 22 years got me feelin' like a lifetime"}, {"t": "0:50", "line": "22 years, maybe you could be the lifeline"}, {"t": "0:54", "line": "whatcha think, boy?"}, {"t": "0:56", "line": "can you handle all the baggage, or ya sink, boy?"}, {"t": "1:00", "line": "i been waitin' on you"}, {"t": "1:04", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "1:08", "line": "22 hours and i'm fading from view"}, {"t": "1:12", "line": "but i just wanna know about you"}, {"t": "1:16", "line": "just wanna know about you"}, {"t": "1:20", "line": "so don't let me fade away now"}, {"t": "1:24", "line": "just keep your eyes on me"}, {"t": "1:28", "line": "don't be another letdown"}, {"t": "1:32", "line": "oh baby, don't you see"}, {"t": "1:36", "line": "22 years got me feelin' like a lifetime"}, {"t": "1:40", "line": "22 years, maybe you could be the lifeline"}, {"t": "1:44", "line": "don't let me fade away now"}, {"t": "1:48", "line": "you don't know what i've seen"}, {"t": "1:54", "line": "what i've seen"}, {"t": "2:00", "line": "will you come for me?"}, {"t": "2:08", "line": "and you won't come for me"}, {"t": "2:16", "line": "and you won't come for me"}, {"t": "2:23", "line": "i been waitin' on you"}, {"t": "2:27", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "2:31", "line": "22 hours and i'm fading from view"}, {"t": "2:35", "line": "but i just wanna know about you"}, {"t": "2:39", "line": "just wanna know about you"}]};
 
     const STORAGE_KEY = "nate_writing_studio_vault_v1";
     const SKINS_STORAGE_KEY = "nate_writing_studio_skins_v1";
@@ -1444,6 +1488,7 @@ Closing</textarea></div>
           setViewMode("single");
           document.getElementById("switchPieceModal").classList.remove("is-open");
           whisper("Opened: " + d.title);
+          if (window.TSHome) window.TSHome.show();   // a2.1: a piece opens through its home
         };
         const row = document.createElement("div");
         row.className = "piece-row";
@@ -3975,6 +4020,7 @@ ${a20ExportCss()}
         document.getElementById("newDocTitle").value = "";
         document.getElementById("newDocSub").value = "";
         whisper("Created: " + title);
+        if (window.TSHome) window.TSHome.show();   // a2.1: a new piece opens through its home
       };
 
       const skinModal = document.getElementById("skinModal");
@@ -4998,6 +5044,323 @@ ${a20ExportCss()}
 
     window.addEventListener("DOMContentLoaded", initStudio);
     window.addEventListener("DOMContentLoaded", initA20);
+  </script>
+  <script>
+    /* ==========================================================
+       a2.1 - the home and the icon (7 Dec 2026, his yes on the storyboard and on icon A, "the bookends")
+       Contents:
+         1. the timeline: what happens when, in seconds
+         2. drawing: the field, the surface and its cone, the hollow bookends, the transcript line, the caret
+         3. the home: shown on open and whenever a piece is opened or made; gone on "write:"
+         4. the icon: the bookends, T at the head and S at the foot, the lit colon between, under the surface
+       You start from underneath the song: the surface lights, its light falls, the hollow T catches it, the name is
+       written out and its colon lights last (the speaker label), the S closes the foot. Then it waits for you: the
+       caret after the colon blinks and the light breathes. The only motion at rest in TranscriptuS, and only here.
+       ========================================================== */
+    window.TSHome = (function () {
+      "use strict";
+      const SERIF = '"Iowan Old Style", "Crimson Text", "Palatino Linotype", Palatino, Georgia, serif';
+
+      /* ---------- 1. the timeline ---------- */
+      const T = { surface: 0.6, cone: 1.4, tFrom: 0.8, name: 1.4, nameFor: 0.8, colon: 2.25, foot: 2.2, words: 2.3, rest: 2.8 };
+      const clamp = (x) => Math.min(1, Math.max(0, x));
+      const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+      /* where everything is at time t (seconds since the home appeared); rest = the still, nothing moving */
+      function at(t, rest) {
+        if (rest) return { surface: 1, cone: 1, t: 1, letters: 12, colon: 1, foot: 1, words: 1, breath: 0, caret: 1 };
+        const idle = t - T.rest;
+        const blink = idle > -0.4 ? (t % 1.06) / 1.06 : -1; /* on for the first half, a quick fade at each edge, never a cut */
+        return {
+          surface: ease(t / T.surface),
+          cone: ease((t - T.surface) / (T.cone - T.surface)),
+          t: ease((t - T.tFrom) / 0.6),
+          letters: Math.floor(12 * clamp((t - T.name) / T.nameFor)),
+          colon: ease((t - T.colon) / 0.15),
+          foot: ease((t - T.foot) / 0.4),
+          words: ease((t - T.words) / 0.4),
+          breath: idle > 0 ? Math.sin((idle / 6) * Math.PI * 2) : 0,
+          caret: blink < 0 ? 0 : blink < 0.08 ? blink / 0.08 : blink < 0.5 ? 1 : blink < 0.58 ? 1 - (blink - 0.5) / 0.08 : 0
+        };
+      }
+
+      /* ---------- 2. drawing ---------- */
+      function rgba(hex, a) {
+        const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+        return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function mixHex(a, b, t) {
+        const p = parseInt(a.slice(1, 7), 16), q = parseInt(b.slice(1, 7), 16);
+        const c = [16, 8, 0].map((s) => Math.round(((p >> s) & 255) * (1 - t) + ((q >> s) & 255) * t));
+        return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+      }
+
+      /* a focused lamp: a pale core tinted with its colour, a tight glow, a faint wide halo (never white) */
+      function lamp(g, x, y, r, col, a) {
+        g.save();
+        g.globalAlpha = a;
+        let h = g.createRadialGradient(x, y, 0, x, y, r * 6);
+        h.addColorStop(0, rgba(col, 0.28)); h.addColorStop(1, rgba(col, 0));
+        g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 6, 0, 7); g.fill();
+        h = g.createRadialGradient(x, y, 0, x, y, r * 2.2);
+        h.addColorStop(0, rgba(col, 0.9)); h.addColorStop(1, rgba(col, 0));
+        g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 2.2, 0, 7); g.fill();
+        g.fillStyle = mixHex(col, "#f3eaf6", 0.7); g.beginPath(); g.arc(x, y, r * 0.75, 0, 7); g.fill();
+        g.restore();
+      }
+
+      /* the room: deep, tinted by the song from above and below, never neutral */
+      function field(g, w, h, c) {
+        g.fillStyle = "#03040a"; g.fillRect(0, 0, w, h);
+        let r = g.createRadialGradient(w * 0.55, -h * 0.05, 0, w * 0.55, -h * 0.05, Math.max(w, h) * 0.75);
+        r.addColorStop(0, rgba(c.s1, 0.16)); r.addColorStop(1, rgba(c.s1, 0));
+        g.fillStyle = r; g.fillRect(0, 0, w, h);
+        r = g.createRadialGradient(w * 0.3, h * 1.05, 0, w * 0.3, h * 1.05, Math.max(w, h) * 0.65);
+        r.addColorStop(0, rgba(c.s2, 0.12)); r.addColorStop(1, rgba(c.s2, 0));
+        g.fillStyle = r; g.fillRect(0, 0, w, h);
+      }
+
+      /* the cone the surface drops onto the page; it breathes a little while the home waits */
+      function cone(g, L, c, s) {
+        if (s.cone <= 0) return;
+        const bot = L.sy + (L.h - L.sy) * 0.82 * s.cone, a = s.cone * (1 + 0.12 * s.breath);
+        const grad = g.createLinearGradient(0, L.sy, 0, bot);
+        grad.addColorStop(0, rgba(c.s1, 0.16 * a)); grad.addColorStop(0.6, rgba(c.s2, 0.05 * a)); grad.addColorStop(1, rgba(c.s2, 0));
+        g.fillStyle = grad; g.beginPath();
+        g.moveTo(L.cx - L.cw * 0.06, L.sy); g.lineTo(L.cx + L.cw * 0.06, L.sy);
+        g.lineTo(L.cx + L.cw * 0.3, bot); g.lineTo(L.cx - L.cw * 0.3, bot); g.closePath(); g.fill();
+      }
+
+      /* the surface: the song's waterline across the top, brightest in the middle, its lamp where the cone starts */
+      function surface(g, L, c, on) {
+        if (on <= 0) return;
+        const half = L.cw * 0.34 * on, line = g.createLinearGradient(L.cx - half, 0, L.cx + half, 0);
+        line.addColorStop(0, rgba(c.s1, 0)); line.addColorStop(0.3, c.s1); line.addColorStop(0.7, c.s2); line.addColorStop(1, rgba(c.s2, 0));
+        g.save();
+        g.strokeStyle = line; g.shadowColor = c.s1; g.shadowBlur = 14; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(L.cx - half, L.sy); g.lineTo(L.cx + half, L.sy); g.stroke();
+        g.shadowBlur = 0; g.lineWidth = 1; g.strokeStyle = rgba(mixHex(c.s1, "#f3eaf6", 0.75), 0.9);
+        g.beginPath(); g.moveTo(L.cx - half * 0.5, L.sy); g.lineTo(L.cx + half * 0.5, L.sy); g.stroke();
+        g.restore();
+        lamp(g, L.cx, L.sy, 4, mixHex(c.s1, "#f3eaf6", 0.3), on);
+      }
+
+      /* a hollow bookend: held, not filled; it catches a little of the light */
+      function hollow(g, ch, x, y, size, col, a) {
+        if (a <= 0) return;
+        g.save();
+        g.font = `400 ${size}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "alphabetic";
+        g.globalAlpha = a; g.strokeStyle = col; g.shadowColor = col;
+        g.lineWidth = Math.max(1, size * 0.016); g.shadowBlur = size * 0.12; g.strokeText(ch, x, y);
+        g.shadowBlur = 0; g.lineWidth = Math.max(0.6, size * 0.006); g.strokeStyle = mixHex(col, "#f3eaf6", 0.5); g.strokeText(ch, x, y);
+        g.restore();
+      }
+
+      /* the lit colon: the only punctuation drawn in colour */
+      function colon(g, x, y, gap, r, c, a) {
+        if (a <= 0) return;
+        lamp(g, x, y - gap / 2, r, c.s1, a);
+        lamp(g, x, y + gap / 2, r, c.s2, a);
+      }
+
+      /* the transcript line: the name written out, its colon, and Verum Simulacrum under it */
+      function transcript(g, L, c, s) {
+        g.save();
+        g.font = `400 ${L.nameSize}px ${SERIF}`; g.textAlign = "left"; g.fillStyle = "#f3eaf6";
+        g.fillText("TranscriptuS".slice(0, s.letters), L.nameX, L.nameY);
+        g.restore();
+        colon(g, L.nameX + L.nameW + L.nameSize * 0.2, L.nameY - L.nameSize * 0.3, L.nameSize * 0.38, L.nameSize * 0.085, c, s.colon);
+        if (s.foot > 0) {
+          g.save();
+          g.globalAlpha = s.foot; g.font = `italic 400 ${L.nameSize * 0.56}px ${SERIF}`; g.textAlign = "center"; g.fillStyle = "#a6aecb";
+          g.fillText("Verum Simulacrum", L.cx, L.nameY + L.nameSize * 0.95);
+          g.restore();
+        }
+      }
+
+      /* the caret after the colon: the transcript waiting for his words */
+      function caret(g, L, c, a) {
+        if (a <= 0) return;
+        g.save();
+        g.globalAlpha = a; g.fillStyle = c.s2; g.shadowColor = c.s2; g.shadowBlur = 8;
+        g.fillRect(L.nameX + L.nameW + L.nameSize * 0.46, L.nameY - L.nameSize * 0.8, 2.5, L.nameSize * 0.95);
+        g.restore();
+      }
+
+      /* the edges of sight: soft, even shadow, never strands */
+      function lashes(g, w, h) {
+        const v = g.createRadialGradient(w / 2, h * 0.46, Math.min(w, h) * 0.32, w / 2, h * 0.46, Math.max(w, h) * 0.72);
+        v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.6)");
+        g.fillStyle = v; g.fillRect(0, 0, w, h);
+      }
+
+      /* everything in front of the cone */
+      function front(g, L, c, s) {
+        surface(g, L, c, s.surface);
+        hollow(g, "T", L.tX, L.tY, L.book, c.s1, 0.8 * s.t);
+        hollow(g, "S", L.sX, L.sY, L.book * 0.9, c.s2, 0.7 * s.foot);
+        transcript(g, L, c, s);
+      }
+
+      /* ---------- 3. the home ---------- */
+      const H = { el: null, cv: null, raf: 0, t0: 0, L: null, c: null, back: null, fore: null, still: false, open: false };
+
+      /* the light comes from the essay's art, as everywhere in the studio */
+      function colours() {
+        const cs = getComputedStyle(document.documentElement);
+        const pick = (v, d) => { const x = cs.getPropertyValue(v).trim(); return /^#[0-9a-f]{6}/i.test(x) ? x.slice(0, 7) : d; };
+        return { s1: pick("--song1", "#ff4fa3"), s2: pick("--song2", "#43e0c8") };
+      }
+
+      /* the layout, from the phone board: a column the width of a page, everything placed on it by hand */
+      function layout() {
+        const w = window.innerWidth, h = window.innerHeight, cw = Math.min(w, 640), x0 = (w - cw) / 2;
+        const k = Math.min(window.devicePixelRatio || 1, 2), nameSize = Math.round(Math.min(46, 34 * Math.max(1, cw / 402)));
+        const g = H.cv.getContext("2d");
+        g.font = `400 ${nameSize}px ${SERIF}`;
+        const nameW = g.measureText("TranscriptuS").width;
+        H.L = {
+          w, h, k, cw, cx: w / 2, sy: Math.round(h * 0.14), book: Math.min(128, Math.round(cw * 0.35)),
+          tX: x0 + cw * 0.21, tY: h * 0.38, sX: x0 + cw * 0.81, sY: h * 0.975,
+          nameSize, nameW, nameX: w / 2 - (nameW + nameSize * 0.5) / 2, nameY: h * 0.57
+        };
+        /* the box the cone and the caret live in, in canvas pixels */
+        const caretRight = H.L.nameX + nameW + nameSize * 0.46 + 12, left = Math.min(w / 2 - cw * 0.3, w - caretRight) - 4;
+        H.L.dirty = { x: Math.floor(left * k), y: Math.floor((H.L.sy - 2) * k), w: Math.ceil((w - 2 * left) * k), h: Math.ceil((h - H.L.sy + 2) * k) };
+        H.full = true;
+        H.cv.width = Math.round(w * k); H.cv.height = Math.round(h * k);
+        H.el.style.setProperty("--piece-y", Math.round(h * 0.735) + "px");
+        H.el.style.setProperty("--go-y", Math.round(h * 0.83) + "px");
+        H.back = H.fore = null;
+      }
+
+      function layer(paint) {
+        const c = document.createElement("canvas");
+        c.width = H.cv.width; c.height = H.cv.height;
+        const g = c.getContext("2d");
+        g.setTransform(H.L.k, 0, 0, H.L.k, 0, 0);
+        paint(g);
+        return c;
+      }
+
+      /* one frame; once arrived, only the cone and the caret are drawn again, over two layers made once */
+      function paint(s) {
+        const g = H.cv.getContext("2d"), L = H.L, c = H.c;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        if (s.rested) {
+          const fresh = !H.back || !H.fore;
+          if (!H.back) H.back = layer((b) => field(b, L.w, L.h, c));
+          if (!H.fore) H.fore = layer((f) => { front(f, L, c, at(0, true)); lashes(f, L.w, L.h); });
+          /* waiting, only the cone breathes and the caret blinks: only their box is drawn again */
+          const r = fresh || H.full ? { x: 0, y: 0, w: H.cv.width, h: H.cv.height } : L.dirty;
+          H.full = false;
+          g.save();
+          g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
+          g.drawImage(H.back, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+          g.setTransform(L.k, 0, 0, L.k, 0, 0);
+          cone(g, L, c, s);
+          g.setTransform(1, 0, 0, 1, 0, 0);
+          g.drawImage(H.fore, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+          g.restore();
+        } else {
+          g.setTransform(L.k, 0, 0, L.k, 0, 0);
+          field(g, L.w, L.h, c); cone(g, L, c, s); front(g, L, c, s); lashes(g, L.w, L.h);
+        }
+        g.setTransform(L.k, 0, 0, L.k, 0, 0);
+        caret(g, L, c, s.caret);
+        H.el.style.setProperty("--words", s.words.toFixed(3));
+      }
+
+      function tick(now) {
+        const t = (now - H.t0) / 1000;
+        if (t < 2.2 && Math.floor(t / 0.3) !== H.lastRead) { /* the art's colours can land a moment after opening */
+          H.lastRead = Math.floor(t / 0.3);
+          const c = colours();
+          if (c.s1 !== H.c.s1 || c.s2 !== H.c.s2) { H.c = c; H.back = H.fore = null; }
+        }
+        const s = at(t);
+        s.rested = t >= T.rest;
+        paint(s);
+        H.raf = requestAnimationFrame(tick);
+      }
+
+      function stop() { cancelAnimationFrame(H.raf); H.raf = 0; }
+
+      function show() {
+        if (!H.el) return;
+        const doc = typeof getActiveDoc === "function" ? getActiveDoc() : null;
+        H.el.querySelector(".ts-home-piece").textContent = doc ? doc.title : "";
+        H.el.hidden = false;
+        H.el.classList.remove("is-gone");
+        H.open = true;
+        H.c = colours();
+        layout();
+        stop();
+        H.t0 = performance.now();
+        H.lastRead = -1;
+        if (H.still) { const s = at(0, true); s.rested = true; paint(s); }
+        else H.raf = requestAnimationFrame(tick);
+        setTimeout(() => H.open && H.el.querySelector(".ts-home-go").focus({ preventScroll: true }), 60);
+      }
+
+      /* "write:": the home goes and the piece is under your hands; instant for the checks */
+      function hide(instant) {
+        if (!H.el || !H.open) return;
+        H.open = false;
+        H.el.classList.add("is-gone");
+        setTimeout(() => { if (!H.open) { stop(); H.el.hidden = true; } }, instant ? 0 : 420);
+      }
+
+      function init() {
+        H.el = document.getElementById("tsHome");
+        if (!H.el) return;
+        H.cv = H.el.querySelector("canvas");
+        H.still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        H.el.querySelector(".ts-home-go").addEventListener("click", () => hide());
+        /* while the home is up no key reaches the studio behind it (Esc would toggle Focus there); Enter and Space
+           open the piece, Tab stays on write: */
+        window.addEventListener("keydown", (e) => {
+          if (!H.open) return;
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hide(); }
+          else if (e.key === "Tab") { e.preventDefault(); H.el.querySelector(".ts-home-go").focus({ preventScroll: true }); }
+          e.stopImmediatePropagation();
+        }, true);
+        window.addEventListener("resize", () => { if (H.open) { layout(); if (H.still) { const s = at(0, true); s.rested = true; paint(s); } } });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stop();
+          else if (H.open && !H.still && !H.raf) H.raf = requestAnimationFrame(tick);
+        });
+        show();
+      }
+
+      /* for the checks and the picture sheets: held at a moment (seconds, or "rest"), the loop stopped */
+      function hold(t) {
+        stop();
+        const s = t === "rest" ? at(0, true) : at(t);
+        s.rested = t === "rest" || t >= T.rest;
+        paint(s);
+      }
+
+      /* ---------- 4. the icon: the bookends (fixed colours, there is no song yet) ---------- */
+      function icon(px) {
+        const cv = document.createElement("canvas");
+        cv.width = cv.height = px;
+        const g = cv.getContext("2d"), u = px / 420, c = { s1: "#ff4fa3", s2: "#43e0c8" };
+        g.scale(u, u);
+        const S = 420, L = { w: S, h: S, cw: S, cx: S / 2, sy: S * 0.13 };
+        field(g, S, S, c);
+        cone(g, L, c, { cone: 1, breath: 0 });
+        surface(g, L, c, 1);
+        hollow(g, "T", S * 0.33, S * 0.58, S * 0.44, c.s1, 0.95);
+        hollow(g, "S", S * 0.67, S * 0.86, S * 0.44, c.s2, 0.95);
+        colon(g, S * 0.5, S * 0.57, S * 0.1, S * 0.022, c, 1);
+        lashes(g, S, S);
+        return cv;
+      }
+
+      return { init, show, hide, hold, icon, timing: T, running: () => !!H.raf, isOpen: () => H.open };
+    })();
+    window.addEventListener("DOMContentLoaded", () => window.TSHome.init());
   </script>
 </body>
 </html>

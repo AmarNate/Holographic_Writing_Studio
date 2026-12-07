@@ -1,8 +1,10 @@
-# Function list - TranscriptuS a2.0
+# Function list - TranscriptuS a2.1
 One line per control: what he presses, what it should do, how it's proven (check_a20 = tools/check_a20.py, a19b = tools/check_a19b.py).
 
 | Control | Should do | Proven by |
 |---|---|---|
+| the home (open, a piece opened or made) | surface, light, transcript; the piece in use; a quiet loop while it waits | check_a20 "home:" lines (up on open, loop running, drawn, no white, piece title) |
+| write: / Enter on the home | the home goes, the piece opens, the loop stops | check_a20 "home: write: ...", "home: Enter ..."; phone line |
 | Load song, Play, waterline scrubber, live lyric (click = cue) | the essay's song | a19b "song ends"; NEEDS HIS HANDS: real MP3 |
 | Lyrics (Edit, Save, Tap to time, Mark, Back, Done, Close) | lyric sheet and timing | a1.9 checks; NEEDS HIS HANDS with a song |
 | Edit / Piece / + New, chamber list | map, pieces, chambers | sweep, migration check |

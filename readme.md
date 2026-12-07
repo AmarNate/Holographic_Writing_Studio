@@ -1,4 +1,4 @@
-# TranscriptuS: Verum Simulacrum (`a2.0`)
+# TranscriptuS: Verum Simulacrum (`a2.1`)
 
 *Formerly the Push&Pull / Holographic Writing Studio. Designed and directed by Nate; built by Claude.*
 
@@ -46,6 +46,10 @@ Then visit `http://localhost:8080`.
 4. TranscriptuS will go live at `https://<your-username>.github.io/<repo-name>/`.
 
 ---
+
+## The home and the icon (a2.1)
+
+Added to an iPhone's home screen it is its own app, **TS:VS**, with its own icon (the bookends). It opens on its home: the song's surface lights, its light falls, the name is written out and its colon lights; **write:** opens the piece. It comes back whenever you open or make a piece.
 
 ## The look (a2.0)
 

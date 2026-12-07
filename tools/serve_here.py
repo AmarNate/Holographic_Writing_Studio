@@ -1,0 +1,16 @@
+"""Serves this repo's folder to a Playwright context straight from disk at http://127.0.0.1:<port>/ (no server, no
+port opened). Added a2.1 (7 Dec 2026): the checks no longer start a local http.server."""
+import mimetypes, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+async def serve(ctx, port):
+    async def handle(route):
+        path = route.request.url.split("://", 1)[1].split("/", 1)[1].split("?")[0] if "/" in route.request.url.split("://", 1)[1] else ""
+        f = os.path.join(ROOT, path or "index.html")
+        if os.path.isdir(f): f = os.path.join(f, "index.html")
+        if not os.path.isfile(f): return await route.fulfill(status=404, body="")
+        ct = mimetypes.guess_type(f)[0] or "application/octet-stream"
+        if f.endswith(".webmanifest"): ct = "application/manifest+json"
+        with open(f, "rb") as fh: await route.fulfill(status=200, body=fh.read(), headers={"content-type": ct})
+    await ctx.route(f"http://127.0.0.1:{port}/**", handle)

@@ -1,5 +1,23 @@
 # Changelog
 
+## a2.1 - 7 Dec 2026
+The icon round and the home (asked: "our own icons instead of the iOS/Safari template", and an idle home for each app that animates, small, with a little button to start). Icon A, the bookends, and the label TS:VS (his picks); storyboard approved (board 4); idle is a quiet loop on the homes only.
+
+**The icon and the home-screen app**
+- Its own icon (A, the bookends): a hollow T at the head and a hollow S at the foot, the lit colon between them, under the surface's light. Drawn by the app's own code (`TSHome.icon`, `tools/make_icon.cjs`), in icons/ (1024, 512, 192, 180).
+- `manifest.webmanifest` and the home-screen tags: added to the home screen it opens as its own app, named **TS:VS** (no more cut-off title or letter "P").
+
+**The home**
+- You start from underneath the song: the surface (the waterline) lights across the top, its cone falls onto the page, the hollow T catches the light, "TranscriptuS" is written out and its colon lights last (the speaker label), "Verum Simulacrum" comes up under it and the hollow S closes the foot. Under them: the piece in use and **write:** (a plate like every button, its colon lit).
+- While it waits: the caret after the colon blinks, the light breathes. The light is the essay's own (its art's colours), as everywhere in the studio.
+- It shows when the studio opens and whenever a piece is opened or made. write: (or Enter) takes it away and opens the piece; the loop stops with it.
+
+**Beyond the ask:** the checks serve the page to their browser straight from the repo (`tools/serve_here.py`) instead of starting a local server.
+
+**The calm rule:** the studio itself is still calm at rest (check_a20's calm lines run with the home gone). The home is the one place that moves while nobody touches it, by his ruling of 7 Dec 2026.
+
+**Not touched:** writing, the page, chambers, the floating bar, Studio, snapshots, exports, the vault key.
+
 ## a2.0 - 5 Dec 2026
 TranscriptuS gets its own look (asked: a look designed from what it is, settings that make sense, highlights and editing options, snapshots in place of the rough vault). Built from the sketch he said yes to ("YES YES YES"); rules in DESIGN.md.
 
