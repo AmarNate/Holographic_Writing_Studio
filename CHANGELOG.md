@@ -1,5 +1,14 @@
 # Changelog
 
+## a2.3b - 23 Dec 2026 - Done means done, and messages stay off the buttons
+Found by Claude on the retaken phone clip, both there in a2.3 and missed by its checks.
+
+- **Done** closed the keyboard and left the words selected, so the word bar stayed standing over the page. It lets go of the words now; the caret stays at their end.
+- **Messages** landed on what stood at the bottom: the word bar, the two buttons under the lyric sheet, a button in Studio. They stand above the word bar now, in the place of the sheet's own top line while it is open, or beside the title of an open window.
+- **Bring the sheet back** says "The sheet is back"; until now "The sheet is empty" could still be showing over the full sheet. New words, not his.
+
+**Checks:** check_a23 has a new part, message_part, on the phone and two PC windows, and a Done line in the phone part; run on a2.3 they fail. Not touched: anything he wrote, how it is kept, the pictures.
+
 ## a2.3 - 23 Dec 2026 - 22hrs on the phone, and the song without a player
 Asked: his 22hrs has to fit on his phone (a Merge there answered "too big for this browser's storage"), and steps 0 to 5 of the handoff. During the build he gave the address for the feedback spot and the maker's name.
 

@@ -30,3 +30,4 @@ Every correction Nate gave, in his words, and what proves it still holds. Every 
 | His name only on his essays; his own devices never lose 22hrs | a2.3 | check_a23 "a stranger starts", "a studio with 22hrs" lines |
 | The feedback spot goes to innate.app.builds@gmail.com; the maker is InNate Corporus | 23 Dec 2026 | check_a23 "write to me" lines |
 | TranscriptuS is for essays only; it isn't compared with his other writing or tools | 6 Dec 2026 | nothing in the app or its guide does |
+| A message never covers something he can press | a2.3b (23 Dec 2026), Claude's find | check_a23 message_part |

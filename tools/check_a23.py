@@ -453,6 +453,7 @@ def phone_part(b, url):
         t.pg.tap("#btnKeyboardDone")
         t.ev(KEYBOARD, 0)
         t.pg.wait_for_timeout(200)
+        line(f"phone, {name}: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)", t.ev("getSelection().isCollapsed && !floatBar.classList.contains('is-open')"))
         line(f"phone, {name}: Done puts the keyboard away", t.ev("document.activeElement !== writingSurface") and not t.ev("document.body.classList.contains('is-typing')"))
         t.pg.set_viewport_size({"width": 402, "height": h - 70 if h > 700 else h + 70})
         t.pg.wait_for_timeout(200)
@@ -936,7 +937,48 @@ def review_part(b, url):
 
 
 PICTURES = (heavy_file, his_file, moving_over, refused, living_with)
-PARTS = (song_part, phone_part, pc_part, writing_part, explains_part, review_part)
+# what a message stands on that could be pressed: seen at the middle of the overlap, so covered things don't count
+UNDER = """() => { const m = whisperToast.getBoundingClientRect(); return !whisperToast.classList.contains('is-shown') ? ['no message'] : [...document.querySelectorAll('button, input, textarea, select, a')].filter(e => {
+  const r = e.getBoundingClientRect(); if (!r.width || !(r.left < m.right && r.right > m.left && r.top < m.bottom && r.bottom > m.top)) return false;
+  const h = document.elementFromPoint((Math.max(r.left, m.left) + Math.min(r.right, m.right)) / 2, (Math.max(r.top, m.top) + Math.min(r.bottom, m.bottom)) / 2);
+  return h && (h === e || e.contains(h)); }).map(e => e.id || e.textContent.trim().slice(0, 30)).concat(m.left < 0 || m.right > innerWidth || m.top < 0 || m.bottom > innerHeight ? ['off the screen'] : []); }"""
+
+
+def message_part(b, url):
+    """a2.3b: a message never covers what he could press"""
+    for name, size in (("phone", (402, 874)), ("PC", (1904, 901)), ("PC, small window", (1729, 927))):
+        t = Tab(b.new_context(**(PHONE if name == "phone" else dict(viewport=dict(width=size[0], height=size[1])))), url)
+        t.ev("() => { vault.activeDocId = 'essay-22hrs'; vault.viewMode = 'single'; selectSection('intro-main'); surfaceEl().innerHTML = '<div>words to select in this line</div>'; }")
+        select(t, 0, 0, 5)
+        t.pg.wait_for_timeout(250)
+        t.ev("whisper('Copied to the clipboard just now')")
+        t.pg.wait_for_timeout(400)
+        bad = t.ev(UNDER)
+        line(f"message, {name}: stands clear of the word bar", t.ev("floatBar.classList.contains('is-open')") and not bad, bad)
+        t.ev("getSelection().removeAllRanges()")
+        t.ev("btnToggleLyrics.click()")
+        t.pg.wait_for_timeout(200)
+        for what, press, says in (("cleared", "btnClearSheet.click()", "empty"), ("back", "document.querySelector('#lyricsContainer .holo-mini-btn').click()", "is back")):
+            t.ev(press)
+            t.pg.wait_for_timeout(450)
+            bad = t.ev(UNDER)
+            line(f"message, {name}: the sheet {what} says so, over no button", says in t.pg.inner_text("#whisperToast") and not bad, bad)
+        t.pg.wait_for_timeout(2400)
+        line(f"message, {name}: the sheet's own line comes back after it", t.ev("getComputedStyle(lyricsHeadLabel).visibility") == "visible")
+        t.ev("btnCloseLyrics.click()")
+        for opener in ("btnOpenStudio", "btnOpenGuide", "btnOpenExport", "btnAddMedia", "btnOpenSnapshots", "btnOpenUnsaid", "btnSwitchPiece", "btnNewDoc"):
+            t.ev("i => document.getElementById(i).click()", opener)
+            t.pg.wait_for_timeout(150)
+            t.ev("whisper('Copied to the clipboard just now')")
+            t.pg.wait_for_timeout(350)
+            bad = t.ev(UNDER)
+            line(f"message, {name}: over nothing he could press, {opener}", not bad, bad)
+            t.ev("document.querySelectorAll('.modal-backdrop.is-open').forEach(e => e.classList.remove('is-open'))")
+        line(f"message, {name}: no page error", not t.errs, t.errs)
+        t.ctx.close() if hasattr(t, "ctx") else t.pg.context.close()
+
+
+PARTS = (song_part, phone_part, pc_part, writing_part, explains_part, review_part, message_part)
 
 
 def main():

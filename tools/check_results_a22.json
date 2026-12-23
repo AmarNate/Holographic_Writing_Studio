@@ -182,7 +182,7 @@
  {
   "check": "by itself: a snapshot is taken while he writes, labelled",
   "result": "PASS",
-  "note": "[{'note': 'by itself, every hour', 'words': 5, 'auto': True, 'unread': False, 'list': [{'id': 'essay-22hrs', 'title': 'The Push&Pull, Glitches, and the Shrouded Guardian', 'words': 5}], 'bytes': 5000}]"
+  "note": "[{'note': 'by itself, every hour', 'words': 8, 'auto': True, 'unread': False, 'list': [{'id': 'essay-22hrs', 'title': 'The Push&Pull, Glitches, and the Shrouded Guardian', 'words': 8}], 'bytes': 5025}]"
  },
  {
   "check": "by itself: not again within the hour",
@@ -197,7 +197,7 @@
  {
   "check": "by hand: one press, one dated file with the whole studio",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_2125.json"
+  "note": "TranscriptuS_2026-12-23_2315.json"
  },
  {
   "check": "shelf: thirty emptier ones later, the fullest copy is still there",
@@ -472,7 +472,7 @@
  {
   "check": "heavy: typing doesn't write the whole studio at every letter",
   "result": "PASS",
-  "note": "4 ms a letter here, 4965 letters a save"
+  "note": "10 ms a letter here, 4965 letters a save"
  },
  {
   "check": "heavy: and it is all saved a moment later",

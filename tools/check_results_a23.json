@@ -22,7 +22,7 @@
  {
   "check": "a heavy essay: a snapshot of it is one file with every picture inside",
   "result": "PASS",
-  "note": "3817539 letters"
+  "note": "3817540 letters"
  },
  {
   "check": "a heavy essay: into an empty browser and out again: identical",
@@ -315,6 +315,11 @@
   "note": ""
  },
  {
+  "check": "phone, home-screen app: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
   "check": "phone, home-screen app: Done puts the keyboard away",
   "result": "PASS",
   "note": ""
@@ -425,6 +430,11 @@
   "note": ""
  },
  {
+  "check": "phone, Chrome with its row: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
   "check": "phone, Chrome with its row: Done puts the keyboard away",
   "result": "PASS",
   "note": ""
@@ -526,6 +536,11 @@
  },
  {
   "check": "phone, Chrome without its row: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome without its row: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)",
   "result": "PASS",
   "note": ""
  },
@@ -867,7 +882,7 @@
  {
   "check": "write to me: the mail carries the message, the version and the browser, nothing else",
   "result": "PASS",
-  "note": "mailto:innate.app.builds@gmail.com?subject=TranscriptuS a2.3&body=it broke & I'd like a “thing”\n\nTranscriptuS a2.3, another device, Chrome, 1904 by 901"
+  "note": "mailto:innate.app.builds@gmail.com?subject=TranscriptuS a2.3b&body=it broke & I'd like a “thing”\n\nTranscriptuS a2.3b, another device, Chrome, 1904 by 901"
  },
  {
   "check": "Studio: a press on the version opens what's new",
@@ -902,7 +917,7 @@
  {
   "check": "review 1: Take snapshot says what is not in the file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_2115 saved, and kept on the shelf. 1 picture this device can't read is not in it"
+  "note": "TranscriptuS_2026-12-23_2317 saved, and kept on the shelf. 1 picture this device can't read is not in it"
  },
  {
   "check": "review 5: the line goes when the store answers again",
@@ -1060,6 +1075,201 @@
   "note": "[]"
  },
  {
+  "check": "message, phone: stands clear of the word bar",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: the sheet cleared says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: the sheet back says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: the sheet's own line comes back after it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnOpenStudio",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnOpenGuide",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnOpenExport",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnAddMedia",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnOpenSnapshots",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnOpenUnsaid",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnSwitchPiece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: over nothing he could press, btnNewDoc",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, phone: no page error",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: stands clear of the word bar",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: the sheet cleared says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: the sheet back says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: the sheet's own line comes back after it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnOpenStudio",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnOpenGuide",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnOpenExport",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnAddMedia",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnOpenSnapshots",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnOpenUnsaid",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnSwitchPiece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: over nothing he could press, btnNewDoc",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC: no page error",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: stands clear of the word bar",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: the sheet cleared says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: the sheet back says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: the sheet's own line comes back after it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnOpenStudio",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnOpenGuide",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnOpenExport",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnAddMedia",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnOpenSnapshots",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnOpenUnsaid",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnSwitchPiece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: over nothing he could press, btnNewDoc",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "message, PC, small window: no page error",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
   "check": "[iPhone engine] a heavy essay: it fits a phone with a 5 MB small store, and says Merged",
   "result": "PASS",
   "note": "3812322 letters in the file, 5790 in the small store"
@@ -1082,7 +1292,7 @@
  {
   "check": "[iPhone engine] a heavy essay: a snapshot of it is one file with every picture inside",
   "result": "PASS",
-  "note": "3817539 letters"
+  "note": "3817540 letters"
  },
  {
   "check": "[iPhone engine] a heavy essay: into an empty browser and out again: identical",
@@ -1375,6 +1585,11 @@
   "note": ""
  },
  {
+  "check": "[iPhone engine] phone, home-screen app: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
   "check": "[iPhone engine] phone, home-screen app: Done puts the keyboard away",
   "result": "PASS",
   "note": ""
@@ -1485,6 +1700,11 @@
   "note": ""
  },
  {
+  "check": "[iPhone engine] phone, Chrome with its row: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
   "check": "[iPhone engine] phone, Chrome with its row: Done puts the keyboard away",
   "result": "PASS",
   "note": ""
@@ -1586,6 +1806,11 @@
  },
  {
   "check": "[iPhone engine] phone, Chrome without its row: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: Done lets go of the selected words, and the word bar leaves with the keyboard (a2.3b)",
   "result": "PASS",
   "note": ""
  },
@@ -1837,7 +2062,7 @@
  {
   "check": "[iPhone engine] write to me: the mail carries the message, the version and the browser, nothing else",
   "result": "PASS",
-  "note": "mailto:innate.app.builds@gmail.com?subject=TranscriptuS a2.3&body=it broke & I'd like a “thing”\n\nTranscriptuS a2.3, Mac, Safari, 1904 by 901"
+  "note": "mailto:innate.app.builds@gmail.com?subject=TranscriptuS a2.3b&body=it broke & I'd like a “thing”\n\nTranscriptuS a2.3b, Mac, Safari, 1904 by 901"
  },
  {
   "check": "[iPhone engine] Studio: a press on the version opens what's new",
@@ -1862,7 +2087,7 @@
  {
   "check": "[iPhone engine] review 1: Take snapshot says what is not in the file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_2119 saved, and kept on the shelf. 1 picture this device can't read is not in it"
+  "note": "TranscriptuS_2026-12-23_2321 saved, and kept on the shelf. 1 picture this device can't read is not in it"
  },
  {
   "check": "[iPhone engine] review 5: the line goes when the store answers again",
@@ -2016,6 +2241,201 @@
  },
  {
   "check": "[iPhone engine] review: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: stands clear of the word bar",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: the sheet cleared says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: the sheet back says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: the sheet's own line comes back after it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnOpenStudio",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnOpenGuide",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnOpenExport",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnAddMedia",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnOpenSnapshots",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnOpenUnsaid",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnSwitchPiece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: over nothing he could press, btnNewDoc",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, phone: no page error",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: stands clear of the word bar",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: the sheet cleared says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: the sheet back says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: the sheet's own line comes back after it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnOpenStudio",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnOpenGuide",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnOpenExport",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnAddMedia",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnOpenSnapshots",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnOpenUnsaid",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnSwitchPiece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: over nothing he could press, btnNewDoc",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC: no page error",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: stands clear of the word bar",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: the sheet cleared says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: the sheet back says so, over no button",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: the sheet's own line comes back after it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnOpenStudio",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnOpenGuide",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnOpenExport",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnAddMedia",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnOpenSnapshots",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnOpenUnsaid",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnSwitchPiece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: over nothing he could press, btnNewDoc",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] message, PC, small window: no page error",
   "result": "PASS",
   "note": "[]"
  }

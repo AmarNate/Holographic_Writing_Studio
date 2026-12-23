@@ -1,4 +1,4 @@
-# DESIGN - TranscriptuS: Verum Simulacrum (a2.3)
+# DESIGN - TranscriptuS: Verum Simulacrum (a2.3b)
 
 **What it is.** A place where Nate writes from underneath the thing that pulled him in. The song sits above him like a surface, and its light falls on the page. He transcribes the truth of it, and the transcript ends where he decides.
 

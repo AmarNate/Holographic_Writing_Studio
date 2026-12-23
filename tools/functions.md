@@ -33,4 +33,4 @@ One line per control: what he presses, what it should do, how it's proven (check
 | Phone: Done (bar), Done (any other field) | puts the keyboard away | check_a23; NEEDS HIS HANDS: the real keyboard |
 | Paste, drop | words, bold, italics, links, lists, his own edits come in; a picture alone as a picture; a file is caught with a word | check_a23 writing lines; NEEDS HIS HANDS: real Word and Google Docs |
 | Cover: title, name, handle, text (type into them) | kept with every letter | check_a23 "cover text", "a name and a handle" |
-| Guide: How it works (bar, lyric line), What's new, Write to me (Open in my mail, Copy it), Done; Studio: "a2.3: what's new" | the app explains itself | check_a23 "guide:", "what's new", "write to me"; NEEDS HIS HANDS: his mail app opening |
+| Guide: How it works (bar, lyric line), What's new, Write to me (Open in my mail, Copy it), Done; Studio: "a2.3b: what's new" | the app explains itself | check_a23 "guide:", "what's new", "write to me"; NEEDS HIS HANDS: his mail app opening |

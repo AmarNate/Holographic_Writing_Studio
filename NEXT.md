@@ -1,6 +1,6 @@
 # TranscriptuS · what's next (open)
 
-Written 23 December 2026, after a2.3. This file holds what the next versions owe; the CHANGELOG holds what is done.
+Written 23 December 2026, after a2.3b. This file holds what the next versions owe; the CHANGELOG holds what is done.
 
 ## Owed, in this order
 1. REAL LUX, below. The surface band was rebuilt in a2.3, so it is finished once.
