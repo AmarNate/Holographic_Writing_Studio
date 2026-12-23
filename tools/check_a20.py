@@ -4,7 +4,7 @@ Each line proves a real result (an element made, a value saved, a file caught), 
 import asyncio, json, os, re, subprocess, sys, time, base64, struct, zlib
 from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from serve_here import serve
+from serve_here import serve, START_22
 
 PORT = 8773
 BASE = f"http://127.0.0.1:{PORT}/index.html"
@@ -70,6 +70,7 @@ async def main():
             page.on("dialog", lambda dg: asyncio.ensure_future(ans(dg)))
 
             await page.goto(BASE); await page.wait_for_timeout(1300)
+            if await page.evaluate(START_22): await page.reload(); await page.wait_for_timeout(1300)
             # ---- the home (a2.1)
             if not await page.evaluate("!!window.TSHome"):
                 rec("home: up when the studio opens", False, "this build has no home")
@@ -238,9 +239,6 @@ async def main():
             rec("Light: one colour of your choosing", s1c.lower() not in ("", "#ff4fa3", s1.lower()), s1c)
             await page.click('#segLight [data-light="art"]'); await page.wait_for_timeout(300)
             rec("Light: back to the art", await page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--song1').trim()") == s1)
-            await page.click('#segMotion [data-motion="song"]')
-            rec("Moves: with the song", await page.evaluate("document.documentElement.dataset.motion") == "song")
-            await page.click('#segMotion [data-motion="still"]')
             await page.fill('[data-hlname="1"]', "keep")
             rec("Highlight names: saved and shown on the bar", await page.evaluate("vault.a20.hlNames[0]") == "keep" and
                 await page.evaluate("document.querySelector('#floatBar [data-n=\"1\"]').title") == "Highlight: keep")
@@ -328,6 +326,7 @@ async def main():
             pp = await ph.new_page(); perr = []; pp.on("pageerror", lambda e: perr.append(str(e)))
             pp.on("dialog", lambda dg: asyncio.ensure_future(dg.accept()))
             await pp.goto(BASE); await pp.wait_for_timeout(1200)
+            if await pp.evaluate(START_22): await pp.reload(); await pp.wait_for_timeout(1200)
             if await pp.evaluate("!!window.TSHome"):
                 rec("phone: the home is up on open", await pp.evaluate("TSHome.isOpen()"))
                 await pp.tap(".ts-home-go"); await pp.wait_for_timeout(600)
@@ -339,14 +338,15 @@ async def main():
                 return r.left < 0 || r.top < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5; }).map(e => e.id || e.textContent.trim().slice(0,20))""")
             rec("phone: every control inside the screen", not out, out)
             await pp.tap("#btnMobTools"); await pp.wait_for_timeout(250)
-            has = await pp.evaluate("['btnBold','btnInsertMenu','btnOpenStudio','btnTakeSnapshot','btnModeFull'].every(id => document.getElementById('mobileTools').contains(document.getElementById(id)))")
-            rec("phone: Tools holds the desk line and the dock", has)
+            has = await pp.evaluate("['btnOpenUnsaid','btnFocusMode','btnOpenStudio','btnTakeSnapshot','btnOpenSnapshots','btnOpenExport','btnOpenGuide'].every(id => document.getElementById('mobileTools').contains(document.getElementById(id))) && ['btnUndo','btnRedo','btnInsertMenu','btnBold'].every(id => document.querySelector('.mobile-bar').contains(document.getElementById(id)))")
+            rec("phone: writing tools on the bar, the rest in Tools (a2.3)", has)
             await pp.screenshot(path=f"{OUT}/phone_tools.png")
             await pp.tap("#mobScrim"); await pp.wait_for_timeout(200)
             await select_text(pp, 1, "leaving a gap"); await pp.wait_for_timeout(300)
             fb = await pp.evaluate("(() => { const b = document.getElementById('floatBar').getBoundingClientRect(); return [document.getElementById('floatBar').classList.contains('is-open'), b.left, b.right, b.bottom, innerWidth, innerHeight]; })()")
             rec("phone: the floating bar docks above the phone bar, inside the screen", fb[0] and fb[1] >= 0 and fb[2] <= fb[4] and fb[3] <= fb[5] - 58, fb)
             await pp.screenshot(path=f"{OUT}/phone_floatbar.png")
+            if await pp.is_visible("#btnKeyboardDone"): await pp.tap("#btnKeyboardDone"); await pp.wait_for_timeout(200)
             await pp.tap("#btnMobNav"); await pp.wait_for_timeout(300)
             await pp.screenshot(path=f"{OUT}/phone_chambers.png")
             await pp.evaluate("closePhonePanels()"); await pp.wait_for_timeout(200)

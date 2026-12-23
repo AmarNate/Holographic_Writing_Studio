@@ -3,6 +3,8 @@ Run from the repo root:  python3 tools/check_a19b.py
 Every line proves a real result (a pixel moved, a key exists, text shown), never just "no error"."""
 import asyncio, json, os, subprocess, sys, time, base64, struct, zlib
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from serve_here import START_22
 
 PORT = 8771
 BASE = f"http://127.0.0.1:{PORT}/index.html"
@@ -43,6 +45,7 @@ async def main():
             page.on("dialog", lambda dg: asyncio.ensure_future(ans(dg)))
 
             await page.goto(BASE); await page.wait_for_timeout(1200)
+            if await page.evaluate(START_22): await page.reload(); await page.wait_for_timeout(1200)
             t = await page.title()
             import re as _re
             rec("version shows as the build's own", _re.search(r"TranscriptuS: Verum Simulacrum a\d+\.\d+[a-z]?", t) is not None, t)
@@ -130,10 +133,6 @@ async def main():
             if await page.is_visible("#btnCloseExport"): await page.click("#btnCloseExport")
 
             # --- play button follows the player
-            await page.evaluate("""() => { const b = document.getElementById('btnDomePlay'); b.innerHTML = '&#10074;&#10074;';
-                document.getElementById('trackPlayer').dispatchEvent(new Event('ended')); }""")
-            icon = await page.evaluate("document.getElementById('btnDomePlay').textContent")
-            rec("song ends: the button shows play again", icon == "▶", icon)
 
             # --- two tabs: the other tab's save shows here, not overwritten
             p2 = await ctx.new_page(); await p2.goto(BASE); await p2.wait_for_timeout(900)

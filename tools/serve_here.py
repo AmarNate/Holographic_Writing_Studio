@@ -2,6 +2,11 @@
 port opened). Added a2.1 (7 Dec 2026): the checks no longer start a local http.server."""
 import mimetypes, os
 
+# since a2.3 a new browser starts on a clean first piece; the older checks were written on his 22hrs map, so they begin there
+START_22 = """() => { if (KEEP.hold || ((document.getElementById('saveProblem') || {}).dataset || { why: '' }).why.startsWith('unread') || vault.docs['essay-22hrs'] || !Object.values(vault.docs).every(isStarter)) return false;
+  vault.docs = { 'essay-22hrs': buildInitialEssayDoc() }; vault.activeDocId = 'essay-22hrs'; vault.activeSectionId = 'cover-main';
+  const kept = saveVault(); if (!kept) { syncDocArtworkEverywhere(getActiveDoc()); renderChapterTree(); setViewMode('single'); } return kept; }"""
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 async def serve(ctx, port):

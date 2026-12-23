@@ -1,0 +1,1682 @@
+[
+ {
+  "check": "a heavy essay: it fits a phone with a 5 MB small store, and says Merged",
+  "result": "PASS",
+  "note": "3812322 letters in the file, 5790 in the small store"
+ },
+ {
+  "check": "a heavy essay: no picture is left in the small store",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a heavy essay: every picture shows, letter for letter the one in the file",
+  "result": "PASS",
+  "note": "1 chapters with pictures"
+ },
+ {
+  "check": "a heavy essay: and after a reload",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a heavy essay: a snapshot of it is one file with every picture inside",
+  "result": "PASS",
+  "note": "3817539 letters"
+ },
+ {
+  "check": "a heavy essay: into an empty browser and out again: identical",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a heavy essay: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "moving over: by itself on the first open, the small store lets the pictures go",
+  "result": "PASS",
+  "note": "1409 letters left"
+ },
+ {
+  "check": "moving over: a mark is only written once the big store has given the picture back",
+  "result": "PASS",
+  "note": "[[True, False, 0], [True, False, 0], [True, False, 0], [True, False, 0], [True, False, 0], [False, True, 2]]"
+ },
+ {
+  "check": "moving over: the picture is the same one, and shows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "moving over: the cover art too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "refused: a merge names the picture and asks first",
+  "result": "PASS",
+  "note": "['This browser has no room for a picture: \"the blinding\" in One.\\n\\nOK brings the words in and leaves its place empty; loading the same file later fills it. Cancel changes nothing.']"
+ },
+ {
+  "check": "refused: Cancel changes nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "refused: OK brings the words, and the place of the picture stays",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "refused: the same file brings it back once there is room",
+  "result": "PASS",
+  "note": "A picture this device had lost is back from that file"
+ },
+ {
+  "check": "refused: a picture he adds is named as not kept, and his words are",
+  "result": "PASS",
+  "note": "Your words are saved, but a picture isn't: \"mine\" in Two. This browser has no room for it.\nTake snapshot"
+ },
+ {
+  "check": "refused: a snapshot taken then still holds it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "refused: with room again it is kept and the line goes",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "refused: and there after a reload",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "refused: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "adding: a new picture is kept as a mark, and on the page as itself",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "undo: a removed picture comes back, shown and kept",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "undo: goes far back in a chapter with a heavy GIF (it held about 3 steps)",
+  "result": "PASS",
+  "note": "14"
+ },
+ {
+  "check": "two tabs: the second one shows it too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "two tabs: a picture added in one shows in the other",
+  "result": "PASS",
+  "note": "['data:image/png;base64,iVBORw0KGgoAAAANSU']"
+ },
+ {
+  "check": "two tabs: both keep their marks and their words",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "shelf: a snapshot on it is whole, pictures inside",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "roll back: the picture is back with the words",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "export: the HTML edition carries every picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "full essay: every picture shows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "sweep: a picture nothing holds stays at first",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "sweep: and goes after two days; one an essay holds never does",
+  "result": "PASS",
+  "note": "['ts-pic:f4afc3743943358eba249d92c83def66.802582']"
+ },
+ {
+  "check": "living with pictures: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "killed 2.5 s after a heavy GIF went in: the words and the GIF are back",
+  "result": "FAIL",
+  "note": "9 processes killed"
+ },
+ {
+  "check": "song: the file, its player and everything that waited for it are gone",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "+ Cue opens the sheet, the caret keeps its place",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "quotes: a press on a line puts it in the essay with its time",
+  "result": "PASS",
+  "note": "[{'sub': 'intro-main', 'n': 0, 't': '0:54', 'line': 'whatcha think, boy?'}, {'sub': 'intro-main', 'n': 1, 't': '0:23', 'line': \"22 hours and i'm fading from view\"}]"
+ },
+ {
+  "check": "waterline: a light for every quote, and the held line",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "waterline: a press on a light goes to its quote",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "held: the dot holds that line at the surface",
+  "result": "PASS",
+  "note": "{'t': '0:31', 'line': 'just wanna know about you'}"
+ },
+ {
+  "check": "clear: it says what goes and what stays; Cancel changes nothing",
+  "result": "PASS",
+  "note": "35 lines go. Your 2 quotes stay in the essay.\n\nA snapshot of now is kept on the shelf first."
+ },
+ {
+  "check": "clear: the sheet is empty, every quote is still in the essay",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "clear: the held line stays at the surface",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "clear: a snapshot of before is on the shelf",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "clear: Bring the sheet back does, whole",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "clear: still empty after a reload, the quotes too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "clear: a merge doesn't fill a sheet he emptied",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "fields: name, artist and link are kept, and the link shows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "times: 0:15, [0:15] and [00:15.20] are all understood",
+  "result": "PASS",
+  "note": "[{'t': '0:28', 'line': 'no space after it'}, {'t': '0:31', 'line': 'plain'}, {'t': '1:03', 'line': 'bracketed'}, {'t': '', 'line': 'no time at all'}]"
+ },
+ {
+  "check": "fields: something that isn't a web address is refused",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "stopwatch: it waits for him to start it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "stopwatch: each Mark is that line's time, Pause stops the clock",
+  "result": "PASS",
+  "note": "[['0:02', '0:03', '0:03', '0:04'], '0:02.3', '0:02.3']"
+ },
+ {
+  "check": "stopwatch: nothing runs once it is closed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "an essay from before with a song opens clean, name and lyrics whole, and its times are read",
+  "result": "PASS",
+  "note": "{'title': 'An old song', 'len': 200, 'lyrics': [{'t': '1:03', 'line': 'Tryna peek in'}, {'t': '0:10', 'line': 'fine'}]}"
+ },
+ {
+  "check": "song: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: the bar, the view switch and the surface are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: Tools, in groups, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: + Insert is one list, on top, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: with the keyboard up the bar stands on it, Done first",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: the line he is on is never behind the keyboard or the bar",
+  "result": "PASS",
+  "note": "[440, 480]"
+ },
+ {
+  "check": "phone, home-screen app: Lit opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: Aa opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, home-screen app: Done puts the keyboard away",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, home-screen app: the page growing or shrinking under his thumb hides nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: studioModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: guideModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: exportModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: mediaModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: newPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: switchPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: unsaidModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, home-screen app: the lyric sheet's buttons are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: any other field has its own Done above the keyboard",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: and it works",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone: everything on the bar is a finger high (44)",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, home-screen app: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: the bar, the view switch and the surface are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: Tools, in groups, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: + Insert is one list, on top, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: with the keyboard up the bar stands on it, Done first",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: the line he is on is never behind the keyboard or the bar",
+  "result": "PASS",
+  "note": "[230, 270]"
+ },
+ {
+  "check": "phone, Chrome with its row: Lit opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: Aa opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome with its row: Done puts the keyboard away",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome with its row: the page growing or shrinking under his thumb hides nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: studioModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: guideModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: exportModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: mediaModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: newPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: switchPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: unsaidModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome with its row: the lyric sheet's buttons are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: any other field has its own Done above the keyboard",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome with its row: and it works",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome with its row: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: the bar, the view switch and the surface are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: Tools, in groups, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: + Insert is one list, on top, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: with the keyboard up the bar stands on it, Done first",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: the line he is on is never behind the keyboard or the bar",
+  "result": "PASS",
+  "note": "[300, 340]"
+ },
+ {
+  "check": "phone, Chrome without its row: Lit opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: Aa opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome without its row: Done puts the keyboard away",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome without its row: the page growing or shrinking under his thumb hides nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: studioModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: guideModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: exportModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: mediaModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: newPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: switchPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: unsaidModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "phone, Chrome without its row: the lyric sheet's buttons are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: any other field has its own Done above the keyboard",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone, Chrome without its row: and it works",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone, Chrome without its row: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "PC 1904x901: every tool on screen and pressable, none over the page",
+  "result": "PASS",
+  "note": "[[], True, 32]"
+ },
+ {
+  "check": "PC 1904x901: lit-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1904x901: look-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1729x927: every tool on screen and pressable, none over the page",
+  "result": "PASS",
+  "note": "[[], True, 32]"
+ },
+ {
+  "check": "PC 1729x927: lit-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1729x927: look-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1280x720: every tool on screen and pressable, none over the page",
+  "result": "PASS",
+  "note": "[[], True, 32]"
+ },
+ {
+  "check": "PC 1280x720: lit-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1280x720: look-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1100x800: every tool on screen and pressable, none over the page",
+  "result": "PASS",
+  "note": "[[], True, 68]"
+ },
+ {
+  "check": "PC 1100x800: lit-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1100x800: look-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1024x768: every tool on screen and pressable, none over the page",
+  "result": "PASS",
+  "note": "[[], True, 68]"
+ },
+ {
+  "check": "PC 1024x768: lit-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 1024x768: look-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 820x1180: every tool on screen and pressable, none over the page",
+  "result": "PASS",
+  "note": "[[], True, 68]"
+ },
+ {
+  "check": "PC 820x1180: lit-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "PC 820x1180: look-menu opens inside the window on the lowest line",
+  "result": "PASS",
+  "note": "0"
+ },
+ {
+  "check": "list (ul): started on a new line, the words go into it",
+  "result": "PASS",
+  "note": "a paragraph<div><ul><li>first item</li><li>second</li></ul></div>"
+ },
+ {
+  "check": "list (ol): started on a new line, the words go into it",
+  "result": "PASS",
+  "note": "a paragraph<div><ol><li>first item</li><li>second</li></ol></div>"
+ },
+ {
+  "check": "list: on a line with words the caret stays at its place",
+  "result": "PASS",
+  "note": "<ul><li>already here and on</li></ul>"
+ },
+ {
+  "check": "Word: the text wins over its picture; bold, italics, link and list stay",
+  "result": "PASS",
+  "note": "<div>A plain start with <b>bold</b>, <i>slanted</i> and <a href=\"https://example.com/x\" target=\"_blank\" rel=\"noopener noreferrer\">a link</a>.</div><ul><li>first point</li><li>second point</li></ul>"
+ },
+ {
+  "check": "Word: none of its letters or colours, no bullet typed twice, no picture address",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "Word: the picture that stayed out is said",
+  "result": "PASS",
+  "note": "The text is in. A picture in it stayed out: add it with + Picture"
+ },
+ {
+  "check": "Google Docs: only what was bold is bold, lists are lists",
+  "result": "PASS",
+  "note": "<div>Google says <b>loud</b><i> and slow</i></div><ul><li>one</li><li>two</li></ul>"
+ },
+ {
+  "check": "pasting fetches nothing and runs nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "pasted words wear the page's letters and colour",
+  "result": "PASS",
+  "note": "['rgb(223, 227, 242)', True]"
+ },
+ {
+  "check": "plain lines pasted mid-line split it, each on its own",
+  "result": "PASS",
+  "note": "<div>before </div><div>one</div><div>two</div><div>three</div><div>after</div>"
+ },
+ {
+  "check": "a paste is one step back",
+  "result": "PASS",
+  "note": "<div>before after</div>"
+ },
+ {
+  "check": "one line goes into the line he is in, signs and all",
+  "result": "PASS",
+  "note": "<div>say a word &lt;b&gt;&amp; that!</div>"
+ },
+ {
+  "check": "a picture alone still comes in as a picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "his own edits come along when he moves them: highlight, light, quote, picture and its design, break, centred",
+  "result": "PASS",
+  "note": "<div>kept <mark class=\"hl hl-2\">lit up</mark> <span class=\"lit lit-1\">bright</span> <span class=\"cue-chip\" contenteditable=\"false\">[0:23 “a line”]</span></div><figure class=\"holo-media-block\" contenteditable=\"false\" data-size=\"md\" data-design=\"left\"><div class=\"holo-media-controls\"><button type=\"but"
+ },
+ {
+  "check": "a broken picture is named and nothing of it is kept",
+  "result": "PASS",
+  "note": "\"broken.jpg\" can't be read. Nothing was added."
+ },
+ {
+  "check": "a good one goes in from the same window, a GIF whole",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a text or Word file dropped anywhere is caught, with a word",
+  "result": "PASS",
+  "note": "[True, '\"notes.txt\" is a file the page can\\'t take. Open it and paste its text here']"
+ },
+ {
+  "check": "cover text: kept while he types, with its lines",
+  "result": "PASS",
+  "note": "'line one\\nline two'"
+ },
+ {
+  "check": "cover text: and after a reload, on the cover, in the full essay and in the exports",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "bold switched on in one chapter doesn't reach the next",
+  "result": "PASS",
+  "note": "['<b>loud</b>', 'plain words']"
+ },
+ {
+  "check": "no old jargon speaks any more",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "writing: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "a stranger starts on a clean first piece, nobody's name on it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "an empty art box is quiet, not the browser's broken picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "an essay with no name on it exports without one",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a name and a handle are his to write on the cover, kept as he types",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "and the exports wear them",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the next piece carries the same name",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "a studio with 22hrs written: exactly as it was",
+  "result": "PASS",
+  "note": "{'essay-22hrs': 'The Push&Pull, Glitches, and the Shrouded Guardian'}"
+ },
+ {
+  "check": "a studio with 22hrs empty: exactly as it was",
+  "result": "PASS",
+  "note": "{'essay-22hrs': 'The Push&Pull, Glitches, and the Shrouded Guardian'}"
+ },
+ {
+  "check": "a studio with 22hrs never had it: exactly as it was",
+  "result": "PASS",
+  "note": "{'doc-1': 'Other'}"
+ },
+ {
+  "check": "a snapshot on a new device: its essays, and no empty Untitled beside them",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "guide: opens on how it works, with the build's own version",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "guide: it shows, and can be tried",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "what's new: this version first, then the ones before",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "write to me: the address and the maker are there",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "write to me: the mail carries the message, the version and the browser, nothing else",
+  "result": "PASS",
+  "note": "mailto:innate.app.builds@gmail.com?subject=TranscriptuS a2.3&body=it broke & I'd like a “thing”\n\nTranscriptuS a2.3, another device, Chrome, 1904 by 901"
+ },
+ {
+  "check": "Studio: a press on the version opens what's new",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "keyboard: a window holds the focus, and gives it back where it was",
+  "result": "PASS",
+  "note": "{}"
+ },
+ {
+  "check": "keyboard: Load snapshot can be reached",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "explains: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: it fits a phone with a 5 MB small store, and says Merged",
+  "result": "PASS",
+  "note": "3812322 letters in the file, 5790 in the small store"
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: no picture is left in the small store",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: every picture shows, letter for letter the one in the file",
+  "result": "PASS",
+  "note": "1 chapters with pictures"
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: and after a reload",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: a snapshot of it is one file with every picture inside",
+  "result": "PASS",
+  "note": "3817539 letters"
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: into an empty browser and out again: identical",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] a heavy essay: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] moving over: by itself on the first open, the small store lets the pictures go",
+  "result": "PASS",
+  "note": "1409 letters left"
+ },
+ {
+  "check": "[iPhone engine] moving over: a mark is only written once the big store has given the picture back",
+  "result": "PASS",
+  "note": "[[True, False, 0], [True, False, 0], [True, False, 0], [True, False, 0], [True, False, 0], [False, True, 2]]"
+ },
+ {
+  "check": "[iPhone engine] moving over: the picture is the same one, and shows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] moving over: the cover art too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] refused: a merge names the picture and asks first",
+  "result": "PASS",
+  "note": "['This browser has no room for a picture: \"the blinding\" in One.\\n\\nOK brings the words in and leaves its place empty; loading the same file later fills it. Cancel changes nothing.']"
+ },
+ {
+  "check": "[iPhone engine] refused: Cancel changes nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] refused: OK brings the words, and the place of the picture stays",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] refused: the same file brings it back once there is room",
+  "result": "PASS",
+  "note": "A picture this device had lost is back from that file"
+ },
+ {
+  "check": "[iPhone engine] refused: a picture he adds is named as not kept, and his words are",
+  "result": "PASS",
+  "note": "Your words are saved, but a picture isn't: \"mine\" in Two. This browser has no room for it.\nTake snapshot"
+ },
+ {
+  "check": "[iPhone engine] refused: a snapshot taken then still holds it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] refused: with room again it is kept and the line goes",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] refused: and there after a reload",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] refused: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] adding: a new picture is kept as a mark, and on the page as itself",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] undo: a removed picture comes back, shown and kept",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] undo: goes far back in a chapter with a heavy GIF (it held about 3 steps)",
+  "result": "PASS",
+  "note": "14"
+ },
+ {
+  "check": "[iPhone engine] two tabs: the second one shows it too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] two tabs: a picture added in one shows in the other",
+  "result": "PASS",
+  "note": "['data:image/png;base64,iVBORw0KGgoAAAANSU']"
+ },
+ {
+  "check": "[iPhone engine] two tabs: both keep their marks and their words",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] shelf: a snapshot on it is whole, pictures inside",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] roll back: the picture is back with the words",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] export: the HTML edition carries every picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] full essay: every picture shows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] sweep: a picture nothing holds stays at first",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] sweep: and goes after two days; one an essay holds never does",
+  "result": "PASS",
+  "note": "['ts-pic:f4afc3743943358eba249d92c83def66.802582']"
+ },
+ {
+  "check": "[iPhone engine] living with pictures: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] killed 2.5 s after a heavy GIF went in: the words and the GIF are back",
+  "result": "PASS",
+  "note": "2 processes killed"
+ },
+ {
+  "check": "[iPhone engine] song: the file, its player and everything that waited for it are gone",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] + Cue opens the sheet, the caret keeps its place",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] quotes: a press on a line puts it in the essay with its time",
+  "result": "PASS",
+  "note": "[{'sub': 'intro-main', 'n': 0, 't': '0:54', 'line': 'whatcha think, boy?'}, {'sub': 'intro-main', 'n': 1, 't': '0:23', 'line': \"22 hours and i'm fading from view\"}]"
+ },
+ {
+  "check": "[iPhone engine] waterline: a light for every quote, and the held line",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] waterline: a press on a light goes to its quote",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] held: the dot holds that line at the surface",
+  "result": "PASS",
+  "note": "{'t': '0:31', 'line': 'just wanna know about you'}"
+ },
+ {
+  "check": "[iPhone engine] clear: it says what goes and what stays; Cancel changes nothing",
+  "result": "PASS",
+  "note": "35 lines go. Your 2 quotes stay in the essay.\n\nA snapshot of now is kept on the shelf first."
+ },
+ {
+  "check": "[iPhone engine] clear: the sheet is empty, every quote is still in the essay",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] clear: the held line stays at the surface",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] clear: a snapshot of before is on the shelf",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] clear: Bring the sheet back does, whole",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] clear: still empty after a reload, the quotes too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] clear: a merge doesn't fill a sheet he emptied",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] fields: name, artist and link are kept, and the link shows",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] times: 0:15, [0:15] and [00:15.20] are all understood",
+  "result": "PASS",
+  "note": "[{'t': '0:28', 'line': 'no space after it'}, {'t': '0:31', 'line': 'plain'}, {'t': '1:03', 'line': 'bracketed'}, {'t': '', 'line': 'no time at all'}]"
+ },
+ {
+  "check": "[iPhone engine] fields: something that isn't a web address is refused",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] stopwatch: it waits for him to start it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] stopwatch: each Mark is that line's time, Pause stops the clock",
+  "result": "PASS",
+  "note": "[['0:02', '0:03', '0:03', '0:04'], '0:02.3', '0:02.3']"
+ },
+ {
+  "check": "[iPhone engine] stopwatch: nothing runs once it is closed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] an essay from before with a song opens clean, name and lyrics whole, and its times are read",
+  "result": "PASS",
+  "note": "{'title': 'An old song', 'len': 200, 'lyrics': [{'t': '1:03', 'line': 'Tryna peek in'}, {'t': '0:10', 'line': 'fine'}]}"
+ },
+ {
+  "check": "[iPhone engine] song: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: the bar, the view switch and the surface are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: Tools, in groups, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: + Insert is one list, on top, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: with the keyboard up the bar stands on it, Done first",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: the line he is on is never behind the keyboard or the bar",
+  "result": "PASS",
+  "note": "[440, 480]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: Lit opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: Aa opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: Done puts the keyboard away",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: the page growing or shrinking under his thumb hides nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: studioModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: guideModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: exportModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: mediaModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: newPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: switchPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: unsaidModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: the lyric sheet's buttons are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: any other field has its own Done above the keyboard",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: and it works",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone: everything on the bar is a finger high (44)",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, home-screen app: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: the bar, the view switch and the surface are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: Tools, in groups, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: + Insert is one list, on top, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: with the keyboard up the bar stands on it, Done first",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: the line he is on is never behind the keyboard or the bar",
+  "result": "PASS",
+  "note": "[230, 270]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: Lit opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: Aa opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: Done puts the keyboard away",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: the page growing or shrinking under his thumb hides nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: studioModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: guideModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: exportModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: mediaModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: newPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: switchPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: unsaidModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: the lyric sheet's buttons are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: any other field has its own Done above the keyboard",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: and it works",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome with its row: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: the bar, the view switch and the surface are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: Tools, in groups, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: + Insert is one list, on top, all in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: with the keyboard up the bar stands on it, Done first",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: the line he is on is never behind the keyboard or the bar",
+  "result": "PASS",
+  "note": "[300, 340]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: Lit opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: Aa opens upward, all four in reach with the keyboard up",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: and it does it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: Done puts the keyboard away",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: the page growing or shrinking under his thumb hides nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: studioModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: guideModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: exportModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: mediaModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: newPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: switchPieceModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: unsaidModal is whole, and no field makes the page zoom",
+  "result": "PASS",
+  "note": "[[], []]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: the lyric sheet's buttons are in reach",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: any other field has its own Done above the keyboard",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: and it works",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] phone, Chrome without its row: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] list (ul): started on a new line, the words go into it",
+  "result": "PASS",
+  "note": "a paragraph<div><ul><li>first item</li><li>second</li></ul></div>"
+ },
+ {
+  "check": "[iPhone engine] list (ol): started on a new line, the words go into it",
+  "result": "PASS",
+  "note": "a paragraph<div><ol><li>first item</li><li>second</li></ol></div>"
+ },
+ {
+  "check": "[iPhone engine] list: on a line with words the caret stays at its place",
+  "result": "PASS",
+  "note": "<ul><li><span style=\"caret-color: color(srgb 0.604706 0.543529 1); font-family: var(--font-writing); font-size: var(--writing-size);\">already here and on</span><br></li></ul>"
+ },
+ {
+  "check": "[iPhone engine] Word: the text wins over its picture; bold, italics, link and list stay",
+  "result": "PASS",
+  "note": "<div>A plain start with <b>bold</b>, <i>slanted</i> and <a href=\"https://example.com/x\" target=\"_blank\" rel=\"noopener noreferrer\">a link</a>.</div><ul><li>first point</li><li>second point</li></ul>"
+ },
+ {
+  "check": "[iPhone engine] Word: none of its letters or colours, no bullet typed twice, no picture address",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] Word: the picture that stayed out is said",
+  "result": "PASS",
+  "note": "The text is in. A picture in it stayed out: add it with + Picture"
+ },
+ {
+  "check": "[iPhone engine] Google Docs: only what was bold is bold, lists are lists",
+  "result": "PASS",
+  "note": "<div>Google says <b>loud</b><i> and slow</i></div><ul><li>one</li><li>two</li></ul>"
+ },
+ {
+  "check": "[iPhone engine] pasting fetches nothing and runs nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] pasted words wear the page's letters and colour",
+  "result": "PASS",
+  "note": "['rgb(223, 227, 242)', True]"
+ },
+ {
+  "check": "[iPhone engine] plain lines pasted mid-line split it, each on its own",
+  "result": "PASS",
+  "note": "<div>before </div><div>one</div><div>two</div><div>three</div><div>after</div>"
+ },
+ {
+  "check": "[iPhone engine] a paste is one step back",
+  "result": "PASS",
+  "note": "<div>before after</div>"
+ },
+ {
+  "check": "[iPhone engine] one line goes into the line he is in, signs and all",
+  "result": "PASS",
+  "note": "<div>say a word &lt;b&gt;&amp; that!</div>"
+ },
+ {
+  "check": "[iPhone engine] a picture alone still comes in as a picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] his own edits come along when he moves them: highlight, light, quote, picture and its design, break, centred",
+  "result": "PASS",
+  "note": "<div>kept <mark class=\"hl hl-2\">lit up</mark> <span class=\"lit lit-1\">bright</span> <span class=\"cue-chip\" contenteditable=\"false\">[0:23 “a line”]</span></div><figure class=\"holo-media-block\" contenteditable=\"false\" data-size=\"md\" data-design=\"left\"><div class=\"holo-media-controls\"><button type=\"but"
+ },
+ {
+  "check": "[iPhone engine] a broken picture is named and nothing of it is kept",
+  "result": "PASS",
+  "note": "\"broken.jpg\" can't be read. Nothing was added."
+ },
+ {
+  "check": "[iPhone engine] a good one goes in from the same window, a GIF whole",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] a text or Word file dropped anywhere is caught, with a word",
+  "result": "PASS",
+  "note": "[True, '\"notes.txt\" is a file the page can\\'t take. Open it and paste its text here']"
+ },
+ {
+  "check": "[iPhone engine] cover text: kept while he types, with its lines",
+  "result": "PASS",
+  "note": "'line one\\nline two'"
+ },
+ {
+  "check": "[iPhone engine] cover text: and after a reload, on the cover, in the full essay and in the exports",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] bold switched on in one chapter doesn't reach the next",
+  "result": "PASS",
+  "note": "['<b>loud</b>', 'plain words']"
+ },
+ {
+  "check": "[iPhone engine] no old jargon speaks any more",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] writing: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] a stranger starts on a clean first piece, nobody's name on it",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] an empty art box is quiet, not the browser's broken picture",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] an essay with no name on it exports without one",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] a name and a handle are his to write on the cover, kept as he types",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] and the exports wear them",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] the next piece carries the same name",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] a studio with 22hrs written: exactly as it was",
+  "result": "PASS",
+  "note": "{'essay-22hrs': 'The Push&Pull, Glitches, and the Shrouded Guardian'}"
+ },
+ {
+  "check": "[iPhone engine] a studio with 22hrs empty: exactly as it was",
+  "result": "PASS",
+  "note": "{'essay-22hrs': 'The Push&Pull, Glitches, and the Shrouded Guardian'}"
+ },
+ {
+  "check": "[iPhone engine] a studio with 22hrs never had it: exactly as it was",
+  "result": "PASS",
+  "note": "{'doc-1': 'Other'}"
+ },
+ {
+  "check": "[iPhone engine] a snapshot on a new device: its essays, and no empty Untitled beside them",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] guide: opens on how it works, with the build's own version",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] guide: it shows, and can be tried",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] what's new: this version first, then the ones before",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] write to me: the address and the maker are there",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] write to me: the mail carries the message, the version and the browser, nothing else",
+  "result": "PASS",
+  "note": "mailto:innate.app.builds@gmail.com?subject=TranscriptuS a2.3&body=it broke & I'd like a “thing”\n\nTranscriptuS a2.3, Mac, Safari, 1904 by 901"
+ },
+ {
+  "check": "[iPhone engine] Studio: a press on the version opens what's new",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] explains: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ }
+]

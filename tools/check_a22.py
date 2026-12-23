@@ -3,6 +3,8 @@ Run from the repo root:  python3 tools/check_a22.py
 Every line proves what is really kept, read back from the browser's own storage."""
 import contextlib, functools, http.server, json, os, re, shutil, signal, subprocess, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from serve_here import START_22
 
 ROOT = os.environ.get("TS_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KEY = "nate_writing_studio_vault_v1"
@@ -31,8 +33,9 @@ def line(name, ok, note=""):
 class Tab:
     """one open studio: its questions are answered yes unless told otherwise"""
 
-    def __init__(self, ctx, url, home=False):
+    def __init__(self, ctx, url, home=False, stranger=False):
         self.pg = ctx.new_page()
+        self.stranger = stranger
         self.asked, self.yes, self.errs = [], True, []
         self.pg.on("dialog", self.answer)
         self.pg.on("pageerror", lambda e: self.errs.append(str(e)[:200]))
@@ -46,6 +49,11 @@ class Tab:
     def settle(self, home=False):
         self.pg.wait_for_function("typeof KEEP !== 'undefined' && window.TSHome")
         self.pg.wait_for_timeout(500)
+        if not self.stranger and self.pg.evaluate(START_22):
+            self.pg.wait_for_timeout(100)
+            self.pg.reload()
+            self.pg.wait_for_function("typeof KEEP !== 'undefined' && window.TSHome")
+            self.pg.wait_for_timeout(500)
         if not home:
             self.pg.evaluate("TSHome.hide(true)")
             self.pg.wait_for_timeout(80)
@@ -475,7 +483,7 @@ def unreadable_lines(b, url):
     ctx.add_init_script("indexedDB.open = () => { throw new DOMException('denied', 'SecurityError'); };")
     t.pg.reload()
     t.settle()
-    t.write("intro-main", "new")
+    t.write(t.ev("flattenSections(getActiveDoc())[1].subId"), "new")
     line("unreadable and no shelf: the original stays untouched", t.ev(f"localStorage.getItem('{KEY}')") == "{broken his words")
     with t.pg.expect_download() as d:
         t.pg.locator("#saveProblem button").click()

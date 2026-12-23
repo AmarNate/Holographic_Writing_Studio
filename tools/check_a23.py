@@ -310,9 +310,422 @@ def killed(p, url, engine):
     c.close()
     shutil.rmtree(home, ignore_errors=True)
 
+# ---------- 1 and 2. the song, its sheet, its times ----------
+def song_part(b, url):
+    ctx = b.new_context(**PC)
+    t = Tab(ctx, url)
+    left = t.ev("[...document.querySelectorAll('audio, #domeScrubber, #btnDomePlay, #audioFileInput, #segMotion')].map(e => e.id)")
+    line("song: the file, its player and everything that waited for it are gone", not left, left)
+    t.write("intro-main", "First ")
+    t.press("#btnCue")
+    line("+ Cue opens the sheet, the caret keeps its place", t.pg.locator("#lyricsDrawer.is-open").count() == 1)
+    t.press(".lyric-row:nth-child(12) .lyric-line-btn")
+    t.press(".lyric-row:nth-child(3) .lyric-line-btn")
+    q = t.ev("quotesIn(getActiveDoc())")
+    line("quotes: a press on a line puts it in the essay with its time", len(q) == 2 and all(x["t"] and x["line"] for x in q), q)
+    line("waterline: a light for every quote, and the held line", t.pg.locator(".water-light").count() == 2 and t.pg.locator(".water-held").count() == 1)
+    t.ev("selectSection('felt-pulse')")
+    t.press(".water-light >> nth=0")
+    line("waterline: a press on a light goes to its quote", t.ev("vault.activeSectionId") == "intro-main")
+    before, n = t.ev("getActiveDoc().sections['intro-main']"), t.ev("docSong(getActiveDoc()).lyrics.length")
+    t.ev("document.querySelector('.lyric-row:nth-child(5) .lyric-hold').click()")
+    held = t.ev("docSong(getActiveDoc()).held")
+    line("held: the dot holds that line at the surface", held and held["line"] in t.pg.inner_text("#domeLiveLyric"), held)
+    t.yes = False
+    t.press("#btnClearSheet")
+    line("clear: it says what goes and what stays; Cancel changes nothing", f"{n} lines go" in t.asked[-1][1] and "2 quotes stay" in t.asked[-1][1] and t.ev("docSong(getActiveDoc()).lyrics.length") == n, t.asked[-1][1])
+    t.yes = True
+    t.press("#btnClearSheet")
+    t.pg.wait_for_timeout(600)
+    k = t.kept()["docs"]["essay-22hrs"]
+    line("clear: the sheet is empty, every quote is still in the essay", k["song"]["lyrics"] == [] and k["sections"]["intro-main"] == before)
+    line("clear: the held line stays at the surface", held["line"] in t.pg.inner_text("#domeLiveLyric"))
+    line("clear: a snapshot of before is on the shelf", any("before clearing" in e["note"] for e in t.shelf()))
+    t.pg.locator("#lyricsContainer .holo-mini-btn").click()
+    line("clear: Bring the sheet back does, whole", t.ev("docSong(getActiveDoc()).lyrics.length") == n and not t.ev("docSong(getActiveDoc()).cleared"))
+    whole = t.kept()["docs"]["essay-22hrs"]
+    t.press("#btnClearSheet")
+    t.pg.wait_for_timeout(500)
+    t.pg.reload()
+    t.settle()
+    line("clear: still empty after a reload, the quotes too", t.ev("docSong(getActiveDoc()).lyrics.length") == 0 and len(t.ev("quotesIn(getActiveDoc())")) == 2)
+    whole["sections"]["felt-pulse"] = "from the other device"
+    t.load(snap(whole))
+    t.press("#btnLoadMerge", True)
+    line("clear: a merge doesn't fill a sheet he emptied", t.ev("docSong(getActiveDoc()).lyrics.length") == 0 and "other device" in json.dumps(t.kept()))
+    # the fields and the times
+    t.press("#btnSongName")
+    t.pg.fill("#songTitleInput", "Alien")
+    t.pg.fill("#songArtistInput", "Somebody")
+    t.pg.fill("#songLinkInput", "music.example.com/alien")
+    t.pg.fill("#lyricsEditText", "[00:28.31]no space after it\n0:31 plain\n[1:03] bracketed\nno time at all")
+    t.press("#btnLyricsSave")
+    got = t.kept()["docs"]["essay-22hrs"]["song"]
+    line("fields: name, artist and link are kept, and the link shows", got["title"] == "Alien" and got["artist"] == "Somebody" and t.pg.get_attribute("#songLink", "href") == "https://music.example.com/alien" and t.pg.locator("#songLink").is_visible())
+    line("times: 0:15, [0:15] and [00:15.20] are all understood", [(x["t"], x["line"]) for x in got["lyrics"]] == [("0:28", "no space after it"), ("0:31", "plain"), ("1:03", "bracketed"), ("", "no time at all")], got["lyrics"])
+    t.press("#btnSongName")
+    t.pg.fill("#songLinkInput", "javascript:alert(1)")
+    t.press("#btnLyricsSave")
+    line("fields: something that isn't a web address is refused", t.kept()["docs"]["essay-22hrs"]["song"]["link"].startswith("https://music"))
+    t.press("#btnLyricsCancel")
+    t.press("#btnTimeLyrics")
+    line("stopwatch: it waits for him to start it", t.pg.inner_text("#tapClock") == "0:00.0" and "Start" in t.pg.inner_text("#btnTapMark"))
+    t.press("#btnTapMark")
+    t.pg.wait_for_timeout(1900)
+    t.press("#btnTapMark")
+    t.press("#btnTapPause")
+    a = t.pg.inner_text("#tapClock")
+    t.pg.wait_for_timeout(700)
+    b2 = t.pg.inner_text("#tapClock")
+    t.press("#btnTapMark")
+    for _ in range(3):
+        t.pg.wait_for_timeout(500)
+        t.press("#btnTapMark")
+    ts = t.ev("docSong(getActiveDoc()).lyrics.map(l => l.t)")
+    line("stopwatch: each Mark is that line's time, Pause stops the clock", ts[0] == "0:02" and a == b2 and all(ts) and ts == sorted(ts), [ts, a, b2])
+    t.press("#btnTapDone")
+    line("stopwatch: nothing runs once it is closed", not t.ev("TAP.on"))
+    old = essay("doc-old", "From before", One="x")
+    old["song"] = {"title": "An old song", "len": 200, "lyrics": [{"t": "", "line": "[01:03.65]Tryna peek in"}, {"t": "0:10", "line": "fine"}]}
+    t.press("#btnCloseLyrics")
+    t.load(snap(old))
+    t.press("#btnLoadMerge", True)
+    got = t.kept()["docs"]["doc-old"]["song"]
+    line("an essay from before with a song opens clean, name and lyrics whole, and its times are read", got["title"] == "An old song" and got["lyrics"] == [{"t": "1:03", "line": "Tryna peek in"}, {"t": "0:10", "line": "fine"}], got)
+    line("song: zero page errors", not t.errs, t.errs)
+    ctx.close()
+
+
+# ---------- 3. the phone ----------
+OFF = """(sel) => [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(); if (!r.width || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return false;
+  e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(), h = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2);
+  return q.left < -0.5 || q.top < 0 || q.right > innerWidth + 0.5 || q.bottom > (window.visualViewport.height + 0.5) || !h || !(e === h || e.contains(h)); }).map(e => e.id || e.dataset.insert || e.dataset.press || e.textContent.trim().slice(0, 20))"""
+SMALLER = """(sel) => [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.height < 43.5; }).map(e => [e.id || e.textContent.trim().slice(0, 20), Math.round(e.getBoundingClientRect().height)])"""
+KEYBOARD = """(h) => { const v = window.visualViewport; if (h) Object.defineProperty(v, 'height', { get: () => innerHeight - h, configurable: true }); else delete v.height; v.dispatchEvent(new Event('resize')); }"""
+
+
+def select(t, block, start, end):
+    t.ev("""([b, s, e]) => { const w = document.createTreeWalker(writingSurface.children[b], 4), n = w.nextNode(), r = document.createRange(); r.setStart(n, s); r.setEnd(n, e);
+      const g = getSelection(); g.removeAllRanges(); g.addRange(r); }""", [block, start, end])
+    t.pg.wait_for_timeout(250)
+
+
+def phone_part(b, url):
+    """three times: the home-screen app, Chrome with its bottom row, Chrome without it"""
+    for name, h in (("home-screen app", 874), ("Chrome with its row", 664), ("Chrome without its row", 734)):
+        ctx = b.new_context(**{**PHONE, "viewport": {"width": 402, "height": h}})
+        t = Tab(ctx, url)
+        t.ev("getActiveDoc().sections['intro-main'] = Array.from({ length: 30 }, (_, i) => `<div>line ${i} with words to select in it</div>`).join(''); saveVault(); selectSection('intro-main')")
+        bad = t.ev(OFF, ".mobile-bar button, .phone-top button, .audio-dome-wrap button")
+        line(f"phone, {name}: the bar, the view switch and the surface are in reach", not bad, bad)
+        t.pg.tap("#btnMobTools")
+        t.pg.wait_for_timeout(200)
+        bad = t.ev(OFF, "#mobileTools button")
+        line(f"phone, {name}: Tools, in groups, all in reach", not bad and t.pg.locator(".tool-head").count() == 3, bad)
+        t.pg.tap("#btnMobTools")
+        t.pg.tap("#btnInsertMenu")
+        t.pg.wait_for_timeout(200)
+        bad = t.ev(OFF, "#insertMenu .t-pop button")
+        line(f"phone, {name}: + Insert is one list, on top, all in reach", not bad, bad)
+        t.pg.evaluate("document.getElementById('insertMenu').classList.remove('is-open')")
+        t.pg.locator("#writingSurface > div").nth(2).tap()
+        t.pg.wait_for_timeout(200)
+        t.ev(KEYBOARD, 336)
+        t.pg.wait_for_timeout(250)
+        bad = t.ev(OFF, ".mobile-bar button")
+        line(f"phone, {name}: with the keyboard up the bar stands on it, Done first", not bad and t.pg.locator("#btnKeyboardDone").is_visible() and t.ev("Math.round(document.querySelector('.mobile-bar').getBoundingClientRect().bottom)") == h - 336, bad)
+        t.ev("() => { surfaceEl().focus(); placeCaretAtEnd(writingSurface.children[12]); }")
+        t.ev(KEYBOARD, 0)
+        t.ev(KEYBOARD, 336)
+        t.pg.wait_for_timeout(150)
+        low = t.ev("(() => { const r = getSelection().getRangeAt(0).getClientRects()[0] || getSelection().anchorNode.getBoundingClientRect(); return [Math.round(r.bottom), Math.round(document.querySelector('.mobile-bar').getBoundingClientRect().top)]; })()")
+        line(f"phone, {name}: the line he is on is never behind the keyboard or the bar", low[0] <= low[1], low)
+        select(t, 12, 0, 8)
+        for menu in ("lit-menu", "look-menu"):
+            t.pg.tap(f'[data-fb="{menu}"]')
+            t.pg.wait_for_timeout(150)
+            bad = t.ev(OFF, ".fb-menu.is-open .fb-pop button")
+            line(f"phone, {name}: {'Lit' if menu == 'lit-menu' else 'Aa'} opens upward, all four in reach with the keyboard up", not bad and t.pg.locator(".fb-menu.is-open .fb-pop button").count() == 4, bad)
+        if h == 874:
+            t.pg.screenshot(path=f"{OUT}/phone_keyboard_{TAG[0].strip(' []') or 'chrome'}.png")
+        t.pg.tap('[data-look="loud"]')
+        line(f"phone, {name}: and it does it", "look-loud" in json.dumps(t.kept()["docs"]["essay-22hrs"]["sections"]["intro-main"]))
+        t.pg.tap("#btnKeyboardDone")
+        t.ev(KEYBOARD, 0)
+        t.pg.wait_for_timeout(200)
+        line(f"phone, {name}: Done puts the keyboard away", t.ev("document.activeElement !== writingSurface") and not t.ev("document.body.classList.contains('is-typing')"))
+        t.pg.set_viewport_size({"width": 402, "height": h - 70 if h > 700 else h + 70})
+        t.pg.wait_for_timeout(200)
+        bad = t.ev(OFF, ".mobile-bar button")
+        line(f"phone, {name}: the page growing or shrinking under his thumb hides nothing", not bad, bad)
+        t.pg.set_viewport_size({"width": 402, "height": h})
+        for opener, win in (("btnOpenStudio", "studioModal"), ("btnOpenGuide", "guideModal"), ("btnOpenExport", "exportModal"), ("btnAddMedia", "mediaModal"), ("btnNewDoc", "newPieceModal"), ("btnSwitchPiece", "switchPieceModal"), ("btnOpenUnsaid", "unsaidModal")):
+            t.ev("i => document.getElementById(i).click()", opener)
+            t.pg.wait_for_timeout(120)
+            bad = t.ev(base.REACH, "#" + win)
+            small = t.ev("w => [...document.querySelectorAll(`#${w} input:not([type=file]):not([type=color]):not([type=radio]), #${w} textarea, #${w} select`)].filter(e => e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.id)", win)
+            line(f"phone, {name}: {win} is whole, and no field makes the page zoom", not bad and not small, [bad, small])
+            t.ev("w => document.getElementById(w).classList.remove('is-open')", win)
+            t.pg.wait_for_timeout(60)
+        t.pg.tap("#btnToggleLyrics")
+        t.pg.wait_for_timeout(150)
+        bad = t.ev(OFF, "#lyricsDrawer .drawer-head-tools button, #lyricsDrawer .sheet-foot button")
+        line(f"phone, {name}: the lyric sheet's buttons are in reach", not bad, bad)
+        t.ev("document.getElementById('btnEditLyrics').click()")
+        t.pg.locator("#lyricsEditText").tap()
+        t.ev(KEYBOARD, 336)
+        t.pg.wait_for_timeout(200)
+        bad = t.ev(OFF, "#btnFieldDone")
+        line(f"phone, {name}: any other field has its own Done above the keyboard", t.pg.locator("#btnFieldDone").is_visible() and not bad, bad)
+        t.pg.tap("#btnFieldDone")
+        line(f"phone, {name}: and it works", t.ev("document.activeElement.id") != "lyricsEditText")
+        t.ev(KEYBOARD, 0)
+        t.press("#btnCloseLyrics")
+        if h == 874:
+            small = t.ev(SMALLER, ".mobile-bar button, .phone-top button, .float-bar button")
+            line("phone: everything on the bar is a finger high (44)", not small, small)
+        line(f"phone, {name}: zero page errors", not t.errs, t.errs)
+        ctx.close()
+
+
+def pc_part(b, url):
+    for w, h in ((1904, 901), (1729, 927), (1280, 720), (1100, 800), (1024, 768), (820, 1180)):
+        ctx = b.new_context(viewport={"width": w, "height": h})
+        t = Tab(ctx, url)
+        t.ev("getActiveDoc().sections['intro-main'] = Array.from({ length: 30 }, (_, i) => `<div>line ${i} with words to select in it</div>`).join(''); saveVault(); selectSection('intro-main')")
+        bad = t.ev(OFF, ".hud-top-right button, .audio-dome-wrap button, .stage-bottom-bar button, .crescent-dock button")
+        over = t.ev("document.querySelector('.hud-top-right').getBoundingClientRect().bottom <= document.querySelector('.stage-viewport').getBoundingClientRect().top")
+        rows = t.ev("Math.round(document.querySelector('.hud-top-right').getBoundingClientRect().height)")
+        line(f"PC {w}x{h}: every tool on screen and pressable, none over the page", not bad and over and (w < 1200 or rows < 34), [bad, over, rows])
+        last = t.ev("(() => { const v = document.querySelector('.stage-viewport').getBoundingClientRect().bottom; return [...writingSurface.children].findLastIndex(e => e.getBoundingClientRect().bottom < v - 6); })()")
+        select(t, last, 0, 8)
+        for menu in ("lit-menu", "look-menu"):
+            t.pg.click(f'[data-fb="{menu}"]')
+            bad = t.ev("[...document.querySelectorAll('.fb-menu.is-open .fb-pop button')].filter(e => { const r = e.getBoundingClientRect(); return r.bottom > innerHeight || r.right > innerWidth || r.top < 0; }).length")
+            line(f"PC {w}x{h}: {menu} opens inside the window on the lowest line", bad == 0, bad)
+        ctx.close()
+
+
+# ---------- 4. writing and pasting ----------
+PASTE = """(items) => { const s = document.getElementById('writingSurface'); s.focus(); const dt = new DataTransfer();
+  for (const [t, v] of items) { if (t.startsWith('image/')) dt.items.add(new File([Uint8Array.from(atob(v), c => c.charCodeAt(0))], 'image.png', { type: t })); else dt.setData(t, v); }
+  const e = new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }); if (!e.clipboardData || !e.clipboardData.types.length) Object.defineProperty(e, 'clipboardData', { value: dt });
+  s.dispatchEvent(e); return e.defaultPrevented; }"""
+WORD = """<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><style>p.MsoNormal{font-family:Calibri}</style></head><body><!--StartFragment-->
+<p class=MsoNormal><span style='font-family:"Calibri";color:black'>A plain start with <b>bold</b>, <i>slanted</i> and <a href="https://example.com/x">a link</a>.<o:p></o:p></span></p>
+<p class=MsoListParagraphCxSpFirst style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>·<span>&nbsp;&nbsp;&nbsp;</span></span></span><![endif]>first point</p>
+<p class=MsoListParagraphCxSpLast style='text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='mso-list:Ignore'>·<span>&nbsp;&nbsp;</span></span><![endif]>second point</p>
+<p class=MsoNormal><img src="file:///C:/x/image001.png"></p><!--EndFragment--></body></html>"""
+GOOGLE = """<meta charset='utf-8'><b style="font-weight:normal;" id="docs-internal-guid-1"><p dir="ltr" style="line-height:1.38"><span style="font-size:11pt;font-family:Arial,sans-serif;color:#000000;font-weight:400">Google says </span><span style="font-size:11pt;color:#000000;font-weight:700">loud</span><span style="font-style:italic;font-weight:400"> and slow</span></p><br><ul><li dir="ltr" style="list-style-type:disc;color:#000000"><p dir="ltr"><span style="color:#000000;font-weight:400">one</span></p></li><li dir="ltr"><p dir="ltr"><span>two</span></p></li></ul><p><img src="https://tracker.example/p.png" onerror="window.__p=1"></p></b>"""
+
+
+def writing_part(b, url):
+    ctx = b.new_context(**PC)
+    seen = []
+    ctx.on("request", lambda r: seen.append(r.url) if "example" in r.url else None)
+    t = Tab(ctx, url)
+    sec = lambda i: t.kept()["docs"]["essay-22hrs"]["sections"][i]
+
+    def fresh(i, html=""):
+        t.ev("([i, h]) => { getActiveDoc().sections[i] = h; saveVault(); delete HIST.bySection[i]; selectSection(i); surfaceEl().focus(); placeCaretAtEnd(surfaceEl()); }", [i, html])
+    for btn, tag in (("#btnBullets", "ul"), ("#btnNumbers", "ol")):
+        fresh("intro-main")
+        t.pg.keyboard.type("a paragraph")
+        t.pg.keyboard.press("Enter")
+        t.press(btn)
+        t.pg.keyboard.type("first item")
+        t.pg.keyboard.press("Enter")
+        t.pg.keyboard.type("second")
+        t.pg.wait_for_timeout(200)
+        h = sec("intro-main")
+        line(f"list ({tag}): started on a new line, the words go into it", "paragraphfirst" not in h and re.search(rf"<{tag}><li>(<[^>]+>)*first item", h) and "second" in h, h)
+    fresh("intro-main")
+    t.pg.keyboard.type("already here")
+    t.press("#btnBullets")
+    t.pg.keyboard.type(" and on")
+    t.pg.wait_for_timeout(150)
+    line("list: on a line with words the caret stays at its place", "already here and on" in sec("intro-main"), sec("intro-main"))
+    fresh("felt-pulse")
+    t.ev(PASTE, [["text/html", WORD], ["text/plain", "A plain start"], ["image/png", small_png().split(",")[1]]])
+    t.pg.wait_for_timeout(300)
+    h = sec("felt-pulse")
+    line("Word: the text wins over its picture; bold, italics, link and list stay", "<b>bold</b>" in h and "<i>slanted</i>" in h and 'href="https://example.com/x"' in h and re.search(r"<ul><li>first point</li><li>second point</li></ul>", h), h)
+    line("Word: none of its letters or colours, no bullet typed twice, no picture address", "style=" not in h and "Calibri" not in h and "·" not in h and "<img" not in h)
+    line("Word: the picture that stayed out is said", "stayed out" in t.pg.inner_text("#whisperToast"), t.pg.inner_text("#whisperToast"))
+    fresh("felt-pulse")
+    t.ev(PASTE, [["text/html", GOOGLE], ["text/plain", "Google says loud and slow"]])
+    t.pg.wait_for_timeout(300)
+    h = sec("felt-pulse")
+    line("Google Docs: only what was bold is bold, lists are lists", h.count("<b>") == 1 and "<b>loud</b>" in h and "<i> and slow</i>" in h and "<ul><li>one</li><li>two</li></ul>" in h, h)
+    line("pasting fetches nothing and runs nothing", not seen and not t.ev("window.__p"), seen)
+    st = t.ev("(() => { const e = writingSurface.querySelector('b'), c = getComputedStyle(e.parentElement); return [c.color, c.fontFamily === getComputedStyle(writingSurface).fontFamily]; })()")
+    line("pasted words wear the page's letters and colour", st[0] != "rgb(0, 0, 0)" and st[1], st)
+    fresh("felt-pulse", "<div>before after</div>")
+    t.ev("() => { const n = writingSurface.firstChild.firstChild, r = document.createRange(); r.setStart(n, 7); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }")
+    t.ev(PASTE, [["text/plain", "one\r\n\r\ntwo\r\nthree"]])
+    t.pg.wait_for_timeout(200)
+    line("plain lines pasted mid-line split it, each on its own", re.sub(r"</div>", "|", re.sub(r"<div>", "", sec("felt-pulse"))) == "before |one|two|three|after|", sec("felt-pulse"))
+    t.press("#btnUndo")
+    line("a paste is one step back", "before after" in sec("felt-pulse") and "two" not in sec("felt-pulse"), sec("felt-pulse"))
+    fresh("felt-pulse", "<div>say </div>")
+    t.ev(PASTE, [["text/plain", "a word <b>& that"]])
+    t.pg.keyboard.type("!")
+    t.pg.wait_for_timeout(150)
+    line("one line goes into the line he is in, signs and all", "say a word &lt;b&gt;&amp; that!" in sec("felt-pulse").replace("&nbsp;", " "), sec("felt-pulse"))
+    fresh("felt-pulse")
+    t.ev(PASTE, [["image/png", small_png().split(",")[1]]])
+    t.pg.wait_for_timeout(600)
+    line("a picture alone still comes in as a picture", MARK.search(sec("felt-pulse")) and t.pg.locator("#writingSurface img").count() == 1)
+    own = ('<div>kept <mark class="hl hl-2">lit up</mark> <span class="lit lit-1">bright</span> <span class="cue-chip" contenteditable="false">[0:23 “a line”]</span></div>' + fig(small_png((9, 9, 200)), "mine", "md").replace("<figure ", '<figure data-design="left" ') + '<hr class="brk brk-seam"><div class="centred">middle</div>')
+    fresh("guardian-hei")
+    t.ev(PASTE, [["text/html", own], ["text/plain", "kept"]])
+    t.pg.wait_for_timeout(400)
+    h = sec("guardian-hei")
+    line("his own edits come along when he moves them: highlight, light, quote, picture and its design, break, centred", all(x in h for x in ('class="hl hl-2"', 'class="lit lit-1"', 'class="cue-chip"', 'data-design="left"', 'data-size="md"', "brk-seam", 'class="centred"')) and MARK.search(h), h[:600])
+    # a picture that can't be read
+    size = lambda: t.ev(f"localStorage.getItem('{KEY}').length")
+    fresh("glitches-trope", "<div>text</div>")
+    n0 = size()
+    t.ev("document.getElementById('btnAddMedia').click()")
+    t.pg.set_input_files("#mediaFileInput", {"name": "broken.jpg", "mimeType": "image/jpeg", "buffer": os.urandom(700_000)})
+    t.press("#btnInsertMedia")
+    t.pg.wait_for_timeout(700)
+    line("a broken picture is named and nothing of it is kept", "can't be read" in t.pg.inner_text("#whisperToast") and size() - n0 < 50 and "<img" not in sec("glitches-trope"), t.pg.inner_text("#whisperToast"))
+    t.pg.set_input_files("#mediaFileInput", {"name": "fine.gif", "mimeType": "image/gif", "buffer": base64.b64decode(gif(60_000).split(",")[1])})
+    t.press("#btnInsertMedia")
+    t.pg.wait_for_timeout(900)
+    line("a good one goes in from the same window, a GIF whole", "image/gif" in t.ev("withPictures(getActiveDoc().sections['glitches-trope'])") and not t.pg.locator("#mediaModal.is-open").count())
+    # files dropped
+    drop = """([where, name, type]) => { const d = new DataTransfer(); d.items.add(new File(['x'], name, { type })); const e = new DragEvent('drop', { dataTransfer: d, bubbles: true, cancelable: true });
+      if (!e.dataTransfer || !e.dataTransfer.files.length) Object.defineProperty(e, 'dataTransfer', { value: d }); document.querySelector(where).dispatchEvent(e); return [e.defaultPrevented, document.getElementById('whisperToast').textContent]; }"""
+    got = [t.ev(drop, [w, n, y]) for w in ("#writingSurface", ".hud-top-left") for n, y in (("notes.txt", "text/plain"), ("essay.docx", "application/msword"))]
+    line("a text or Word file dropped anywhere is caught, with a word", all(g[0] and "paste its text" in g[1] for g in got), got[0])
+    # the cover
+    t.ev("selectSection('cover-main')")
+    t.pg.locator("#coverOpeningQuote").click()
+    t.pg.keyboard.press("Control+A")
+    t.pg.keyboard.type("line one")
+    t.pg.keyboard.press("Enter")
+    t.pg.keyboard.type("line two")
+    t.pg.wait_for_timeout(100)
+    sub = t.kept()["docs"]["essay-22hrs"]["subtitle"]
+    line("cover text: kept while he types, with its lines", sub == "line one\nline two", repr(sub))
+    t.pg.reload()
+    t.settle()
+    shown = t.pg.inner_text("#coverOpeningQuote")
+    t.ev("setViewMode('full')")
+    line("cover text: and after a reload, on the cover, in the full essay and in the exports", "line one\nline two" in shown and "line one<br>line two" in t.ev("fullEssayView.innerHTML") and "line one<br>line two" in t.ev("buildHolographicExportDocument(getActiveDoc(), false)"))
+    t.ev("setViewMode('single')")
+    # bold leaking
+    fresh("pushpull-gamble")
+    t.press("#btnBold")
+    t.pg.keyboard.type("loud")
+    t.ev("selectSection('pushpull-tether')")
+    t.ev("() => { surfaceEl().focus(); }")
+    t.pg.keyboard.type("plain words")
+    t.pg.wait_for_timeout(150)
+    h = sec("pushpull-tether")
+    line("bold switched on in one chapter doesn't reach the next", "plain words" in h and not re.search(r"<b>|<strong|font-weight", h) and re.search(r"<b>|<strong", sec("pushpull-gamble")), [sec("pushpull-gamble"), h])
+    words_ = t.ev("document.documentElement.innerHTML")
+    line("no old jargon speaks any more", not re.search(r"Font armed|Echo Signal|click Q|projected at cursor|Chamber Echoes|awaiting projection", words_))
+    line("writing: zero page errors", not t.errs, t.errs)
+    ctx.close()
+
+
+# ---------- 5. the app explains itself ----------
+def explains_part(b, url):
+    ctx = b.new_context(**PC)
+    t = Tab(ctx, url, stranger=True)
+    d = t.ev("Object.values(vault.docs)")
+    line("a stranger starts on a clean first piece, nobody's name on it", len(d) == 1 and d[0]["title"] == "Untitled" and not d[0]["author"] and not d[0]["handle"] and "22hrs" not in t.pg.inner_text("body") and "Nate" not in t.pg.inner_text("body"))
+    t.pg.screenshot(path=OUT + "/stranger_pc.png")
+    line("an empty art box is quiet, not the browser's broken picture", t.ev("getComputedStyle(surfaceArt).content").startswith("url") and not t.ev("surfaceArt.hasAttribute('src')"))
+    md = lambda: t.ev("() => new Promise(r => { const o = downloadBlob; window.downloadBlob = downloadBlob = (n, c) => { downloadBlob = o; r(c); }; exportActiveDoc('md'); })")
+    html = lambda: t.ev("buildHolographicExportDocument(getActiveDoc(), false)")
+    line("an essay with no name on it exports without one", "Authored" not in md() and "Authored" not in html() and "IZ.NENAD" not in html())
+    t.pg.locator("#coverAuthor").click()
+    t.pg.keyboard.type("Ana")
+    t.pg.locator("#coverHandle").click()
+    t.pg.keyboard.type("@ana")
+    line("a name and a handle are his to write on the cover, kept as he types", [t.kept()["docs"][d[0]["id"]][k] for k in ("author", "handle")] == ["Ana", "@ana"])
+    line("and the exports wear them", "**Authored by:** Ana (@ana)" in md() and "Authored by: Ana" in html())
+    t.ev("document.getElementById('btnNewDoc').click()")
+    t.pg.fill("#newDocTitle", "Second")
+    t.press("#btnConfirmNewDoc")
+    line("the next piece carries the same name", t.ev("[getActiveDoc().title, getActiveDoc().author]") == ["Second", "Ana"])
+    ctx.close()
+    # his devices never lose 22hrs
+    full = snap(essay("doc-1", "Other", One="x"))["vault"]
+    for name, make in (("written", True), ("empty", False), ("never had it", None)):
+        ctx = b.new_context(**PC)
+        z = Tab(ctx, url, stranger=make is None)
+        if make is None:
+            z.pg.goto(url + "readme.md")
+            z.ev("([k, v]) => localStorage.setItem(k, v)", [KEY, json.dumps(full)])
+        elif make:
+            z.write("intro-main", "his words")
+        z.pg.goto(url)
+        z.stranger = True
+        z.settle()
+        docs = z.kept()["docs"]
+        e = docs.get("essay-22hrs")
+        ok = (e and e["author"] == "Nate" and e["handle"] == "@IZ.NENAD.AN" and ("his words" in e["sections"]["intro-main"]) == make) if make is not None else (e is None and list(docs) == ["doc-1"])
+        line(f"a studio with 22hrs {name}: exactly as it was", ok, {i: d["title"] for i, d in docs.items()})
+        ctx.close()
+    # a stranger's untouched page makes way for a snapshot
+    ctx = b.new_context(**PC)
+    t = Tab(ctx, url, stranger=True)
+    t.load(snap(essay("doc-7", "Comes in", One="words here")))
+    t.press("#btnLoadMerge", True)
+    line("a snapshot on a new device: its essays, and no empty Untitled beside them", [d["title"] for d in t.kept()["docs"].values()] == ["Comes in"])
+    # the window
+    t.press("#btnOpenGuide")
+    v = t.ev("DB.meta.version")
+    line("guide: opens on how it works, with the build's own version", v in t.pg.inner_text("#guideVersion") and t.pg.locator("#paneHow").is_visible())
+    t.press('.g-bar [data-g="lit lit-1"]')
+    t.press("#gLyric")
+    line("guide: it shows, and can be tried", t.pg.get_attribute("#gSample", "class") == "lit lit-1" and t.pg.locator("#gQuote .cue-chip").count() == 1)
+    t.press('[data-pane="new"]')
+    line("what's new: this version first, then the ones before", t.ev("[...document.querySelectorAll('#paneNew h3')].map(h => h.firstChild.textContent)")[0] == v and t.pg.locator("#paneNew .g-note").count() >= 4)
+    t.press('[data-pane="write"]')
+    line("write to me: the address and the maker are there", "innate.app.builds@gmail.com" in t.pg.inner_text("#paneWrite") and "InNate Corporus" in t.pg.inner_text("#paneWrite"))
+    t.pg.fill("#feedbackText", "it broke & I'd like a “thing”")
+    href = t.ev("() => { const a = document.getElementById('btnFeedbackMail'); a.addEventListener('click', (e) => e.preventDefault()); a.click(); return a.href; }")
+    from urllib.parse import unquote
+    line("write to me: the mail carries the message, the version and the browser, nothing else", href.startswith("mailto:innate.app.builds@gmail.com?subject=TranscriptuS%20" + v) and "it broke & I'd like a “thing”\n\nTranscriptuS " + v in unquote(href), unquote(href))
+    t.press("#btnCloseGuide")
+    t.press("#btnOpenStudio")
+    t.press("#btnStudioNew")
+    line("Studio: a press on the version opens what's new", t.pg.locator("#paneNew").is_visible() and not t.pg.locator("#studioModal.is-open").count())
+    t.press("#btnCloseGuide")
+    # the keyboard alone
+    if not TAG[0]:
+        bad = {}
+        for op, m in (("btnOpenStudio", "studioModal"), ("btnOpenExport", "exportModal"), ("btnSwitchPiece", "switchPieceModal"), ("btnOpenGuide", "guideModal"), ("btnSnapStatus", "snapModal")):
+            t.pg.focus("#" + op)
+            t.pg.keyboard.press("Enter")
+            t.pg.wait_for_timeout(200)
+            inside = []
+            for _ in range(25):
+                t.pg.keyboard.press("Tab")
+                inside.append(t.ev("m => document.getElementById(m).contains(document.activeElement) || document.activeElement === document.body", m))
+            t.pg.keyboard.press("Escape")
+            t.pg.wait_for_timeout(120)
+            back = t.ev("document.activeElement.id")
+            if not all(inside) or back != op:
+                bad[m] = [inside.count(False), back]
+        line("keyboard: a window holds the focus, and gives it back where it was", not bad, bad)
+        t.ev("document.getElementById('btnSnapStatus').click()")
+        t.pg.wait_for_timeout(200)
+        t.ev("snapFileInput.focus()")
+        line("keyboard: Load snapshot can be reached", t.ev("document.activeElement === snapFileInput"))
+        t.pg.keyboard.press("Escape")
+    line("explains: zero page errors", not t.errs, t.errs)
+    ctx.close()
+
 
 PICTURES = (heavy_file, his_file, moving_over, refused, living_with)
-PARTS = ()
+PARTS = (song_part, phone_part, pc_part, writing_part, explains_part)
 
 
 def main():
@@ -330,12 +743,12 @@ def main():
                 b.close()
             if not only or "killed" in only:
                 killed(p, url, engine)
-        TAG[0] = ""
-        b = p.chromium.launch(channel="chrome")
-        for f in PARTS:
-            if not only or f.__name__ in only:
-                f(b, url)
-        b.close()
+            todo = [f for f in PARTS if (not only or f.__name__ in only) and not (tag and f is pc_part)]
+            if todo:
+                b = engine.launch(**how)
+                for f in todo:
+                    f(b, url)
+                b.close()
     bad = [r for r in R if r["result"] == "FAIL"]
     print(f"\n{len(R) - len(bad)} PASS / {len(bad)} FAIL")
     if not only and not os.environ.get("TS_FILE"):

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob: https:; media-src blob: data:; manifest-src 'self';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob: https:; manifest-src 'self';" />
 <!-- a2.1: the home-screen app, its own icon (A, the bookends) and its label TS:VS -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -13,7 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/icon-180.png" />
 <link rel="icon" href="icons/icon-192.png" />
-<title>The Push&amp;Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.1</title>
+<meta name="author" content="InNate Corporus" />
+<title>TranscriptuS: Verum Simulacrum</title>
 <style>
   /* ==========================================================
      TranscriptuS: Verum Simulacrum - a2.1 (a2.0 + the home and the icon, 7 Dec 2026)
@@ -43,6 +44,7 @@
     --surface-h: 64px;
     --margin-w: 300px;
     --page-w: 760px;
+    --kb: 0px;
     /* kept so older code that reads them still gets a colour */
     --rgb-r: #ff3d66; --rgb-g: var(--song2); --rgb-b: #5ca8ff; --holo: #8fd6ff; --amber: #ffd84a; --veil: #9b7bff;
   }
@@ -100,11 +102,6 @@
     -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.35) 40%, transparent 88%); mask-image: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.35) 40%, transparent 88%);
   }
   #depthMotes { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
-  /* the light breathes only while the song plays, and only if he asked for it */
-  @keyframes lightBreath { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
-  html[data-motion="song"] body.song-playing .light-cone { animation: lightBreath 4.6s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { html[data-motion="song"] body.song-playing .light-cone { animation: none; } }
-
   /* retired a1.x decoration: kept in the file for the code, never drawn */
   #spatialCanvas, .holo-grid-stage, .holo-scanlines, .guardian-shroud, .orbital-svg,
   .rgb-pillars-wrap, .holo-reticle, .crescent-glyph, .armed-badges { display: none !important; }
@@ -143,8 +140,7 @@
   /* ---------- the surface: where the song lives ---------- */
   .audio-dome-wrap {
     position: fixed; left: 0; right: 0; top: 0; height: var(--surface-h); z-index: 30;
-    display: grid; grid-template-columns: auto auto auto auto minmax(160px, 1fr) minmax(0, 470px) auto;
-    align-items: center; gap: 16px; padding: 0 22px 0 18px;
+    display: flex; align-items: center; gap: 16px; padding: 0 22px 0 18px;
     background: var(--grain), linear-gradient(#1a1636, #0f0d22 70%, #0a0918);
     border-bottom: 1px solid #2c2448;
     box-shadow: 0 14px 34px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,235,245,.06), inset 0 -1px 0 rgba(0,0,0,.6);
@@ -160,34 +156,44 @@
     background: radial-gradient(ellipse, color-mix(in srgb, var(--song1) 50%, #fff4fa) 0%, color-mix(in srgb, var(--song1) 55%, transparent) 30%, transparent 70%);
     opacity: .8;
   }
-  .dome-top-row { display: contents; }
   .surface-art {
     width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex: none;
     background: linear-gradient(135deg, #1b2036, #0e1222); border: 1px solid #2a2440;
     box-shadow: 0 0 16px color-mix(in srgb, var(--song1) 28%, transparent);
   }
-  .surface-art.is-empty { box-shadow: none; }
-  .surface-load { height: 28px !important; padding: 0 10px !important; font-size: 11.5px !important; }
-  .plasma-play-btn {
-    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-    border: 1px solid color-mix(in srgb, var(--song1) 75%, #fff); color: #ffd2e8; font-size: 12px;
-    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--song1) 22%, #1a1226), #120c1c);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--song1) 40%, transparent), inset 0 0 8px color-mix(in srgb, var(--song1) 25%, transparent);
-  }
-  .dome-track-meta { min-width: 0; max-width: 220px; }
+  .surface-art.is-empty { box-shadow: none; content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"); }      /* a quiet box, not the browser's broken picture */
+  /* a2.3: the song's name, a press away from its fields */
+  .song-name { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; max-width: 240px; padding: 6px 8px; margin-left: -8px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
+  .song-name:hover .dome-track-name, .song-name:focus-visible .dome-track-name { color: color-mix(in srgb, var(--song1) 40%, var(--ink-hi)); }
+  .song-name > span { max-width: 100%; }
+  .song-artist { font: 12px/1.3 var(--font-sans); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .song-artist:empty { display: none; }
+  .song-link { height: 28px; padding: 0 10px; font-size: 12px; }
+  .song-link[hidden] { display: none; }
   .dome-track-name { font: 600 14px/1.2 var(--font-serif); color: var(--ink-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dome-timecode { font: 11.5px/1.4 var(--font-mono); color: var(--dim); }
-  .dome-scrubber {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 16px; background: transparent; cursor: pointer; margin: 0;
+  /* the waterline: the song from its first second to its last. A light stands where each quote in the essay comes from,
+     the held line is the tall one. A press on a light goes to that quote */
+  .waterline { position: relative; flex: 1; height: 40px; min-width: 60px; }
+  .waterline::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--song1) 60%, transparent) 12%, color-mix(in srgb, var(--song2) 60%, transparent) 88%, transparent);
   }
-  .dome-scrubber::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--song1) 75%, transparent), #2a2540 0); }
-  .dome-scrubber::-moz-range-track { height: 2px; background: #2a2540; }
-  .dome-scrubber::-webkit-slider-thumb { -webkit-appearance: none; width: 3px; height: 14px; margin-top: -6px; border-radius: 2px; background: #ffd2e8; box-shadow: 0 0 8px var(--song1); }
-  .dome-scrubber::-moz-range-thumb { width: 3px; height: 14px; border: 0; border-radius: 2px; background: #ffd2e8; }
+  .water-light { position: absolute; top: 50%; width: 24px; height: 32px; margin: -16px 0 0 -12px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .water-light::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+    background: color-mix(in srgb, var(--song1) 35%, #ffe9f4); box-shadow: 0 0 9px 1px var(--song1);
+  }
+  .water-light:hover::before, .water-light:focus-visible::before { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+  .water-held {
+    position: absolute; top: 50%; width: 1px; height: 18px; margin-top: -9px; pointer-events: none;
+    background: linear-gradient(color-mix(in srgb, var(--song2) 75%, #eafffb), color-mix(in srgb, var(--song2) 30%, transparent)); box-shadow: 0 0 8px var(--song2);
+  }
   .dome-live-lyric {
     font: italic 15px/1.3 var(--font-serif); color: color-mix(in srgb, var(--song1) 30%, var(--ink));
-    text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; min-width: 0;
+    text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; min-width: 0; max-width: 470px;
+    border: 0; background: none; padding: 6px 0;
   }
+  .dome-live-lyric:empty { display: none; }
   .dome-live-lyric:hover { color: var(--ink-hi); }
 
   /* ---------- the margin: the piece and its chambers ---------- */
@@ -235,20 +241,18 @@
   .hud-top-right {
     position: fixed; top: calc(var(--surface-h) + 12px); z-index: 20;
     left: calc(var(--margin-w) + (100vw - var(--margin-w)) / 2); transform: translateX(-50%);
-    width: min(var(--page-w), calc(100vw - var(--margin-w) - 60px));
-    display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    width: min(830px, calc(100vw - var(--margin-w) - 40px));
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;      /* a narrow window: a second row, never off the edge (a2.3) */
   }
   .hud-rig-group { display: contents; }
   .hud-top-right .relay-row { display: contents; }
   .hud-top-right .t-btn, .hud-top-right .relay-switch, .hud-top-right .holo-mini-btn { height: 30px; padding: 0 10px; font-size: 12px; }
   .hud-top-right .t-spacer { flex: 1; }
-  .studio-only { display: none !important; }   /* moved into Studio */
-  .phone-only { display: none !important; }
-  @media (max-width: 760px) { .phone-only { display: inline-flex !important; } }
+  .phone-only, .phone-top, .only-phone, .field-done { display: none !important; }
 
   /* ---------- the stage and the page ---------- */
   .stage-viewport {
-    position: fixed; left: var(--margin-w); right: 0; top: calc(var(--surface-h) + 54px); bottom: 60px; z-index: 10;
+    position: fixed; left: var(--margin-w); right: 0; top: calc(var(--surface-h) + 24px + var(--desk-h, 30px)); bottom: 60px; z-index: 10;
   }
   .telemetry-strip { display: none; }
   .stage-scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2b3350 transparent; scroll-padding-top: 40px; }
@@ -348,12 +352,16 @@
   .cover-opening-quote {
     margin: 24px 0; padding: 16px 20px; border-left: 2px solid color-mix(in srgb, var(--song2) 60%, transparent);
     background: linear-gradient(90deg, color-mix(in srgb, var(--song2) 6%, transparent), transparent);
-    font: italic 18px/1.7 var(--font-serif); color: #d4d9ea; outline: none;
+    font: italic 18px/1.7 var(--font-serif); color: #d4d9ea; outline: none; white-space: pre-wrap; min-height: 1.7em;
   }
+  [data-hint]:empty::before { content: attr(data-hint); color: var(--faint); }
   .cover-link-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-bottom: 28px; }
   .cover-reel-anchor { color: color-mix(in srgb, var(--song1) 35%, var(--ink)); font: 13px var(--font-mono); text-decoration: none; }
   .cover-reel-anchor:hover { text-decoration: underline; }
-  .cover-reel-anchor.is-none { display: none; }
+  .cover-reel-anchor.is-none, .cover-ig-badge.is-none { display: none; }
+  .cover-byline span { outline: none; display: inline-block; min-width: 4em; }
+  .cover-byline span:focus { border-bottom: 1px solid color-mix(in srgb, var(--song2) 60%, transparent); }
+  #coverHandle { margin-left: 1.2em; }
   .cover-toc-box { padding: 0; }
   .cover-toc-head { font: 11px var(--font-mono); letter-spacing: .16em; color: var(--dim); text-transform: uppercase; margin-bottom: 10px; }
   .cover-toc-list { display: flex; flex-direction: column; }
@@ -397,12 +405,26 @@
     box-shadow: 0 26px 64px rgba(0,0,0,.8), inset 0 1px 0 color-mix(in srgb, var(--song1) 26%, rgba(255,220,240,.10)), inset 0 0 0 1px rgba(0,0,0,.4);
   }
   .holo-drawer.is-open { display: flex; }
+  .drawer-head-tools [hidden] { display: none; }
   .holo-drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 12px var(--font-mono); color: var(--dim); }
   .drawer-head-tools { display: flex; gap: 6px; }
   .holo-drawer-list { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; scrollbar-width: thin; }
   .lyric-line-btn { display: flex; gap: 12px; align-items: baseline; text-align: left; border: 0; background: none; cursor: pointer; padding: 6px 8px; border-radius: 6px; color: #c3cae0; font: 15px/1.4 var(--font-serif); }
   .lyric-line-btn:hover, .lyric-line-btn.is-active-lyric { background: color-mix(in srgb, var(--song1) 10%, transparent); color: var(--ink-hi); }
   .lyric-ts { font: 11px var(--font-mono); color: var(--faint); flex: none; width: 34px; }
+  .lyric-row { display: flex; align-items: center; }
+  .lyric-row .lyric-line-btn { flex: 1; min-width: 0; }
+  .lyric-hold { flex: none; width: 32px; height: 32px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .lyric-hold::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #59638a; }
+  .lyric-hold:hover::before { border-color: var(--song2); }
+  .lyric-hold[aria-pressed="true"]::before { border-color: transparent; background: color-mix(in srgb, var(--song2) 70%, #eafffb); box-shadow: 0 0 9px var(--song2); }
+  .sheet-foot { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--hair); }
+  .sheet-foot:not(:has(button:not([hidden]))), .holo-drawer.is-editing .sheet-foot, .holo-drawer.is-tapping .sheet-foot { display: none; }
+  .song-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .song-fields label { display: flex; flex-direction: column; gap: 5px; font: 12px var(--font-sans); color: #b8c0da; }
+  .song-fields .is-wide { grid-column: 1 / -1; }
+  .tap-clock { font: 34px/1.1 var(--font-mono); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--song1) 30%, var(--ink-hi)); }
+  .tap-panel .tap-mark { width: 100%; height: 56px; font-size: 16px; }
   .lyric-empty { font: italic 14px/1.5 var(--font-serif); color: var(--dim); padding: 6px; }
   .lyric-edit { display: none; flex-direction: column; gap: 8px; }
   .holo-drawer.is-editing .lyric-edit { display: flex; }
@@ -422,7 +444,7 @@
   }
   .modal-backdrop.is-open { display: flex; }
   .holo-modal {
-    width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 26px 30px; border-radius: 14px;
+    width: min(560px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; padding: 26px 30px; border-radius: 14px;
     background: var(--grain), linear-gradient(var(--plate-a), var(--plate-b) 60%, #0a0c1b); border: 1px solid #3a3762;
     box-shadow: 0 32px 74px rgba(0,0,0,.82), inset 0 1px 0 color-mix(in srgb, var(--song1) 26%, rgba(255,220,240,.10)), inset 0 0 0 1px rgba(0,0,0,.4);
   }
@@ -465,14 +487,26 @@
   /* ---------- phone (iPhone 16 Pro: 402 x 874) ---------- */
   .mobile-bar, .mobile-scrim, .mobile-tools { display: none; }
   @media (max-width: 760px) {
-    :root { --surface-h: 58px; --margin-w: 0px; --writing-size: 17.5px; }
+    /* --kb: how much of the screen the keyboard covers, measured (watchKeyboard). --foot: the phone's own strip under the
+       bar, which the keyboard takes with it */
+    :root { --surface-h: 58px; --margin-w: 0px; --writing-size: 17.5px; --foot: env(safe-area-inset-bottom, 0px); --bar-h: calc(58px + var(--foot)); }
+    :root.has-keyboard { --foot: 0px; }
+    .phone-only { display: inline-flex !important; }
+    .t-pop .only-phone { display: block !important; }
+    .phone-top { display: flex !important; align-items: center; gap: 12px; margin: 0 0 20px; }
+    .phone-view { display: flex; gap: 0; flex: none; }
+    .phone-view .holo-mini-btn { height: 44px; padding: 0 13px; font-size: 13.5px; border-radius: 9px 0 0 9px; }
+    .phone-view .holo-mini-btn + .holo-mini-btn { border-radius: 0 9px 9px 0; margin-left: -1px; }
+    /* the iPhone zooms the page into any field with letters under 16 px */
+    .holo-input, .holo-select, .holo-textarea { font-size: 16px; }
+    .writing-canvas { font-size: max(16px, var(--writing-size)); }
     .audio-dome-wrap {
       top: 0; height: calc(var(--surface-h) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 12px 0 12px;
-      grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: 10px;
+      gap: 10px;
     }
-    .surface-load { display: none !important; }
-    .audio-dome-wrap .dome-scrubber { position: absolute; left: 10px; right: 10px; width: auto; bottom: -7px; }
-
+    .waterline { position: absolute; left: 14px; right: 14px; bottom: -20px; pointer-events: none; }
+    .water-light { pointer-events: none; }
+    .song-name { max-width: none; flex: 1; }
     .dome-live-lyric { display: none; }
     .audio-dome-wrap::before { left: 50%; }
     .light-cone { left: 50%; width: 140vw; }
@@ -482,44 +516,87 @@
       background: linear-gradient(#11152a, #090c17); border-right: 1px solid #2b2c48; transform: translateX(-105%); transition: transform .24s ease;
     }
     body.nav-open .hud-top-left { transform: translateX(0); }
-    .stage-viewport { left: 0; top: calc(var(--surface-h) + env(safe-area-inset-top)); bottom: calc(58px + env(safe-area-inset-bottom)); }
+    .stage-viewport { left: 0; top: calc(var(--surface-h) + env(safe-area-inset-top)); bottom: calc(var(--bar-h) + var(--kb)); }
     .stage-column { width: calc(100% - 40px); padding-top: 22px; }
     .bookend { font-size: 74px; }
     .bookend-t { left: auto; right: -6px; top: -10px; }
     .bookend-s { display: none; }
-    .mobile-tools .t-sep { display: none; }
-    .float-bar { gap: 0; padding: 4px; flex-wrap: nowrap; }
-    .float-bar .fb-btn { min-width: 30px; padding: 0 5px; }
-    .float-bar .fb-dot { width: 26px; }
-    .float-bar .fb-sep { margin: 0 2px; }
+    .float-bar { gap: 0; padding: 3px 4px; flex-wrap: nowrap; }
+    .float-bar .fb-btn { min-width: 31px; height: 44px; padding: 0 5px; font-size: 14.5px; }
+    .float-bar .fb-dot { width: 29px; height: 44px; }
+    .float-bar .fb-dot i { width: 18px; height: 18px; }
+    .float-bar .fb-sep { margin: 0 1px; }
+    /* Lit and Aa open upward, across the bar, inside the screen */
+    .float-bar .fb-menu { position: static; }
+    .float-bar .fb-menu .fb-btn { font-size: 13.5px; white-space: nowrap; }
+    .float-bar .fb-menu .fb-pop { top: auto; bottom: calc(100% + 8px); left: 0; right: 0; }
+    .float-bar .fb-menu.is-open .fb-pop { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .float-bar .fb-pop button, .mobile-bar .t-pop button { min-height: 48px; font-size: 15px; }
+    .mobile-bar .t-menu.is-open .t-pop { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 4px; }
+    .mobile-bar .t-pop .pop-head { grid-column: 1 / -1; }
     .chamber-title-holo { font-size: 30px; margin-right: 56px; }
     .cover-main-title { font-size: 30px; }
-    .hud-top-right, .stage-bottom-bar { display: none; }
+    .hud-top-right, .stage-bottom-bar, .crescent-dock { display: none; }
+    /* the bar: chapters, undo, letters, insert, the rest. While he types it rides on the keyboard and starts with Done */
     .mobile-bar {
-      display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: calc(58px + env(safe-area-inset-bottom)); z-index: 65;
-      padding: 0 12px env(safe-area-inset-bottom); align-items: center; gap: 10px; background: #0b0e18; border-top: 1px solid var(--hair);
+      display: flex; position: fixed; left: 0; right: 0; bottom: var(--kb); height: var(--bar-h); z-index: 55;
+      padding: 0 10px var(--foot); align-items: center; justify-content: space-between; gap: 6px;
+      background: linear-gradient(#141833, #0a0d1a); border-top: 1px solid var(--hair-2);
     }
-    .mob-btn { height: 38px; min-width: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--hair-2); background: #11152a; color: #c9cfe3; font: 500 14px var(--font-sans); }
-    .mob-title { flex: 1; min-width: 0; text-align: center; font: 600 14px var(--font-serif); color: var(--ink-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mob-btn, .mob-slot .t-btn, .mob-slot .relay-switch {
+      height: 44px; min-width: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--hair-2); background: #11152a; color: #c9cfe3; font: 500 15px var(--font-sans); box-shadow: none;
+    }
+    .mob-slot { display: flex; gap: 6px; }
+    .mob-slot .t-btn, .mob-slot .relay-switch { padding: 0 8px; }
+    #mobUndo .t-btn { font-size: 19px; }
+    #btnKeyboardDone { display: none; border-color: color-mix(in srgb, var(--song1) 60%, var(--hair-2)); color: #ffe1ef; }
+    .is-typing #btnKeyboardDone { display: block; }
+    .is-typing #btnMobNav, .is-typing #btnMobTools { display: none; }
+    body:not(.is-typing) #mobLetters { display: none; }
+    .is-typing .mob-slot { gap: 4px; }
+    .is-typing .mobile-bar { gap: 4px; }
+    .is-typing .mob-slot .t-btn, .is-typing .mob-slot .relay-switch { min-width: 40px; padding: 0 6px; }
+    .is-typing .mob-btn { padding: 0 10px; }
+    .mobile-bar .t-pop {
+      position: fixed; top: auto; left: 10px; right: 10px; bottom: calc(var(--bar-h) + var(--kb) + 8px); z-index: 70;
+      max-height: calc(var(--seen, 100dvh) - var(--bar-h) - var(--surface-h) - env(safe-area-inset-top) - 24px); overflow-y: auto;
+    }
+    .mob-title { flex: 1; min-width: 0; font: 600 14px/1.3 var(--font-serif); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     body.nav-open #btnMobNav, body.tools-open #btnMobTools { border-color: var(--song1); color: #ffd6ea; }
-    .mobile-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(3,4,10,.6); }
+    .mobile-scrim { position: fixed; inset: 0; z-index: 52; background: rgba(3,4,10,.6); }
     body.nav-open .mobile-scrim, body.tools-open .mobile-scrim { display: block; }
     .mobile-tools {
-      position: fixed; left: 10px; right: 10px; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 66; max-height: 70vh; overflow-y: auto;
-      flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; background: linear-gradient(var(--plate-a), var(--plate-b)); border: 1px solid #33304f;
+      position: fixed; left: 10px; right: 10px; bottom: calc(var(--bar-h) + 8px); z-index: 56; max-height: 70dvh; overflow-y: auto;
+      flex-direction: column; gap: 18px; padding: 18px 16px; border-radius: 14px; background: var(--grain), linear-gradient(var(--plate-a), var(--plate-b)); border: 1px solid #33304f;
       box-shadow: 0 20px 50px rgba(0,0,0,.7);
     }
     body.tools-open .mobile-tools { display: flex; }
-    .mobile-tools .hud-top-right, .mobile-tools .crescent-dock {
-      display: flex; position: static; transform: none; width: auto; height: auto; flex-wrap: wrap; gap: 8px;
+    .tool-head { display: block; margin-bottom: 9px; font: 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--song1) 25%, #b8a4d8); }
+    .tool-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-row #btnPrevChamber { margin-left: 0; }
+    .mobile-tools .t-btn, .mobile-tools .relay-switch, .mobile-tools .holo-mini-btn, .mobile-tools .holo-action-link { height: 44px; padding: 0 15px; font-size: 14.5px; }
+    /* any other field he types in: the same way out, above the keyboard */
+    .has-keyboard .field-typing .field-done {
+      display: block !important; position: fixed; right: 12px; bottom: calc(var(--kb) + 10px); z-index: 90; height: 44px; padding: 0 20px; border-radius: 22px;
+      background: linear-gradient(color-mix(in srgb, var(--song1) 26%, #1d2340), #12162c); border: 1px solid color-mix(in srgb, var(--song1) 60%, var(--hair-2)); color: #ffe1ef; font: 500 15px var(--font-sans); box-shadow: 0 8px 20px rgba(0,0,0,.6);
     }
-    .mobile-tools .crescent-actions { flex-wrap: wrap; }
-    .mobile-tools .t-spacer { display: none; }
-    .mobile-tools .t-btn, .mobile-tools .relay-switch, .mobile-tools .holo-mini-btn, .mobile-tools .holo-action-link { height: 38px; font-size: 13.5px; }
-    .holo-drawer { left: 10px; right: 10px; width: auto; top: calc(var(--surface-h) + env(safe-area-inset-top) + 8px); }
+    .modal-backdrop { bottom: var(--kb); padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + var(--foot)); }
+    .holo-modal { max-height: 100%; padding: 22px 20px; }
+    .holo-modal .relay-switch, .holo-modal .holo-mini-btn, .holo-modal .holo-action-link, .holo-modal .t-btn, .seg button, .holo-drawer .relay-switch, .holo-drawer .holo-mini-btn { min-height: 44px; }
+    .seg .font-pill { height: 44px !important; }
+    .modal-actions { flex-wrap: wrap; }
+    .lyric-line-btn { min-height: 44px; align-items: center; }
+    .lyric-hold { width: 44px; height: 44px; }
+    .tether-header-row .holo-mini-btn { height: 44px; padding: 0 14px; font-size: 14px; }
+    .hud-top-left .node-item { min-height: 44px; }
+    .node-tool { width: 34px; height: 34px; }
+    .whisper-toast { bottom: calc(var(--bar-h) + var(--kb) + 12px); width: max-content; max-width: 92vw; text-align: center; }
+    .holo-drawer { left: 10px; right: 10px; width: auto; top: calc(var(--surface-h) + env(safe-area-inset-top) + 8px); z-index: 58;
+      max-height: calc(var(--seen, 100dvh) - var(--surface-h) - env(safe-area-inset-top) - 20px); overflow-y: auto; }
+    .holo-drawer:not(.is-editing) { max-height: calc(var(--seen, 100dvh) - var(--surface-h) - env(safe-area-inset-top) - var(--bar-h) - 16px); }
     .holo-media-block[data-size="md"], .holo-media-block[data-size="sm"] { width: 100%; }
     body.focus-mode .mobile-bar { display: none; }
-    body.focus-mode .stage-viewport { top: env(safe-area-inset-top); bottom: 0; }
+    body.focus-mode .stage-viewport { top: env(safe-area-inset-top); bottom: var(--kb); }
   }
 
   /* ---------- the floating bar (over a selection) ---------- */
@@ -542,6 +619,8 @@
     background: linear-gradient(#1a1e34, #10131f); border: 1px solid #3a3160; box-shadow: 0 16px 36px rgba(0,0,0,.65);
   }
   .fb-menu.is-open .fb-pop, .t-menu.is-open .t-pop { display: flex; }
+  .opens-up > .fb-pop { top: auto; bottom: calc(100% + 6px); }
+  .opens-left > .fb-pop { left: auto; right: 0; }
   .fb-pop button, .t-pop button { text-align: left; border: 0; background: none; color: #cbd1e6; padding: 8px 10px; border-radius: 6px; cursor: pointer; font: 13px var(--font-sans); }
   .fb-pop button:hover, .t-pop button:hover { background: #222844; color: var(--ink-hi); }
   .fb-pop small, .t-pop small { display: block; color: var(--faint); font-size: 11.5px; margin-top: 2px; }
@@ -570,6 +649,57 @@
   .hl-name i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
   .hl-name input { height: 32px; }
   .studio-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 18px; }
+
+  /* ---------- the guide (a2.3) ---------- */
+  .guide-modal { width: min(720px, 100%); }
+  .guide-head { display: flex; align-items: baseline; gap: 14px; }
+  .guide-version { font: 13px var(--font-mono); color: color-mix(in srgb, var(--song2) 55%, var(--dim)); }
+  .guide-tabs { margin-bottom: 20px; }
+  .guide-pane[hidden] { display: none; }
+  #paneHow { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; }
+  #paneHow[hidden] { display: none; }
+  .g-scene h3 { margin: 0 0 10px; font: 400 18px/1.2 var(--font-serif); color: var(--ink-hi); }
+  .g-scene p { margin: 10px 0 0; font: 13px/1.55 var(--font-sans); color: var(--dim); }
+  .g-stage {
+    position: relative; min-height: 104px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 16px; border-radius: 8px; overflow: hidden;
+    background: radial-gradient(ellipse 70% 90% at 50% -12%, color-mix(in srgb, var(--song1) 22%, transparent), transparent 72%), linear-gradient(#080a18, #04050c);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--song1) 45%, transparent), inset 0 10px 24px rgba(0,0,0,.5);
+  }
+  .g-page { font: 17px/1.6 var(--font-serif); color: var(--ink); }
+  .g-stage.g-page { display: block; }
+  .g-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+  .g-bar button { min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid var(--hair-2); border-radius: 7px; background: #11152a; color: #cbd1e6; font: 500 12.5px var(--font-sans); cursor: pointer; display: grid; place-items: center; }
+  .g-bar i { width: 14px; height: 14px; border-radius: 50%; }
+  .g-stage.g-breaks hr.brk { margin: 0 auto; }
+  .g-keep { flex-direction: row; align-items: center; justify-content: space-between; }
+  .g-keep::before { content: ""; position: absolute; left: 16px; right: 16px; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--song1) 60%, transparent), var(--song2)); }
+  .g-keep i { width: 4px; height: 4px; border-radius: 50%; background: #7a84a6; z-index: 1; }
+  .g-keep i.is-snap { width: 11px; height: 26px; border-radius: 3px; background: linear-gradient(#2c3258, #151a34); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--song2) 70%, #eafffb), 0 4px 8px rgba(0,0,0,.6); }
+  .g-keep i.is-now { width: 7px; height: 7px; background: color-mix(in srgb, var(--song1) 30%, #ffe9f4); box-shadow: 0 0 10px 1px var(--song1); }
+  .g-move { flex-direction: row; align-items: center; gap: 0; }
+  .g-pc, .g-phone { border: 1.5px solid #59638a; border-radius: 5px; background: linear-gradient(#1a2040, #0c1022); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--song1) 40%, transparent), 0 6px 14px rgba(0,0,0,.6); }
+  .g-pc { width: 82px; height: 52px; }
+  .g-phone { width: 30px; height: 58px; border-radius: 7px; }
+  .g-way { width: 90px; height: 1px; background: linear-gradient(90deg, var(--song1), var(--song2)); position: relative; }
+  .g-way::after { content: ""; position: absolute; left: 50%; top: -9px; width: 14px; height: 18px; margin-left: -7px; border-radius: 2px; background: linear-gradient(#e9e4f4, #a9afd0); box-shadow: 0 0 10px color-mix(in srgb, var(--song2) 60%, transparent); clip-path: polygon(0 0, 62% 0, 100% 30%, 100% 100%, 0 100%); }
+  .g-keys dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 18px; margin: 0; font: 13px/1.5 var(--font-sans); color: var(--dim); }
+  .g-keys dt { font: 12.5px/1.6 var(--font-mono); color: var(--ink); }
+  .g-keys dd { margin: 0; }
+  .g-note { padding: 14px 0; border-top: 1px solid var(--hair); }
+  .g-note h3 { margin: 0 0 6px; font: 400 18px/1.3 var(--font-serif); color: var(--ink-hi); }
+  .g-note h3 small { font: 12px var(--font-mono); color: var(--dim); margin-left: 10px; }
+  .g-note ul { margin: 0; padding-left: 1.1em; font: 14px/1.6 var(--font-sans); color: #c3cae0; }
+  .g-note li::marker { color: var(--song1); }
+  .g-lead { margin: 0 0 12px; font: 15px/1.5 var(--font-sans); color: var(--ink); }
+  #feedbackText { min-height: 150px; }
+  #feedbackAlong { margin: 8px 0 14px; }
+  .g-send { display: flex; gap: 8px; margin-bottom: 18px; }
+  .modal-sub b { color: var(--ink); font-weight: 600; }
+  .g-mail { color: color-mix(in srgb, var(--song2) 60%, var(--ink)); }
+  /* a file field you can reach with the keyboard: there, only not drawn */
+  .file-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  label:has(.file-in:focus-visible), button:focus-visible, a:focus-visible, select:focus-visible, input[type=color]:focus-visible { outline: 2px solid var(--hl2, #43e0c8); outline-offset: 2px; }
+  .holo-modal:focus { outline: none; }
 
   /* ---------- snapshots ---------- */
   .snap-actions { display: flex; gap: 8px; margin: 4px 0 14px; flex-wrap: wrap; }
@@ -614,9 +744,15 @@
   .save-problem button { flex: none; }
   .has-problem .stage-viewport { margin-top: var(--problem, 0px); }
   @media (max-width: 760px) {
-    .float-bar { left: 8px !important; right: 8px; top: auto !important; bottom: calc(66px + env(safe-area-inset-bottom)); justify-content: space-between; flex-wrap: wrap; }
+    .float-bar { left: 8px !important; right: 8px; top: auto !important; bottom: calc(var(--bar-h) + var(--kb) + 6px); justify-content: space-between; }
     .studio-row { flex-wrap: wrap; }
     .hl-names { grid-template-columns: 1fr; }
+    #paneHow { grid-template-columns: 1fr; }
+    .g-keys { display: none; }
+    .guide-tabs { display: flex; }
+    .guide-tabs button { flex: 1; padding: 0 6px; }
+    .g-bar button { height: 44px; min-width: 40px; }
+    .g-send > * { flex: 1; }
     .save-problem { left: 50%; top: calc(66px + env(safe-area-inset-top)); width: 94vw; }
     .save-problem button { min-height: 44px; }
     .snap-row { flex-direction: column; gap: 10px; }
@@ -733,33 +869,34 @@
   <canvas id="spatialCanvas" aria-hidden="true"></canvas>
 
   <header class="mobile-bar" aria-label="Phone bar">
-    <button id="btnMobNav" class="mob-btn" title="Chambers">&#9776;</button>
-    <div class="mob-title" id="mobTitle">The Push&amp;Pull</div>
-    <button id="btnMobTools" class="mob-btn" title="Tools">Tools</button>
+    <button id="btnMobNav" class="mob-btn" title="Chambers" aria-label="Chambers">&#9776;</button>
+    <button id="btnKeyboardDone" class="mob-btn is-done" title="Put the keyboard away">Done</button>
+    <div class="mob-slot" id="mobUndo"></div>
+    <div class="mob-slot" id="mobLetters"></div>
+    <div class="mob-slot" id="mobInsert"></div>
+    <button id="btnMobTools" class="mob-btn" title="Everything else">Tools</button>
   </header>
   <div class="mobile-scrim" id="mobScrim"></div>
-  <div class="mobile-tools" id="mobileTools"></div>
+  <div class="mobile-tools" id="mobileTools">
+    <div class="tool-group"><span class="tool-head">This chapter</span><div class="tool-row" id="toolsChapter"></div></div>
+    <div class="tool-group"><span class="tool-head">Keep and send</span><div class="tool-row" id="toolsKeep"></div></div>
+    <div class="tool-group"><span class="tool-head">The studio</span><div class="tool-row" id="toolsStudio"></div></div>
+  </div>
+  <button id="btnFieldDone" class="field-done" type="button" title="Put the keyboard away">Done</button>
 
   <button id="btnExitFocus" class="relay-switch floating-exit-focus">Leave Focus [Esc]</button>
 
   <!-- the surface: where the song lives -->
   <section class="audio-dome-wrap" aria-label="Song">
     <img id="surfaceArt" class="surface-art is-empty" alt="" />
-    <div class="dome-top-row">
-      <label class="holo-mini-btn surface-load" title="Load this essay's song (MP3)">
-        Load song
-        <input id="audioFileInput" type="file" accept="audio/*" style="display:none;" />
-      </label>
-      <button id="btnDomePlay" class="plasma-play-btn" title="Play / Pause">&#9654;</button>
-      <div class="dome-track-meta">
-        <div class="dome-track-name" id="domeTrackLabel">KAIA - 22hrs</div>
-        <div class="dome-timecode" id="domeTimecode">0:00 / 2:45</div>
-      </div>
-    </div>
-    <input id="domeScrubber" class="dome-scrubber" type="range" min="0" max="165" value="0" step="0.1" aria-label="Where in the song" />
-    <div id="domeLiveLyric" class="dome-live-lyric" title="Click to stamp this line into your draft as a cue"></div>
+    <button id="btnSongName" class="song-name" title="The song's name, artist and link">
+      <span id="domeTrackLabel" class="dome-track-name">No song yet</span>
+      <span id="songArtist" class="song-artist"></span>
+    </button>
+    <a id="songLink" class="holo-mini-btn song-link" target="_blank" rel="noopener noreferrer" hidden>Listen &#8599;</a>
+    <div id="waterline" class="waterline" role="group" aria-label="Where in the song your quotes are"></div>
+    <button id="domeLiveLyric" class="dome-live-lyric" title="The line you hold at the surface: press to quote it"></button>
     <button id="btnToggleLyrics" class="holo-mini-btn" title="This song's lyric sheet">Lyrics &#9662;</button>
-    <audio id="trackPlayer" preload="metadata" style="display:none;"></audio>
   </section>
 
   <!-- the margin: the piece and its chambers -->
@@ -778,7 +915,7 @@
         </svg>
       </div>
       <div class="brand-title-col">
-        <div class="brand-title" id="headerDocTitle">The Push&amp;Pull, Glitches...</div>
+        <div class="brand-title" id="headerDocTitle"></div>
         <div class="brand-sub" id="railTotalWords">0 WORDS</div>
       </div>
     </div>
@@ -802,11 +939,16 @@
     <button id="btnBullets" class="relay-switch" title="Bulleted list"><span class="relay-led"></span>&bull; List</button>
     <button id="btnNumbers" class="relay-switch" title="Numbered list"><span class="relay-led"></span>1. List</button>
     <span class="t-sep"></span>
-    <button id="btnCue" class="t-btn" title="Stamp the song's current line here as a cue (Ctrl+Shift+K)">+ Cue</button>
+    <button id="btnCue" class="t-btn" title="Quote a line of the song here, from its lyric sheet (Ctrl+Shift+K)">+ Cue</button>
     <button id="btnAddMedia" class="t-btn" title="Add a picture (or paste / drop one into the page)">+ Picture</button>
     <div class="t-menu" id="insertMenu">
       <button id="btnInsertMenu" class="t-btn" title="Breaks, pauses, drop cap, pull lines">+ Insert &#9662;</button>
-      <div class="t-pop" role="menu">
+      <div class="t-pop">
+        <div class="pop-head only-phone">Into the page</div>
+        <button class="only-phone" data-press="btnCue">A line of the song<small>quoted from its lyric sheet, with its time</small></button>
+        <button class="only-phone" data-press="btnAddMedia">A picture<small>from this phone</small></button>
+        <button class="only-phone" data-press="btnBullets">Bulleted list<small>press it again to leave the list</small></button>
+        <button class="only-phone" data-press="btnNumbers">Numbered list<small>press it again to leave the list</small></button>
         <div class="pop-head">Breaks</div>
         <button data-insert="brk-seam">Seam<small>a hairline with light running through it</small></button>
         <button data-insert="brk-motes">Motes<small>three points of light</small></button>
@@ -839,11 +981,12 @@
 
     <div class="stage-scroll" id="editorScroll">
       <div class="stage-column">
+        <div class="phone-top"><span class="mob-title" id="mobTitle"></span><div class="phone-view" id="mobView"></div></div>
         <div class="holo-art-strip" id="visualAnchorCard">
           <img id="visualAnchorImg" class="holo-art-thumb" alt="" />
           <div>
-            <div class="holo-art-title" id="artStripTitle">KAIA - 22hrs (Fan-made Visualizer)</div>
-            <div class="holo-art-sub" id="artStripSub">pivotal track and the inspiration for the essay</div>
+            <div class="holo-art-title" id="artStripTitle"></div>
+            <div class="holo-art-sub" id="artStripSub"></div>
           </div>
         </div>
 
@@ -852,26 +995,25 @@
             <img id="coverHeroImg" class="cover-hero-img" alt="" />
             <div class="cover-empty-note">No cover art yet</div>
             <button id="btnSwapCoverArt" class="cover-art-swap-btn" title="Choose this essay's cover art">Change cover art</button>
-            <a id="coverIgBadge" class="cover-ig-badge" href="https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==" target="_blank" rel="noopener noreferrer">
+            <a id="coverIgBadge" class="cover-ig-badge" target="_blank" rel="noopener noreferrer">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
-              <span>@IZ.NENAD.AN</span>
+              <span id="coverIgHandle"></span>
             </a>
           </div>
           <div class="cover-title-block">
             <div class="cover-kicker">Cover &amp; title</div>
-            <h1 class="cover-main-title" id="coverMainTitle" contenteditable="plaintext-only" spellcheck="false" title="Click to rename the piece">The Push&amp;Pull, Glitches, and the Shrouded Guardian</h1>
-            <div class="cover-byline" id="coverByline">Authored by: Nate</div>
+            <h1 class="cover-main-title" id="coverMainTitle" contenteditable="plaintext-only" spellcheck="false" title="Click to rename the piece"></h1>
+            <div class="cover-byline" id="coverByline">Authored by: <span id="coverAuthor" contenteditable="plaintext-only" spellcheck="false" title="Click to write whose essay this is" data-hint="your name"></span>
+              <span id="coverHandle" contenteditable="plaintext-only" spellcheck="false" title="Click to change the handle" data-hint="@handle"></span></div>
           </div>
-          <blockquote class="cover-opening-quote" id="coverOpeningQuote" contenteditable="plaintext-only" title="Click to edit">
-            An introspective personal essay, combined with an audio review as a showcase of core pillars upon which the artist works and how this essay is built.
-          </blockquote>
+          <blockquote class="cover-opening-quote" id="coverOpeningQuote" contenteditable="plaintext-only" title="Click to edit" data-hint="What this essay is, in your words"></blockquote>
           <div class="cover-link-bar">
-            <a id="coverReelLink" class="cover-reel-anchor" href="https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==" target="_blank" rel="noopener noreferrer">
-              <span id="coverReelLabel">&#9654; KAIA - 22hrs (Fan-made Visualizer) &middot; Watch Reel (@IZ.NENAD.AN) &#8599;</span>
+            <a id="coverReelLink" class="cover-reel-anchor" target="_blank" rel="noopener noreferrer">
+              <span id="coverReelLabel">&#9654; </span>
             </a>
             <button id="btnEditReelUrl" class="holo-mini-btn" title="This essay's link and the words it shows">Edit link</button>
           </div>
@@ -906,6 +1048,7 @@
   <aside class="crescent-dock">
     <div class="crescent-actions">
       <button id="btnFocusMode" class="holo-action-link" title="Only the page (Esc)">Focus</button>
+      <button id="btnOpenGuide" class="holo-action-link" title="How it works, what's new, and a line to the maker">Guide</button>
       <button id="btnOpenStudio" class="holo-action-link" title="Settings, each one says what it changes">Studio</button>
       <button id="btnOpenExport" class="holo-action-link" title="PDF, HTML, Markdown">Export</button>
       <button id="btnOpenSnapshots" class="holo-action-link phone-only" title="Snapshots: take, load, roll back">Snapshots</button>
@@ -949,29 +1092,40 @@
 
   <div id="lyricsDrawer" class="holo-drawer">
     <div class="holo-drawer-head">
-      <span id="lyricsHeadLabel">KAIA - 22hrs &middot; click a line to stamp it as a cue</span>
+      <span id="lyricsHeadLabel">Press a line to quote it</span>
       <span class="drawer-head-tools">
-        <button id="btnEditLyrics" class="holo-mini-btn" title="Paste or change this song's lyrics">Edit</button>
+        <button id="btnEditLyrics" class="holo-mini-btn" title="The song's name, artist and link, and its lyrics">Edit</button>
         <button id="btnCloseLyrics" class="holo-mini-btn">Close</button>
       </span>
     </div>
     <div id="lyricsContainer" class="holo-drawer-list"></div>
+    <div class="sheet-foot">
+      <button id="btnTimeLyrics" class="holo-mini-btn" title="Start the clock with the song, press Mark as each line starts">Tap to time</button>
+      <button id="btnClearSheet" class="holo-mini-btn" title="Empties this sheet. Every line you quoted stays in the essay">Clear the sheet, keep my quotes</button>
+    </div>
     <div class="lyric-edit">
-      <div class="lyric-edit-hint">One line per lyric. A line can start with its time (0:15 like this) or have none; lines without a time get timed with Tap to time.</div>
-      <textarea id="lyricsEditText" class="holo-textarea" spellcheck="false" placeholder="Paste the lyrics here, one line per lyric"></textarea>
+      <div class="song-fields">
+        <label>Song<input id="songTitleInput" class="holo-input" autocomplete="off" /></label>
+        <label>Artist<input id="songArtistInput" class="holo-input" autocomplete="off" /></label>
+        <label class="is-wide">Where you listen to it<input id="songLinkInput" class="holo-input" type="url" inputmode="url" autocomplete="off" placeholder="https://" /></label>
+      </div>
+      <label class="lyric-edit-hint" for="lyricsEditText">Lyrics, one line each. A time in front is understood: 0:15 or [00:15.20].</label>
+      <textarea id="lyricsEditText" class="holo-textarea" spellcheck="false" placeholder="Paste the lyrics here"></textarea>
       <div class="lyric-edit-row">
         <button id="btnLyricsSave" class="relay-switch is-latched">Save</button>
-        <button id="btnLyricsTap" class="relay-switch" title="Play the song and tap Mark as each line starts">Tap to time</button>
         <button id="btnLyricsCancel" class="relay-switch">Cancel</button>
       </div>
     </div>
     <div class="tap-panel">
-      <div class="lyric-edit-hint" id="tapStatus">Line 1 of 1 &middot; tap Mark the moment it starts</div>
+      <div class="lyric-edit-hint" id="tapStatus"></div>
+      <div class="tap-clock" id="tapClock" role="timer">0:00.0</div>
       <div class="tap-now" id="tapNow"></div>
       <div class="tap-next" id="tapNext"></div>
+      <button id="btnTapMark" class="relay-switch is-latched tap-mark">Start with the song</button>
       <div class="lyric-edit-row">
-        <button id="btnTapMark" class="relay-switch is-latched tap-mark">Mark</button>
-        <button id="btnTapBack" class="relay-switch" title="Go back one line and mark it again">Back</button>
+        <button id="btnTapPause" class="relay-switch" title="Stops the clock while the song is paused">Pause</button>
+        <button id="btnTapBack" class="relay-switch" title="One line back, to mark it again">Line back</button>
+        <button id="btnTapAgain" class="relay-switch" title="The clock to 0:00, from the first line">From the top</button>
         <button id="btnTapDone" class="relay-switch">Done</button>
       </div>
     </div>
@@ -1006,8 +1160,6 @@
           <div class="seg" id="segLight"><button data-light="art" class="is-on">The art</button><button data-light="colour">A colour</button></div>
           <input id="lightColour" type="color" value="#ff4fa3" class="holo-color" style="width:42px;height:30px" title="The colour of the light" />
         </div></div>
-      <div class="studio-row"><div class="st-text"><b>Moves</b><small>Still: nothing moves unless you touch it. With the song: the light breathes, only while the song plays.</small></div>
-        <div class="seg" id="segMotion"><button data-motion="still" class="is-on">Still</button><button data-motion="song">With the song</button></div></div>
       <div class="studio-row"><div class="st-text"><b>Glitch the title</b><small>Splits the chamber title once in the light's colours. The Glitches chapter does it by itself.</small></div>
         <button id="btnGlitchPulse" class="t-btn" title="Glitch once">Glitch now</button></div>
 
@@ -1021,9 +1173,56 @@
         </div></div>
 
       <div class="studio-foot">
+        <button id="btnStudioNew" class="holo-action-link" title="What this version brought"></button>
         <button id="btnOpenSkin" class="holo-action-link" title="The a1.x skins, still here if you made your own">Older skins</button>
         <button id="btnCloseStudio" class="relay-switch is-latched">Done</button>
       </div>
+    </div>
+  </div>
+
+  <!-- a2.3: the app explains itself -->
+  <div id="guideModal" class="modal-backdrop">
+    <div class="holo-modal guide-modal">
+      <div class="guide-head"><div class="modal-title">TranscriptuS</div><span class="guide-version" id="guideVersion"></span></div>
+      <div class="modal-sub">You write from underneath a song. It stays above you, its light falls on the page.</div>
+      <div class="seg guide-tabs" role="tablist" aria-label="Guide">
+        <button role="tab" data-pane="how" aria-controls="paneHow">How it works</button>
+        <button role="tab" data-pane="new" aria-controls="paneNew">What's new</button>
+        <button role="tab" data-pane="write" aria-controls="paneWrite">Write to me</button>
+      </div>
+
+      <div class="guide-pane" id="paneHow" role="tabpanel">
+        <section class="g-scene"><h3>Dress the words</h3>
+          <div class="g-stage g-page"><span>It began as </span><span id="gSample">a light in the water</span><span>, and stayed.</span>
+            <div class="g-bar"><button data-g="hl hl-1" title="Highlight"><i style="background:var(--hl1)"></i></button><button data-g="hl hl-2" title="Highlight"><i style="background:var(--hl2)"></i></button><button data-g="lit lit-1">&#10022; Lit</button><button data-g="look-whisper">Whisper</button><button data-g="look-loud">Loud</button><button data-g="" title="Clear">&#9003;</button></div></div>
+          <p>Select words in your page and this bar comes up. Try it here.</p></section>
+        <section class="g-scene"><h3>Quote the song</h3>
+          <div class="g-stage"><button class="lyric-line-btn" id="gLyric"><span class="lyric-ts">0:42</span><span>a line you can't let go of</span></button><div class="g-page" id="gQuote">And then</div></div>
+          <p>Lyrics opens the sheet. Press a line and it lands where your caret is, with its time. The dot beside it holds it at the surface.</p></section>
+        <section class="g-scene"><h3>Let the page breathe</h3>
+          <div class="g-stage g-breaks"><hr class="brk brk-seam"><hr class="brk brk-motes"><hr class="brk brk-fissure"></div>
+          <p>+ Insert: Seam, Motes, Fissure, a held breath, a drop cap, a line pulled out of the text.</p></section>
+        <section class="g-scene"><h3>Nothing gets lost</h3>
+          <div class="g-stage g-keep" aria-hidden="true"><i></i><i></i><i></i><i class="is-snap"></i><i></i><i></i><i></i><i></i><i class="is-snap"></i><i></i><i class="is-now"></i></div>
+          <p>Every letter is kept as you type. Every hour, and before anything risky, the whole studio is kept too: Snapshots, and Roll back.</p></section>
+        <section class="g-scene"><h3>From one device to the other</h3>
+          <div class="g-stage g-move" aria-hidden="true"><span class="g-pc"></span><span class="g-way"></span><span class="g-phone"></span></div>
+          <p>What you write stays in this browser. Take snapshot makes one file; Load snapshot on the other device shows what would change before anything does.</p></section>
+        <section class="g-scene g-keys"><h3>Keys</h3>
+          <dl><dt>Esc</dt><dd>only the page, and back</dd><dt>Ctrl Enter</dt><dd>the next chamber</dd><dt>Ctrl Shift K</dt><dd>the lyric sheet</dd><dt>Ctrl Z, Ctrl Y</dt><dd>back, forward</dd></dl></section>
+      </div>
+
+      <div class="guide-pane" id="paneNew" role="tabpanel" hidden></div>
+
+      <div class="guide-pane" id="paneWrite" role="tabpanel" hidden>
+        <p class="g-lead">Something broke, something feels off, or something is good: write it here.</p>
+        <textarea id="feedbackText" class="holo-textarea" aria-label="Your message" placeholder="What happened, or what you'd want"></textarea>
+        <p class="modal-sub" id="feedbackAlong"></p>
+        <div class="g-send"><a id="btnFeedbackMail" class="relay-switch is-latched" href="mailto:innate.app.builds@gmail.com">Open in my mail</a><button id="btnFeedbackCopy" class="relay-switch">Copy it</button></div>
+        <p class="modal-sub">It goes to <b>InNate Corporus</b>, who makes TranscriptuS: <a class="g-mail" href="mailto:innate.app.builds@gmail.com">innate.app.builds@gmail.com</a></p>
+      </div>
+
+      <div class="modal-actions"><button id="btnCloseGuide" class="relay-switch is-latched">Done</button></div>
     </div>
   </div>
 
@@ -1033,7 +1232,7 @@
       <div class="modal-sub">A snapshot is the whole studio: every essay, picture, song timing, Unsaid line and setting. One is taken by itself every hour while you write, and before anything is loaded, rolled back or deleted. Take one yourself to get the file for your other device.</div>
       <div class="snap-actions">
         <button id="btnSnapTake" class="relay-switch is-latched">Take snapshot</button>
-        <label class="relay-switch" style="cursor:pointer">Load snapshot&hellip;<input id="snapFileInput" type="file" accept=".json,application/json" style="display:none;" /></label>
+        <label class="relay-switch" style="cursor:pointer;position:relative">Load snapshot&hellip;<input id="snapFileInput" type="file" accept=".json,application/json" class="file-in" /></label>
       </div>
       <div class="modal-sub" style="margin:0 0 6px">On this device. The oldest ones go, but never the fullest copy of an essay.</div>
       <div id="snapList"></div>
@@ -1081,8 +1280,8 @@
     <div class="holo-modal">
       <div class="modal-title">New piece</div>
       <div class="modal-sub">A fresh piece with its own cover and chambers.</div>
-      <div class="field-row"><label>Title</label><input id="newDocTitle" class="holo-input" placeholder="e.g., Acute Curvature / Downpour of Last Hope" /></div>
-      <div class="field-row"><label>Subtitle / opening note</label><input id="newDocSub" class="holo-input" placeholder="e.g., Personal Essay" /></div>
+      <div class="field-row"><label>Title</label><input id="newDocTitle" class="holo-input" placeholder="What it is called" /></div>
+      <div class="field-row"><label>Subtitle / opening note</label><input id="newDocSub" class="holo-input" placeholder="What it is, in a line" /></div>
       <div class="field-row"><label>Chambers (one per line)</label><textarea id="newDocChapters" class="holo-textarea" style="min-height:92px;">Opening
 Core
 Closing</textarea></div>
@@ -1100,9 +1299,9 @@ Closing</textarea></div>
       <div class="field-row"><label>Skin</label><select id="skinSelector" class="holo-select"></select></div>
       <div class="field-row"><label>Name for a new skin</label><input id="newSkinName" class="holo-input" placeholder="e.g., Shrouded Violet" /></div>
       <div class="skin-swatch-row">
-        <div class="field-row"><label>Void</label><input id="newSkinBg" class="holo-color" type="color" value="#020307" /></div>
-        <div class="field-row"><label>Holo beam</label><input id="newSkinAccent" class="holo-color" type="color" value="#8fd6ff" /></div>
-        <div class="field-row"><label>Core pulse</label><input id="newSkinLamp" class="holo-color" type="color" value="#5affb8" /></div>
+        <div class="field-row"><label>Background</label><input id="newSkinBg" class="holo-color" type="color" value="#020307" /></div>
+        <div class="field-row"><label>Lines</label><input id="newSkinAccent" class="holo-color" type="color" value="#8fd6ff" /></div>
+        <div class="field-row"><label>Light</label><input id="newSkinLamp" class="holo-color" type="color" value="#5affb8" /></div>
       </div>
       <div class="modal-actions">
         <button id="btnDeleteSkin" class="relay-switch" style="margin-right:auto; display:none;">Delete this skin</button>
@@ -1117,9 +1316,9 @@ Closing</textarea></div>
       <div class="modal-title">Export</div>
       <div class="modal-sub">This piece as a PDF, a standalone HTML page or Markdown. To move everything between devices, use Snapshots.</div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button id="btnExpPdf" class="relay-switch is-latched">Holographic PDF (.pdf)</button>
-        <button id="btnExpHtml" class="relay-switch">Standalone Holographic HTML (.html)</button>
-        <button id="btnExpMd" class="relay-switch">Markdown (.md)</button>
+        <button id="btnExpPdf" class="relay-switch is-latched">PDF</button>
+        <button id="btnExpHtml" class="relay-switch">HTML page</button>
+        <button id="btnExpMd" class="relay-switch">Markdown</button>
       </div>
       <div class="modal-actions"><button id="btnCloseExport" class="relay-switch">Close</button></div>
     </div>
@@ -1137,7 +1336,7 @@ Closing</textarea></div>
           <button type="button" id="btnSaveCaptionPreset" class="holo-mini-btn" title="Save this caption to reuse">+ Save</button>
           <button type="button" id="btnDelCaptionPreset" class="holo-mini-btn" title="Remove the chosen caption">&times;</button>
         </div></div>
-      <div class="field-row"><label>Caption (optional)</label><input id="mediaCaptionInput" class="holo-input" placeholder="e.g., 22hrs Fan-Made Visualizer - Sequence - The Blinding" /></div>
+      <div class="field-row"><label>Caption (optional)</label><input id="mediaCaptionInput" class="holo-input" placeholder="What the picture shows" /></div>
       <div class="field-row"><label>Width</label>
         <select id="mediaSizeInput" class="holo-select">
           <option value="full">Page width</option><option value="md">Medium (72%)</option><option value="sm">Small (48%)</option>
@@ -1328,6 +1527,18 @@ Closing</textarea></div>
       if (!Array.isArray(d.song.lyrics)) d.song.lyrics = [];
       return d.song;
     }
+    /* a2.3: the line that pulled him in, held at the surface: his pick on the sheet. Until he picks one, 22hrs rests on its
+       0:23 line as it always has, any other song on its first */
+    function heldLine(d) {
+      const song = docSong(d);
+      return song.held || (is22(d) && song.lyrics[2]) || song.lyrics[0] || null;
+    }
+    const songNamed = (song) => [song.title, song.artist].filter(Boolean).join(" · ");
+    /* a line of lyrics with its time in front: 0:15, [0:15] or [00:15.20], with or without a space after it */
+    function readLyricLine(text) {
+      const m = text.trim().match(/^(?:\[(\d{1,2}):(\d{2})(?:[.:]\d+)?\]\s*|(\d{1,2}):(\d{2})(?:\.\d+)?\s+)(.+)$/);
+      return m ? { t: `${parseInt(m[1] || m[3], 10)}:${m[2] || m[4]}`, line: m[5].trim() } : { t: "", line: text.trim() };
+    }
     function docLink(d) {
       const u = (d && d.reelUrl) || "";
       return /^https?:\/\//i.test(u) ? u : "";
@@ -1342,12 +1553,14 @@ Closing</textarea></div>
     }
     function docLinkLabel(d) {
       if (d.reelLabel) return d.reelLabel;
-      return is22(d) ? "KAIA - 22hrs (Fan-made Visualizer) · Watch Reel (" + (d.handle || DB.meta.handle) + ")" : "Watch";
+      return is22(d) ? "KAIA - 22hrs (Fan-made Visualizer) · Watch Reel" + (d.handle ? " (" + d.handle + ")" : "") : "Watch";
     }
     function docArtStripText(d) {
       if (is22(d)) return { title: "KAIA - 22hrs (Fan-made Visualizer)", sub: "pivotal track and the inspiration for the essay" };
       return { title: docSong(d).title || d.title, sub: "" };
     }
+    /* the text under the title. 22hrs has his own as its start; any other essay has what was written there, or nothing */
+    const coverText = (d) => (d.subtitle === undefined && is22(d) ? DB.meta.essaySubtitle : d.subtitle || "");
     function escHtml(t) {
       return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -1359,8 +1572,24 @@ Closing</textarea></div>
       "RGB Triple-Shield & Frequency Split - "
     ];
 
+    /* a2.3: a browser that never held a studio starts on a clean first piece. His 22hrs comes in from his snapshot; where a
+       studio already holds it, written or empty, it stays (loadVault never takes an essay away) */
+    function buildFirstPiece() {
+      const id = "doc-" + Date.now();
+      return {
+        id, first: true, title: "Untitled", author: "", handle: "", reelUrl: "", subtitle: "",
+        song: { title: "", len: 0, lyrics: [] },
+        chapters: [
+          { id: "cover", num: "0", title: "Cover & Title", subs: [{ id: "cover-main", title: "Cover & Title", isRoot: true, isCover: true }] },
+          { id: `ch-${id}-1`, num: "1", title: "Opening", subs: [{ id: `sec-${id}-1`, title: "Opening", isRoot: true }] }
+        ],
+        sections: { "cover-main": "", [`sec-${id}-1`]: "" },
+        scratchpads: {}
+      };
+    }
+    const FIRST = buildFirstPiece();
     let vault = {
-      activeDocId: "essay-22hrs",
+      activeDocId: FIRST.id,
       activeSectionId: "cover-main",
       activeSkin: "rgb-triple-holo",
       bodyFont: "serif",
@@ -1368,10 +1597,8 @@ Closing</textarea></div>
       echoCheck: false,
       showVisualAnchor: true,
       viewMode: "single",
-      captionPresets: [...DEFAULT_CAPTION_PRESETS],
-      docs: {
-        "essay-22hrs": buildInitialEssayDoc()
-      }
+      captionPresets: [],
+      docs: { [FIRST.id]: FIRST }
     };
 
     const armedFormat = {
@@ -1393,13 +1620,13 @@ Closing</textarea></div>
             remember(vault, KEEP.opened);
             KEEP.openedSeen = Object.assign({}, vault.seen);
             if (!registeredSkins[vault.activeSkin]) vault.activeSkin = "rgb-triple-holo";
-            if (!Array.isArray(vault.captionPresets) || !vault.captionPresets.length) {
-              vault.captionPresets = [...DEFAULT_CAPTION_PRESETS];
+            if (!Array.isArray(vault.captionPresets) || (!vault.captionPresets.length && vault.docs[ESSAY_22])) {
+              vault.captionPresets = vault.docs[ESSAY_22] ? [...DEFAULT_CAPTION_PRESETS] : [];
             }
             Object.values(vault.docs).forEach((d) => {
               if (!d.scratchpads) d.scratchpads = {};
-              if (!d.author) d.author = DB.meta.author || "Nate";
-              if (!d.handle) d.handle = DB.meta.handle || "@IZ.NENAD.AN";
+              if (d.author === undefined) d.author = is22(d) ? DB.meta.author : "";
+              if (d.handle === undefined) d.handle = is22(d) ? DB.meta.handle : "";
               if (!d.reelUrl && d.id === "essay-22hrs") d.reelUrl = DB.meta.reelUrl;
               if (d.chapters && !d.chapters.some((c) => c.id === "cover" || (c.subs && c.subs[0] && c.subs[0].isCover))) {
                 d.chapters.unshift({
@@ -1828,6 +2055,8 @@ Closing</textarea></div>
 
     function selectSection(sectionId) {
       lastEditorRange = null;
+      Object.assign(armedFormat, { bold: false, italic: false, quote: false });      /* every chapter starts plain (a2.3) */
+      updateFormatVisualCues();
       closePhonePanels();
       vault.activeSectionId = sectionId;
       if (vault.viewMode === "full") setViewMode("single");
@@ -1839,8 +2068,11 @@ Closing</textarea></div>
     function renderCoverPage(doc) {
       syncDocArtworkEverywhere(doc);
       document.getElementById("coverMainTitle").textContent = doc.title;
-      document.getElementById("coverByline").textContent = "Authored by: " + (doc.author || "Nate");
-      document.getElementById("coverOpeningQuote").textContent = doc.subtitle || DB.meta.essaySubtitle;
+      document.getElementById("coverAuthor").textContent = doc.author || "";
+      document.getElementById("coverHandle").textContent = doc.handle || "";
+      document.getElementById("coverIgHandle").textContent = doc.handle || "";
+      document.getElementById("coverIgBadge").classList.toggle("is-none", !doc.handle);
+      document.getElementById("coverOpeningQuote").textContent = coverText(doc);
       const reelUrl = docLink(doc);
       const reelLink = document.getElementById("coverReelLink");
       const igBadge = document.getElementById("coverIgBadge");
@@ -1953,11 +2185,11 @@ Closing</textarea></div>
         : `<div style="margin-bottom:26px;"></div>`;
       container.innerHTML = `
         <div class="cover-title-block" style="margin-bottom:18px;">
-          <div class="cover-kicker">${escHtml(doc.handle || "@IZ.NENAD.AN")} &middot; COMPLETE ESSAY VIEW</div>
+          <div class="cover-kicker">${doc.handle ? escHtml(doc.handle) + " &middot; " : ""}COMPLETE ESSAY VIEW</div>
           <h1 class="cover-main-title">${escHtml(doc.title)}</h1>
-          <div class="cover-byline">Authored by: ${escHtml(doc.author || "Nate")}</div>
+          ${doc.author ? `<div class="cover-byline">Authored by: ${escHtml(doc.author)}</div>` : ""}
         </div>
-        <blockquote class="cover-opening-quote" style="margin-bottom:14px;">${escHtml(doc.subtitle || DB.meta.essaySubtitle)}</blockquote>
+        <blockquote class="cover-opening-quote" style="margin-bottom:14px;">${escHtml(coverText(doc)).replace(/\n/g, "<br>")}</blockquote>
         ${linkBar}
       `;
       doc.chapters.forEach((ch) => {
@@ -1976,7 +2208,7 @@ Closing</textarea></div>
           }
           const body = document.createElement("div");
           body.className = "full-essay-body";
-          body.innerHTML = withPictures(doc.sections[sub.id]) || "<span style='color:var(--dim-muted);font-style:italic;'>[Empty chamber]</span>";
+          body.innerHTML = withPictures(doc.sections[sub.id]) || "<span style='color:var(--dim-muted);font-style:italic;'>[Nothing written here yet]</span>";
           container.appendChild(body);
         });
       });
@@ -2055,7 +2287,7 @@ Closing</textarea></div>
         armedFormat.quote = false;
         updateFormatVisualCues();
         handleEditorInput();
-        whisper("Quote OFF");
+        whisper("Quote off");
         return;
       }
 
@@ -2077,7 +2309,7 @@ Closing</textarea></div>
       armedFormat.quote = true;
       updateFormatVisualCues();
       handleEditorInput();
-      whisper("Quote ON (click Q or press Enter on blank line to exit)");
+      whisper("Quote on. Enter on an empty line leaves it");
     }
 
     function updateFormatVisualCues() {
@@ -2153,7 +2385,7 @@ Closing</textarea></div>
 
       document.getElementById("wordStats").textContent =
         `Chamber: ${chamberWords}w · Total: ${totalWords}w · ${cadenceStr}`;
-      document.getElementById("railTotalWords").textContent = `${totalWords.toLocaleString("en-GB")} WORDS · ${Math.max(0, getActiveDoc().chapters.filter((c) => !isCoverChapter(c)).length)} CHAMBERS`;
+      document.getElementById("railTotalWords").textContent = `${totalWords.toLocaleString("en-GB")} WORDS · ${Math.max(0, getActiveDoc().chapters.filter((c) => !isCoverChapter(c)).length)} ${getActiveDoc().chapters.filter((c) => !isCoverChapter(c)).length === 1 ? "CHAMBER" : "CHAMBERS"}`;
     }
 
     const STOPWORDS = new Set([
@@ -2178,10 +2410,10 @@ Closing</textarea></div>
       const echoes = Object.entries(counts).filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1]).slice(0, 7);
 
       if (!echoes.length) {
-        bar.innerHTML = "<span>Echo Signal: Clean &mdash; no 4+ letter word repeats 3+ times.</span>";
+        bar.innerHTML = "<span>No word of four letters or more comes up three times here.</span>";
         return;
       }
-      bar.innerHTML = `<span>Chamber Echoes:</span> ` + echoes.map(([w, c]) => `<span class="echo-chip">${w} &times;${c}</span>`).join("");
+      bar.innerHTML = `<span>Repeated here:</span> ` + echoes.map(([w, c]) => `<span class="echo-chip">${w} &times;${c}</span>`).join("");
     }
 
     function updateFocusedParagraph() {
@@ -2216,96 +2448,203 @@ Closing</textarea></div>
     function activeLyrics() {
       return docSong(getActiveDoc()).lyrics;
     }
-    function timedLyrics() {
-      return activeLyrics().filter((x) => /^\d+:\d{2}$/.test(x.t || ""));
-    }
-    let currentActiveLyric = null;
 
+    /* the lyric sheet: a press quotes the line, the dot beside it holds it at the surface */
     function renderLyrics() {
-      const box = document.getElementById("lyricsContainer");
+      const box = document.getElementById("lyricsContainer"), d = getActiveDoc(), song = docSong(d), held = heldLine(d);
       box.innerHTML = "";
-      const song = docSong(getActiveDoc());
-      document.getElementById("lyricsHeadLabel").textContent = (song.title || "This essay's song") + " · Click any line to stamp cue";
+      sayDrawer();
+      document.getElementById("btnTimeLyrics").hidden = document.getElementById("btnClearSheet").hidden = !song.lyrics.length;
       if (!song.lyrics.length) {
-        box.innerHTML = `<div class="lyric-empty">No lyrics for this song yet. Press Edit to paste them, then Tap to time while the song plays.</div>`;
+        const empty = part("div", "lyric-empty", song.cleared ? "The sheet is empty. The lines you quoted are in the essay." : "No lyrics for this song yet.", box);
+        if (CLEARED.has(d.id)) {
+          const back = part("button", "holo-mini-btn", "Bring the sheet back", box);
+          back.style.alignSelf = "flex-start";
+          back.onclick = () => bringSheetBack(d.id);
+        } else empty.append(" Edit is where they go in.");
         return;
       }
       song.lyrics.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.className = "lyric-line-btn";
-        const timed = /^\d+:\d{2}$/.test(item.t || "");
-        btn.dataset.sec = timed ? String(parseTimestampSec(item.t)) : "";
-        btn.innerHTML = `<span class="lyric-ts">${timed ? item.t : "-:--"}</span><span></span>`;
-        btn.lastElementChild.textContent = item.line;
-        btn.onclick = () => {
-          insertCueChip(timed ? item.t : currentPlayerStamp(), item.line);
-          const player = document.getElementById("trackPlayer");
-          if (timed && player && player.getAttribute("src")) {
-            player.currentTime = parseTimestampSec(item.t);
-            player.play().catch(() => {});
-          }
+        const row = part("div", "lyric-row", undefined, box);
+        const btn = part("button", "lyric-line-btn", undefined, row);
+        part("span", "lyric-ts", item.t || "-:--", btn);
+        part("span", "", item.line, btn);
+        btn.onclick = () => insertCueChip(item.t, item.line);
+        const on = Boolean(held && held.line === item.line && held.t === item.t);
+        const hold = part("button", "lyric-hold", undefined, row);
+        hold.title = on ? "This line is held at the surface" : "Hold this line at the surface";
+        hold.setAttribute("aria-label", "Hold at the surface: " + item.line);
+        hold.setAttribute("aria-pressed", String(on));
+        hold.onclick = () => {
+          docSong(getActiveDoc()).held = { t: item.t, line: item.line };
+          saveVault();
+          renderSurface();
+          const at = [...box.children].indexOf(row);
+          renderLyrics();
+          box.children[at].lastElementChild.focus({ preventScroll: true });
         };
-        box.appendChild(btn);
       });
     }
 
-    function syncActiveLyric(currentSec) {
-      const rows = Array.from(document.querySelectorAll(".lyric-line-btn"));
-      const all = activeLyrics();
-      let matched = null;
-      let activeBtn = null;
-      all.forEach((item, i) => {
-        if (!/^\d+:\d{2}$/.test(item.t || "")) return;
-        if (currentSec >= parseTimestampSec(item.t) && (!matched || parseTimestampSec(item.t) >= parseTimestampSec(matched.t))) {
-          matched = item;
-          activeBtn = rows[i];
-        }
+    /* the drawer's own head: what it is showing */
+    function sayDrawer() {
+      const drawer = document.getElementById("lyricsDrawer"), song = docSong(getActiveDoc());
+      const is = (c) => drawer.classList.contains(c);
+      document.getElementById("lyricsHeadLabel").textContent = is("is-editing") ? "The song" : is("is-tapping") ? "Tap to time"
+        : song.lyrics.length ? "Press a line to quote it" : songNamed(song) || "This essay's song";
+      document.getElementById("btnEditLyrics").hidden = is("is-editing") || is("is-tapping");
+    }
+
+    /* the quotes in an essay: their chapter, their time, their line */
+    function quotesIn(d) {
+      return flattenSections(d).flatMap((s) => {
+        const html = d.sections[s.subId] || "";
+        if (!html.includes("cue-chip")) return [];
+        return [...inertParser.parseFromString("<body>" + html + "</body>", "text/html").querySelectorAll(".cue-chip")].map((chip, n) => {
+          const m = chip.textContent.match(/^\[(?:(\d+:\d{2}) )?“([\s\S]*)”\]$/);
+          return { sub: s.subId, n, t: (m && m[1]) || "", line: m ? m[2] : chip.textContent };
+        });
       });
-      if (!matched) matched = timedLyrics()[0] || null;
-      currentActiveLyric = matched;
-      const live = document.getElementById("domeLiveLyric");
-      if (matched) live.textContent = `[${matched.t}] "${matched.line}"`;
-      else live.textContent = all.length ? "Lyrics not timed yet · Lyrics ▴ › Edit › Tap to time" : "No lyrics yet · Lyrics ▴ › Edit to add them";
-      rows.forEach((r) => r.classList.remove("is-active-lyric"));
-      if (activeBtn) activeBtn.classList.add("is-active-lyric");
+    }
+    /* the surface: the song's name, the held line, and the waterline with a light for every quote */
+    let surfaceKey = "";
+    function renderSurface() {
+      const d = getActiveDoc(), song = docSong(d), held = heldLine(d), quotes = quotesIn(d);
+      const key = JSON.stringify([d.id, song.title, song.artist, song.link, song.len, held, quotes, song.lyrics.length]);
+      if (key === surfaceKey) return;
+      surfaceKey = key;
+      document.getElementById("domeTrackLabel").textContent = song.title || "No song yet";
+      document.getElementById("songArtist").textContent = song.artist || "";
+      const link = document.getElementById("songLink");
+      link.hidden = !/^https?:\/\//i.test(song.link || "");
+      if (!link.hidden) link.href = song.link;
+      document.getElementById("domeLiveLyric").textContent = held ? (held.t ? `[${held.t}] ` : "") + `“${held.line}”` : "";
+      const line = document.getElementById("waterline");
+      line.innerHTML = "";
+      const times = [...song.lyrics, ...quotes, held || {}].filter((x) => x.t).map((x) => parseTimestampSec(x.t));
+      const end = Math.max(song.len || 0, ...times.map((t) => t + 5), 1);
+      const at = (t) => (2 + (96 * parseTimestampSec(t)) / end).toFixed(2) + "%";
+      if (held && held.t) part("span", "water-held", undefined, line).style.left = at(held.t);
+      quotes.filter((q) => q.t).forEach((q) => {
+        const b = part("button", "water-light", undefined, line);
+        b.style.left = at(q.t);
+        b.title = `${q.t} “${q.line}”: go to this quote`;
+        b.setAttribute("aria-label", b.title);
+        b.onclick = () => goToQuote(q);
+      });
+    }
+    function goToQuote(q) {
+      selectSection(q.sub);
+      const chip = document.querySelectorAll("#writingSurface .cue-chip")[q.n];
+      if (chip) chip.scrollIntoView({ block: "center" });
     }
 
-    /* a1.9: the player's time as a cue stamp */
-    function currentPlayerStamp() {
-      const player = document.getElementById("trackPlayer");
-      return player && player.getAttribute("src") && player.currentTime > 0 ? formatTime(player.currentTime) : "0:00";
-    }
-
-    /* a1.9: the dome shows the active essay's song; switching essays stops the other one's MP3 */
-    let domeDocId = null;
+    /* the song's own state changes with the essay */
+    let songDocId = null;
     function syncSongToDome(doc) {
       const d = doc || getActiveDoc();
-      const song = docSong(d);
-      const player = document.getElementById("trackPlayer");
-      const btnPlay = document.getElementById("btnDomePlay");
-      if (domeDocId !== null && domeDocId !== d.id && player) {
-        player.pause();
-        player.removeAttribute("src");
-        player.load();
-        if (btnPlay) btnPlay.innerHTML = "&#9654;";
-        const scr = document.getElementById("domeScrubber");
-        if (scr) { scr.value = "0"; scr.max = String(song.len || 0); }
+      if (songDocId !== d.id) {
+        songDocId = d.id;
+        renderLyrics();
+        document.getElementById("lyricsDrawer").classList.remove("is-editing", "is-tapping");
+        stopTapClock();
       }
-      if (domeDocId !== d.id) {
-        domeDocId = d.id;
-        document.getElementById("domeTrackLabel").textContent = song.title || "No song yet";
-        document.getElementById("domeTimecode").textContent = "0:00 / " + (song.len ? formatTime(song.len) : "-:--");
-        if (typeof renderLyrics === "function") renderLyrics();
-        syncActiveLyric(0);
-        if (is22(d) && song.lyrics[2] && !(player && player.getAttribute("src"))) {
-          currentActiveLyric = song.lyrics[2];   // the 22hrs essay rests on its 0:23 line, as before
-          document.getElementById("domeLiveLyric").textContent = `[${song.lyrics[2].t}] "${song.lyrics[2].line}"`;
-        }
-        const drawer = document.getElementById("lyricsDrawer");
-        if (drawer) drawer.classList.remove("is-editing", "is-tapping");
-      }
+      renderSurface();
     }
 
+    /* ---------- clear the sheet, keep his quotes (a2.3) ----------
+       A quote in the essay is its own copy of the line, so the sheet can go once he has written with it */
+    const CLEARED = new Map();                /* essay: the sheet he emptied, until the page closes. The shelf has it after that */
+    async function clearSheet() {
+      const d = getActiveDoc(), n = docSong(d).lyrics.length, quotes = quotesIn(d).length;
+      const lines = n === 1 ? "1 line goes" : n + " lines go";
+      const stays = !quotes ? "You haven't quoted any of them in this essay." : quotes === 1 ? "Your 1 quote stays in the essay." : `Your ${quotes} quotes stay in the essay.`;
+      if (KEEP.busy || !window.confirm(`${lines}. ${stays}\n\nA snapshot of now is kept on the shelf first.`)) return;
+      if (!(await keptBefore("before clearing the lyric sheet"))) return;
+      const doc = vault.docs[d.id];
+      if (!doc) return;
+      const song = docSong(doc), held = heldLine(doc);
+      CLEARED.set(doc.id, song.lyrics);
+      if (held) song.held = { t: held.t, line: held.line };
+      song.lyrics = [];
+      song.cleared = true;
+      saveVault();
+      renderLyrics();
+      renderSurface();
+      whisper("The sheet is empty, your quotes stayed");
+    }
+    function bringSheetBack(id) {
+      const doc = vault.docs[id];
+      if (!doc) return;
+      docSong(doc).lyrics = CLEARED.get(id);
+      delete doc.song.cleared;
+      CLEARED.delete(id);
+      saveVault();
+      renderLyrics();
+      renderSurface();
+    }
+
+    /* ---------- tap to time: a stopwatch he starts together with the song (a2.3) ---------- */
+    const TAP = { at: 0, from: 0, gone: 0, on: false, timer: 0 };
+    const tapSeconds = () => (TAP.gone + (TAP.on ? Date.now() - TAP.from : 0)) / 1000;
+    function showTapClock() {
+      const s = tapSeconds();
+      document.getElementById("tapClock").textContent = `${formatTime(s)}.${Math.floor((s * 10) % 10)}`;
+    }
+    function runTapClock(on) {
+      if (on === TAP.on) return;
+      if (on) TAP.from = Date.now();
+      else TAP.gone += Date.now() - TAP.from;
+      TAP.on = on;
+      clearInterval(TAP.timer);
+      if (on) TAP.timer = setInterval(showTapClock, 100);
+      showTapClock();
+    }
+    function stopTapClock() {
+      runTapClock(false);
+      Object.assign(TAP, { at: 0, gone: 0 });
+    }
+    function showTapLine() {
+      const list = activeLyrics(), now = list[TAP.at], next = list[TAP.at + 1], started = TAP.on || TAP.gone > 0;
+      document.getElementById("tapStatus").textContent = !now ? `All ${list.length} lines have their time`
+        : !started ? "Get the song ready where you listen to it, then start both together" : `Line ${TAP.at + 1} of ${list.length}: press Mark the moment it starts`;
+      document.getElementById("tapNow").textContent = now ? now.line : "";
+      document.getElementById("tapNext").textContent = next ? "next: " + next.line : "";
+      const mark = document.getElementById("btnTapMark"), pause = document.getElementById("btnTapPause");
+      mark.textContent = !started ? "Start with the song" : TAP.on ? "Mark" : "Go on with the song";
+      mark.disabled = !now;
+      pause.disabled = !TAP.on;
+      showTapClock();
+    }
+    function openTapping() {
+      stopTapClock();
+      const drawer = document.getElementById("lyricsDrawer");
+      drawer.classList.remove("is-editing");
+      drawer.classList.add("is-tapping");
+      showTapLine();
+      document.getElementById("btnTapMark").focus();
+    }
+    /* one big button: it starts the clock, then marks each line */
+    function pressMark() {
+      const list = activeLyrics();
+      if (!TAP.on) runTapClock(true);
+      else if (list[TAP.at]) {
+        list[TAP.at].t = formatTime(tapSeconds());
+        TAP.at += 1;
+        saveVault();
+        if (TAP.at >= list.length) runTapClock(false);
+      }
+      showTapLine();
+    }
+    function doneTapping() {
+      const drawer = document.getElementById("lyricsDrawer");
+      if (!drawer.classList.contains("is-tapping")) return;
+      drawer.classList.remove("is-tapping");
+      stopTapClock();
+      saveVault();
+      renderLyrics();
+      renderSurface();
+    }
 
     function compressImageFile(file, maxWidth = 1400, quality = 0.86) {
       return new Promise((resolve, reject) => {
@@ -2313,12 +2652,10 @@ Closing</textarea></div>
         const reader = new FileReader();
         reader.onerror = reject;
         reader.onload = () => {
-          if (file.type === "image/gif") {
-            return resolve(reader.result);
-          }
           const img = new Image();
-          img.onerror = () => resolve(reader.result);
+          img.onerror = () => reject(new Error("unreadable"));              /* a2.3: it was kept anyway, and took room */
           img.onload = () => {
+            if (file.type === "image/gif") return resolve(reader.result);     /* whole, or it would stop moving */
             let w = img.width;
             let h = img.height;
             if (w > maxWidth) {
@@ -2340,6 +2677,19 @@ Closing</textarea></div>
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    /* one way in for every picture: the button, a drop, a paste. One that can't be read is named and nothing is kept of it */
+    async function addPictureFile(file, caption, size) {
+      try {
+        const picture = await compressImageFile(file);
+        document.getElementById("mediaModal").classList.remove("is-open");
+        insertMediaIntoActiveChamber(picture, caption || "", size || "full");
+        return true;
+      } catch (e) {
+        whisper(`${file.name && file.name !== "image.png" ? `"${file.name}"` : "That picture"} can't be read. Nothing was added.`);
+        return false;
+      }
     }
 
     let lastEditorRange = null;
@@ -2377,6 +2727,7 @@ Closing</textarea></div>
     }
 
     function insertHtmlAtEditorCursor(htmlSnippet) {
+      settleWindows();                            /* a window just closed lets the page wake before anything goes into it */
       const surface = document.getElementById("writingSurface");
       const restored = restoreEditorRange();
       const sel = window.getSelection();
@@ -2423,7 +2774,224 @@ Closing</textarea></div>
       const figHtml = buildMediaFigureHtml(src, caption, size);
       insertHtmlAtEditorCursor(figHtml);
       handleEditorInput();
-      whisper("Visual media projected at cursor");
+      whisper("Picture added");
+    }
+
+    /* ---------- pasting (a2.3) ----------
+       What is his comes in: the words, bold, italics, strike, links, lists, quotes, and the studio's own edits (highlights,
+       lit words, looks, lyric quotes, pictures already in his essays). Everything the other program wanted stays out: its
+       letters, sizes, colours, tables' frames. Nothing is ever fetched from an address: pictures that live on the web or in
+       a document are left out and counted */
+    const PASTE_BLOCKS = /^(address|article|aside|center|dd|div|dl|dt|figcaption|footer|form|h[1-6]|header|main|nav|p|pre|section|table|tbody|tfoot|thead|tr)$/;
+    const OWN_INLINE = "mark.hl, span.lit, span.look-whisper, span.look-loud, span.look-machine, span.look-spoken";
+    const PASTE = { left: 0 };
+    /* one node from outside as studio HTML: { inline } runs of letters, { block } whole lines */
+    function pasteNode(node, out) {
+      if (node.nodeType === 3) {
+        const text = node.nodeValue.replace(/[\t\n\r ]+/g, " ");
+        if (text) out.push({ inline: escHtml(text) });
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.localName, style = node.getAttribute("style") || "";
+      if (/^(script|style|title|meta|link|template|noscript|iframe|object|svg|math|button|input|select|textarea|o:p|xml)$/.test(tag) && !(tag === "o:p" && node.textContent.trim())) return;
+      if (/display:\s*none|mso-list:\s*ignore/i.test(style)) return;
+      if (node.matches("figure.holo-media-block")) { pasteFigure(node, out); return; }
+      if (node.matches("hr.brk, div.breath")) { out.push({ block: node.localName === "hr" ? `<hr class="${escHtml(node.className)}">` : '<div class="breath" contenteditable="false"></div>' }); return; }
+      if (node.matches(".cue-chip")) { out.push({ inline: `<span class="cue-chip" contenteditable="false">${escHtml(node.textContent)}</span>` }); return; }
+      if (tag === "img" || tag === "picture" || tag === "v:shape") { PASTE.left += 1; return; }
+      if (tag === "br") { out.push({ br: true }); return; }
+      if (tag === "ul" || tag === "ol") { out.push({ block: pasteList(node) }); return; }
+      const inside = [];
+      node.childNodes.forEach((n) => pasteNode(n, inside));
+      if (tag === "td" || tag === "th") { out.push(...inside.map((x) => (x.block ? { inline: x.block.replace(/<[^>]+>/g, "") } : x)), { inline: " " }); return; }
+      if (tag === "blockquote") { out.push({ block: `<blockquote>${pasteLines(inside).join("<br>")}</blockquote>` }); return; }
+      if (PASTE_BLOCKS.test(tag)) {
+        const own = node.className && String(node.className).split(" ").filter((c) => /^(centred|dropcap|pull|side)$/.test(c)).join(" ");
+        const wrap = /^h[1-6]$/.test(tag) ? (x) => `<b>${x}</b>` : (x) => x;
+        pasteBlocks(inside).forEach((b) => out.push({ block: b.whole || `<div${own ? ` class="${own}"` : ""}>${wrap(b.line)}</div>` }));
+        return;
+      }
+      out.push(...pasteDress(node, tag, style, inside));
+    }
+    /* bold, italic, strike, link and his own edits, put back around the letters */
+    function pasteDress(node, tag, style, inside) {
+      const weight = (style.match(/font-weight:\s*(\w+)/i) || [])[1], bold = weight ? /^(bold|bolder|[6-9]00)$/i.test(weight) : tag === "b" || tag === "strong";
+      const slant = (style.match(/font-style:\s*(\w+)/i) || [])[1], italic = slant ? /italic|oblique/i.test(slant) : /^(i|em|cite)$/.test(tag);
+      const strike = /line-through/i.test(style) || /^(s|strike|del)$/.test(tag);
+      const href = tag === "a" ? (node.getAttribute("href") || "").trim() : "";
+      const own = node.matches(OWN_INLINE) ? [...node.classList].filter((c) => /^(hl|hl-[1-4]|lit|lit-[1-4]|look-\w+)$/.test(c)).join(" ") : "";
+      const wraps = [];
+      if (bold) wraps.push(["<b>", "</b>"]);
+      if (italic) wraps.push(["<i>", "</i>"]);
+      if (strike) wraps.push(["<s>", "</s>"]);
+      if (/^(https?:|mailto:)/i.test(href)) wraps.push([`<a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">`, "</a>"]);
+      if (own) wraps.push(tag === "mark" ? [`<mark class="${own}">`, "</mark>"] : [`<span class="${own}">`, "</span>"]);
+      if (!wraps.length) return inside;
+      const dress = (x) => (x.replace(/<[^>]+>/g, "").trim() || x.includes("cue-chip") ? wraps.reduce((h, [a, b]) => a + h + b, x) : x);
+      const out = [];
+      let run = "";
+      const flush = () => { if (run) out.push({ inline: dress(run) }); run = ""; };
+      inside.forEach((x) => {
+        if (x.inline) { run += x.inline; return; }
+        flush();
+        out.push(x.block ? { block: x.block.replace(/^(<div[^>]*>)([\s\S]*)(<\/div>)$/, (m, a, h, b) => a + dress(h) + b) } : x);
+      });
+      flush();
+      return out;
+    }
+    function pasteFigure(node, out) {
+      const img = node.querySelector("img"), src = img ? img.getAttribute("src") || "" : "", cap = node.querySelector(".holo-media-caption");
+      const own = /^data:image\//.test(src) ? okPicture(src) : PIC_MARK.test(src) || Object.values(vault.docs).some((d) => Object.values(d.sections).some((h) => h.includes(`src="${escHtml(src)}"`)));
+      PIC_MARK.lastIndex = 0;
+      if (!src || !own) { PASTE.left += 1; return; }
+      const box = document.createElement("div"), sleeping = sleepingDoc.importNode(box);
+      sleeping.innerHTML = buildMediaFigureHtml(src, cap ? cap.textContent : "", node.dataset.size);
+      const fig = sleeping.firstChild;
+      if (DESIGNS.includes(node.dataset.design) && node.dataset.design) fig.setAttribute("data-design", node.dataset.design);
+      if (CAPS.includes(node.dataset.cap)) fig.setAttribute("data-cap", node.dataset.cap);
+      out.push({ block: sleeping.innerHTML });
+    }
+    function pasteList(list) {
+      const items = [...list.children].map((li) => {
+        if (li.matches("ul, ol")) return pasteList(li);              /* Google nests a list beside its item, not in it */
+        const inside = [];
+        li.childNodes.forEach((n) => pasteNode(n, inside));
+        const nested = inside.filter((x) => x.block && /^<[uo]l>/.test(x.block)).map((x) => x.block).join("");
+        return `<li>${pasteLines(inside.filter((x) => !(x.block && /^<[uo]l>/.test(x.block)))).join("<br>") || "<br>"}${nested}</li>`;
+      });
+      return `<${list.localName}>${items.join("")}</${list.localName}>`;
+    }
+    /* loose letters gathered into lines; whole blocks stay whole */
+    function pasteBlocks(parts) {
+      const lines = [];
+      let run = "", had = false;
+      const flush = () => { if (run.replace(/<[^>]+>/g, "").trim() || run.includes("cue-chip")) lines.push({ line: run.trim() }); run = ""; };
+      parts.forEach((x) => {
+        if (x.inline) run += x.inline;
+        else { flush(); if (x.block) lines.push({ whole: x.block }); }
+        had = true;
+      });
+      if (had) flush();
+      return lines;
+    }
+    const pasteLines = (parts) => pasteBlocks(parts).map((b) => b.line || (/^<div[^>]*>([\s\S]*)<\/div>$/.exec(b.whole) || [0, b.whole])[1]);
+    /* Word writes its lists as plain lines with a bullet typed in front: back to real lists */
+    function wordLists(body) {
+      const isItem = (el) => el && /mso-list:\s*l\d/i.test(el.getAttribute("style") || "");
+      [...body.querySelectorAll("p, div, h1, h2, h3")].filter(isItem).forEach((p) => {
+        const sign = [...p.querySelectorAll("span")].find((x) => /mso-list:\s*ignore/i.test(x.getAttribute("style") || ""));
+        const kind = sign && /^\s*\(?[\da-z]{1,4}[.)]/i.test(sign.textContent) ? "ol" : "ul";
+        let list = p.previousElementSibling;
+        if (!list || !list.dataset || list.dataset.word !== kind) {
+          list = body.ownerDocument.createElement(kind);
+          list.dataset.word = kind;
+          p.before(list);
+        }
+        const li = body.ownerDocument.createElement("li");
+        li.append(...p.childNodes);
+        list.append(li);
+        p.remove();
+      });
+    }
+    /* the clipboard as studio blocks; null when there are no words in it and no picture of his */
+    function readPaste(html, plain) {
+      PASTE.left = 0;
+      let blocks = [];
+      if (html) {
+        const body = inertParser.parseFromString(html, "text/html").body, parts = [];
+        wordLists(body);
+        body.childNodes.forEach((n) => pasteNode(n, parts));
+        blocks = pasteBlocks(parts);
+      }
+      if (!blocks.length && plain && plain.trim()) blocks = plain.split(/\r?\n/).filter((l) => l.trim()).map((l) => ({ line: escHtml(l.trim()) }));
+      return blocks.length ? blocks : null;
+    }
+    /* puts it where the caret stands: one line goes into his line, several split it and stand as their own */
+    function pasteText(html, plain) {
+      const blocks = readPaste(html, plain), surface = surfaceEl();
+      if (!blocks) return false;
+      if (vault.viewMode !== "single") setViewMode("single");
+      ensureWritingChamber();
+      historyRecordNow();
+      if (!restoreEditorRange()) placeCaretAtEnd(surface);
+      const sel = window.getSelection();
+      sel.getRangeAt(0).deleteContents();
+      if (sel.anchorNode === surface && sel.anchorOffset) {        /* the caret behind the last line stands at that line's end */
+        const line = surface.childNodes[caretPlace(sel) - 1];
+        if (line && line.nodeType === 1 && line.matches("div, p") && !line.matches(".breath")) placeCaretAtEnd(line);
+      }
+      const at = lineOfPaste(surface, sel.getRangeAt(0));
+      const make = (h) => { const t = document.createElement("template"); t.innerHTML = h; return t.content; };
+      let last;
+      if (at.inner || (blocks.length === 1 && blocks[0].line)) {          /* into the line, the bullet or the quote he is in */
+        const flat = blocks.map((b) => b.line || (/^<div[^>]*>([\s\S]*)<\/div>$/.exec(b.whole) || [0, b.whole])[1]).join("<br>");
+        const frag = make(plain && /^\s/.test(plain) && blocks.length === 1 ? " " + flat : flat);
+        last = frag.lastChild;
+        sel.getRangeAt(0).insertNode(frag);
+      } else {
+        const tail = document.createRange();
+        tail.setStart(sel.anchorNode, caretPlace(sel));
+        if (at.block) tail.setEnd(at.block, at.block.childNodes.length);
+        else tail.collapse(true);
+        const rest = at.block ? tail.extractContents() : null, frag = make(blocks.map((b) => b.whole || `<div>${b.line}</div>`).join(""));
+        last = frag.lastElementChild;
+        if (!at.block) sel.getRangeAt(0).insertNode(frag);
+        else {
+          at.block.after(frag);
+          if (rest && rest.textContent.trim()) {
+            const more = at.block.cloneNode(false);
+            more.append(rest);
+            last.after(more);
+          } else if (last.matches("figure, hr, .breath, ul, ol")) {
+            const line = make("<div><br></div>");
+            last.after(line);
+          }
+          if (!at.block.textContent.trim() && !at.block.querySelector("img, .cue-chip")) at.block.remove();
+        }
+      }
+      const caret = document.createRange();
+      if (last.nodeType === 1 && last.matches("div, p, ul, ol, blockquote") && !last.matches(".breath")) {
+        caret.selectNodeContents(last.matches("ul, ol") ? last.lastElementChild : last);
+        caret.collapse(false);
+      } else {
+        caret.setStartAfter(last);
+        caret.collapse(true);
+      }
+      sel.removeAllRanges();
+      sel.addRange(caret);
+      captureEditorRange();
+      handleEditorInput();
+      historyRecordNow();
+      const foot = caret.getClientRects()[0], box = document.getElementById("editorScroll").getBoundingClientRect();
+      if (foot && foot.bottom > box.bottom) document.getElementById("editorScroll").scrollTop += foot.bottom - box.bottom + 60;
+      if (PASTE.left) whisper(PASTE.left === 1 ? "The text is in. A picture in it stayed out: add it with + Picture" : `The text is in. ${PASTE.left} pictures in it stayed out: add them with + Picture`);
+      return true;
+    }
+    /* the top line the caret is in; inner: a bullet, a quote or a caption, which isn't split */
+    function lineOfPaste(surface, range) {
+      const el = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+      if (el !== surface && el.closest("li, blockquote, td, figcaption")) return { inner: true };
+      let block = range.startContainer;
+      while (block && block !== surface && block.parentNode !== surface) block = block.parentNode;
+      if (!block || block === surface) return { block: null };
+      if (block.nodeType === 3 || !block.matches("div, p, h1, h2, h3, h4")) {
+        const div = document.createElement("div"), run = [block];
+        const loose = (n) => n && (n.nodeType === 3 || (n.nodeType === 1 && n.matches("b, i, s, u, a, em, strong, mark, span, font, br")));
+        while (loose(run[0].previousSibling)) run.unshift(run[0].previousSibling);
+        while (loose(run[run.length - 1].nextSibling)) run.push(run[run.length - 1].nextSibling);
+        const { startContainer, startOffset } = range;
+        run[0].before(div);
+        div.append(...run);
+        if (startContainer !== surface) {
+          range.setStart(startContainer, startOffset);
+          range.collapse(true);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+        }
+        block = div;
+      }
+      return { block };
     }
 
     /* a1.7: the cover has no writing surface; anything inserted there goes to the first chamber */
@@ -2442,7 +3010,7 @@ Closing</textarea></div>
     function insertCueChip(timeStr, lineText) {
       if (vault.viewMode !== "single") setViewMode("single");
       ensureWritingChamber();
-      const snippet = `<span class="cue-chip" contenteditable="false">[${escHtml(timeStr)} &ldquo;${escHtml(lineText)}&rdquo;]</span>&nbsp;`;
+      const snippet = `<span class="cue-chip" contenteditable="false">[${timeStr ? escHtml(timeStr) + " " : ""}&ldquo;${escHtml(lineText)}&rdquo;]</span>&nbsp;`;
       insertHtmlAtEditorCursor(snippet);
       handleEditorInput();
     }
@@ -2457,6 +3025,7 @@ Closing</textarea></div>
       updateEchoAnalysis();
       renderChapterTree();
       updateFocusedParagraph();
+      renderSurface();
       pulseRgbPillars();
     }
 
@@ -2594,12 +3163,12 @@ Closing</textarea></div>
 
     function buildHolographicExportDocument(doc, autoPrint) {
       const reelUrl = docLink(doc);
-      const handle = escHtml(doc.handle || "@IZ.NENAD.AN");
-      const author = escHtml(doc.author || "Nate");
+      const handle = escHtml(doc.handle || "");
+      const author = escHtml(doc.author || "");
       const heroArt = docArt(doc);
       const heroHtml = heroArt
         ? `<div class="hero-banner"><img src="${heroArt}" alt="${escHtml(docArtStripText(doc).title)}" />` +
-          (reelUrl ? `<a class="ig-pill" href="${escHtml(reelUrl)}" target="_blank" rel="noopener noreferrer">${handle}</a>` : `<span class="ig-pill">${handle}</span>`) + `</div>`
+          (!handle ? "" : reelUrl ? `<a class="ig-pill" href="${escHtml(reelUrl)}" target="_blank" rel="noopener noreferrer">${handle}</a>` : `<span class="ig-pill">${handle}</span>`) + `</div>`
         : "";
       const reelHtml = reelUrl
         ? `<div><a class="reel-link" href="${escHtml(reelUrl)}" target="_blank" rel="noopener noreferrer">&#9654; ${escHtml(docLinkLabel(doc))} &#8599;</a></div>`
@@ -2649,7 +3218,7 @@ Closing</textarea></div>
             chapterId: ch.id,
             crumb,
             heading: escHtml(sub.title),
-            bodyHtml: raw || "<p class='empty-note'>[Chamber awaiting projection]</p>",
+            bodyHtml: raw || "<p class='empty-note'>[Nothing written here yet]</p>",
             isEmpty: subEmpty(sub)
           });
         });
@@ -3177,8 +3746,8 @@ ${a20ExportCss()}
     <section id="page-cover" class="cover-sheet">
       ${heroHtml}
       <h1 class="cover-title">${escHtml(doc.title)}</h1>
-      <div class="cover-author">Authored by: ${author}</div>
-      <blockquote class="cover-quote">${escHtml(doc.subtitle || DB.meta.essaySubtitle)}</blockquote>
+      ${author ? `<div class="cover-author">Authored by: ${author}</div>` : ""}
+      <blockquote class="cover-quote">${escHtml(coverText(doc)).replace(/\n/g, "<br>")}</blockquote>
       ${reelHtml}
       <div class="toc-panel">
         <div class="toc-title">Table of Contents</div>
@@ -3257,7 +3826,7 @@ ${a20ExportCss()}
       const doc = getActiveDoc();
       const safeName = (doc.title || "").replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "") || "TranscriptuS";
       if (kind === "md") {
-        let md = `# ${doc.title}\n**Authored by:** ${doc.author || "Nate"} (${doc.handle || "@IZ.NENAD.AN"})\n\n> ${doc.subtitle || DB.meta.essaySubtitle || ""}\n\n` +
+        let md = `# ${doc.title}\n${doc.author ? `**Authored by:** ${doc.author}${doc.handle ? ` (${doc.handle})` : ""}\n` : ""}\n${coverText(doc) ? coverText(doc).split("\n").map((l) => "> " + l).join("\n") + "\n\n" : ""}` +
           (docLink(doc) ? `[${docLinkLabel(doc)}](${docLink(doc)})\n\n` : "") + `---\n\n`;
         doc.chapters.forEach((ch) => {
           if (ch.id === "cover" || (ch.subs[0] && ch.subs[0].isCover)) return;
@@ -3269,11 +3838,11 @@ ${a20ExportCss()}
           });
         });
         downloadBlob(safeName + ".md", md, "text/markdown;charset=utf-8");
-        whisper("Markdown draft exported (.md)");
+        whisper("Saved as Markdown");
       } else if (kind === "html") {
         const holoHtml = buildHolographicExportDocument(doc, false);
         downloadBlob(safeName + "-Holographic.html", holoHtml, "text/html;charset=utf-8");
-        whisper("Standalone Holographic HTML exported (.html)");
+        whisper("Saved as an HTML page");
       } else if (kind === "pdf") {
         const holoPdfHtml = buildHolographicExportDocument(doc, true);
         const win = window.open("", "_blank");
@@ -3281,10 +3850,10 @@ ${a20ExportCss()}
           win.document.open();
           win.document.write(holoPdfHtml);
           win.document.close();
-          whisper("Holographic PDF sheet opened — choose 'Save as PDF' with Background Graphics ON");
+          whisper("The print sheet is open: choose Save as PDF, with background graphics on");
         } else {
           downloadBlob(safeName + "-Holographic-Print.html", holoPdfHtml, "text/html;charset=utf-8");
-          whisper("Popup blocked — downloaded Holographic Print HTML (open & Ctrl+P -> Save as PDF)");
+          whisper("The browser blocked the new window, so the print sheet was saved instead: open it and print it as a PDF");
         }
       }
     }
@@ -3298,6 +3867,7 @@ ${a20ExportCss()}
       loadVault();
       applyA18Fixes();
       applyA19Fixes();
+      applyA23Fixes();
       startSpatialLoop();
 
       syncDocArtworkEverywhere(getActiveDoc());
@@ -3371,7 +3941,7 @@ ${a20ExportCss()}
         pill.onclick = () => {
           applyBodyFont(pill.dataset.font);
           surface.focus();
-          whisper("Font armed: " + pill.dataset.font.toUpperCase());
+          whisper("Letters: " + pill.textContent);
         };
       });
 
@@ -3396,9 +3966,11 @@ ${a20ExportCss()}
           if (e.key === "Enter" && !keepEnter) { e.preventDefault(); el.blur(); }
           if (e.key === "Escape") { e.stopPropagation(); el.blur(); }
         });
-        el.addEventListener("blur", () => onSave(el.textContent.replace(/\s+/g, " ").trim()));
+        const read = () => (keepEnter ? el.innerText.replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n") : el.textContent.replace(/\s+/g, " ")).trim();
+        el.addEventListener("input", () => onSave(read(), true));          /* a2.3: kept with every letter, like the writing */
+        el.addEventListener("blur", () => onSave(read(), false));
       }
-      editableLine(document.getElementById("chamberHeading"), (t) => {
+      editableLine(document.getElementById("chamberHeading"), (t, typing) => {
         const doc = getActiveDoc();
         const ch = doc.chapters.find((c) => c.subs.some((s) => s.id === vault.activeSectionId));
         const sub = ch && ch.subs.find((s) => s.id === vault.activeSectionId);
@@ -3407,27 +3979,32 @@ ${a20ExportCss()}
           if (sub.isRoot) ch.title = t;
           saveVault();
           renderChapterTree();
-          whisper("Renamed: " + t);
         }
-        renderActiveChamber();
+        if (!typing) renderActiveChamber();
       });
-      editableLine(document.getElementById("coverMainTitle"), (t) => {
+      editableLine(document.getElementById("coverMainTitle"), (t, typing) => {
         const doc = getActiveDoc();
         if (t && t !== doc.title) {
           doc.title = t;
           saveVault();
-          whisper("Piece renamed");
         }
-        renderActiveChamber();
+        if (!typing) renderActiveChamber();
       });
-      editableLine(document.getElementById("coverOpeningQuote"), (t) => {
+      [["coverAuthor", "author"], ["coverHandle", "handle"]].forEach(([id, key]) => editableLine(document.getElementById(id), (t, typing) => {
         const doc = getActiveDoc();
-        if (t && t !== doc.subtitle) {
+        if (t !== (doc[key] || "")) {
+          doc[key] = t;
+          saveVault();
+        }
+        if (!typing) renderActiveChamber();
+      }));
+      editableLine(document.getElementById("coverOpeningQuote"), (t, typing) => {
+        const doc = getActiveDoc();
+        if (t !== (doc.subtitle || "")) {
           doc.subtitle = t;
           saveVault();
-          whisper("Cover text saved");
         }
-        renderActiveChamber();
+        if (!typing) renderActiveChamber();
       }, true);
 
       /* a1.8: the map - rename, add, move and delete topics and subtopics */
@@ -3445,26 +4022,36 @@ ${a20ExportCss()}
         // the browser keeps the caret where it was; restore only when it has really left the surface
         if (!(sel && sel.rangeCount && surface.contains(sel.anchorNode))) restoreEditorRange();
         // Chrome rebuilds the line's text when it makes the list and drops the caret at its start:
-        // remember the caret as a character count through the chamber and put it back there
-        const keep = caretCharIndex();
+        // remember how many letters into its own line it was, and put it back there. (Counted through the whole chamber,
+        // an empty new line was the same number as the end of the line above, and the words went there; a2.3)
+        const letters = lettersIntoLine();
         document.execCommand(kind === "ol" ? "insertOrderedList" : "insertUnorderedList", false, null);
-        if (keep !== null) placeCaretAtCharIndex(keep);
+        if (letters !== null) caretIntoLine(letters);
         captureEditorRange();
         updateListCues();
         handleEditorInput();
       }
-      /* a1.7: the caret as a character count from the start of the chamber, and back */
-      function caretCharIndex() {
+      function lineAtCaret() {
         const sel = window.getSelection();
         if (!sel || !sel.rangeCount || !surface.contains(sel.anchorNode)) return null;
+        let at = sel.anchorNode;
+        if (at.nodeType === 1 && at.childNodes[sel.anchorOffset] && at.childNodes[sel.anchorOffset].nodeType === 1) at = at.childNodes[sel.anchorOffset];
+        const line = (at.nodeType === 1 ? at : at.parentElement).closest(CARET_LINES);
+        return line && surface.contains(line) && line !== surface ? line : surface;
+      }
+      function lettersIntoLine() {
+        const sel = window.getSelection(), line = lineAtCaret();
+        if (!line || !sel.isCollapsed || !line.contains(sel.anchorNode)) return null;
         const r = document.createRange();
-        r.selectNodeContents(surface);
+        r.selectNodeContents(line);
         r.setEnd(sel.anchorNode, caretPlace(sel));
         return r.toString().length;
       }
-      function placeCaretAtCharIndex(index) {
-        const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT);
-        let left = index, node;
+      function caretIntoLine(letters) {
+        const line = lineAtCaret();
+        if (!line || !letters) return;
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        let left = letters, node;
         while ((node = walker.nextNode())) {
           if (left <= node.length) {
             window.getSelection().collapse(node, left);
@@ -3487,21 +4074,28 @@ ${a20ExportCss()}
       surface.addEventListener("keyup", updateListCues);
       surface.addEventListener("mouseup", updateListCues);
 
-      /* a1.7: phone layout - the tools and the dock move into the drop-down; back on a wide screen */
+      /* the phone (a2.3): every control has one home on the PC and one place on the phone, named here. The code under a
+         control stays the same on both */
       const phoneMQ = window.matchMedia("(max-width: 760px)");
-      const hudRight = document.querySelector(".hud-top-right");
-      const dock = document.querySelector(".crescent-dock");
-      const hudRightHome = document.createComment("hud-right-home");
-      const dockHome = document.createComment("dock-home");
-      hudRight.before(hudRightHome);
-      dock.before(dockHome);
+      const PHONE_PLACES = {
+        mobView: ["btnModeSingle", "btnModeFull"],
+        mobUndo: ["btnUndo", "btnRedo"],
+        mobLetters: ["btnBold", "btnItalic", "btnQuote"],
+        mobInsert: ["insertMenu"],
+        toolsChapter: ["btnPrevChamber", "btnNextChamber", "btnOpenUnsaid", "btnFocusMode"],
+        toolsKeep: ["btnTakeSnapshot", "btnOpenSnapshots", "btnOpenExport"],
+        toolsStudio: ["btnOpenStudio", "btnOpenGuide"]
+      };
+      const homes = new Map(Object.values(PHONE_PLACES).flat().map((id) => {
+        const el = document.getElementById(id), home = document.createComment(id);
+        el.before(home);
+        return [id, { el, home }];
+      }));
       function placeForScreen() {
-        const tools = document.getElementById("mobileTools");
         if (phoneMQ.matches) {
-          tools.append(hudRight, dock);
+          Object.entries(PHONE_PLACES).forEach(([place, ids]) => document.getElementById(place).append(...ids.map((id) => homes.get(id).el)));
         } else {
-          hudRightHome.after(hudRight);
-          dockHome.after(dock);
+          homes.forEach(({ el, home }) => home.after(el));
           closePhonePanels();
         }
       }
@@ -3516,8 +4110,14 @@ ${a20ExportCss()}
         document.body.classList.toggle("tools-open");
       };
       document.getElementById("mobScrim").onclick = closePhonePanels;
-      surface.addEventListener("focus", () => { if (phoneMQ.matches) document.body.classList.add("is-typing"); });
+      surface.addEventListener("focus", () => {
+        if (!phoneMQ.matches) return;
+        document.body.classList.add("is-typing");
+        closePhonePanels();
+      });
       surface.addEventListener("blur", () => document.body.classList.remove("is-typing"));
+      watchKeyboard();
+      document.querySelector(".mobile-bar").addEventListener("mousedown", (e) => e.preventDefault());      /* pressing the bar never takes the caret away */
 
       surface.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
@@ -3544,7 +4144,7 @@ ${a20ExportCss()}
               armedFormat.quote = false;
               updateFormatVisualCues();
               handleEditorInput();
-              whisper("Exited quote");
+              whisper("Quote off");
             }
           }
         }
@@ -3571,16 +4171,15 @@ ${a20ExportCss()}
         whisper("Link updated");
       };
 
-      function insertCurrentAudioCue() {
-        const player = document.getElementById("trackPlayer");
-        let stamp = currentActiveLyric ? currentActiveLyric.t : "0:00";
-        let line = currentActiveLyric ? currentActiveLyric.line : (docSong(getActiveDoc()).title || "cue");
-        if (player && !isNaN(player.currentTime) && player.currentTime > 0) {
-          stamp = formatTime(player.currentTime);
-        }
-        insertCueChip(stamp, line);
+      /* + Cue: the sheet opens beside the page, the caret keeps its place, a press on a line quotes it there */
+      function openSheet() {
+        captureEditorRange();
+        lyricsDrawer.classList.remove("is-editing", "is-tapping");
+        renderLyrics();
+        lyricsDrawer.classList.add("is-open");
       }
-      document.getElementById("btnCue").onclick = insertCurrentAudioCue;
+      document.getElementById("btnCue").onmousedown = (e) => { e.preventDefault(); captureEditorRange(); };
+      document.getElementById("btnCue").onclick = openSheet;
 
       const mediaModal = document.getElementById("mediaModal");
       const mediaFileInput = document.getElementById("mediaFileInput");
@@ -3614,7 +4213,7 @@ ${a20ExportCss()}
       document.getElementById("btnSaveCaptionPreset").onclick = () => {
         const val = mediaCaptionInput.value;
         if (!val || !val.trim()) {
-          whisper("Type a caption first to save as preset");
+          whisper("Type a caption first, then save it");
           return;
         }
         if (!Array.isArray(vault.captionPresets)) vault.captionPresets = [];
@@ -3623,19 +4222,19 @@ ${a20ExportCss()}
           saveVault();
         }
         renderCaptionPresets(val);
-        whisper("Caption preset saved");
+        whisper("Caption saved for next time");
       };
 
       document.getElementById("btnDelCaptionPreset").onclick = () => {
         const cur = mediaPresetSelect.value;
         if (!cur) {
-          whisper("Select a saved preset to remove");
+          whisper("Choose a saved caption first");
           return;
         }
         vault.captionPresets = (vault.captionPresets || []).filter((p) => p !== cur);
         saveVault();
         renderCaptionPresets("");
-        whisper("Preset removed");
+        whisper("Saved caption removed");
       };
 
       document.getElementById("btnAddMedia").onmousedown = (e) => {
@@ -3659,18 +4258,12 @@ ${a20ExportCss()}
         const capVal = mediaCaptionInput.value.trim();
         const sizeVal = mediaSizeInput.value || "full";
         if (file) {
-          try {
-            const dataUrl = await compressImageFile(file);
-            mediaModal.classList.remove("is-open");
-            insertMediaIntoActiveChamber(dataUrl, capVal, sizeVal);
-          } catch (err) {
-            whisper("Could not load image file");
-          }
+          await addPictureFile(file, capVal, sizeVal);
         } else if (urlVal) {
           mediaModal.classList.remove("is-open");
           insertMediaIntoActiveChamber(urlVal, capVal, sizeVal);
         } else {
-          whisper("Choose an image file or enter a URL first");
+          whisper("Choose a picture or paste its address first");
         }
       };
 
@@ -3687,18 +4280,18 @@ ${a20ExportCss()}
           if (!window.confirm("Remove this picture from the page?")) return;   // a2.0
           fig.remove();
           handleEditorInput();
-          whisper("Media removed");
+          whisper("Picture removed");
         } else if (act === "size") {
           const order = ["full", "md", "sm"];
           const cur = fig.getAttribute("data-size") || "full";
           const next = order[(order.indexOf(cur) + 1) % order.length];
           fig.setAttribute("data-size", next);
           handleEditorInput();
-          whisper("Frame width: " + next.toUpperCase());
+          whisper("Width: " + { full: "the page", md: "medium", sm: "small" }[next]);
         } else if (act === "caption") {
           const capEl = fig.querySelector(".holo-media-caption");
           const currentCap = capEl ? capEl.textContent : "";
-          const nextCap = window.prompt("Edit media caption (leave blank to hide):", currentCap);
+          const nextCap = window.prompt("Caption (leave it empty for none):", currentCap);
           if (nextCap !== null && capEl) {
             capEl.textContent = nextCap.trim();
             const img = fig.querySelector("img");
@@ -3717,40 +4310,60 @@ ${a20ExportCss()}
         }
       });
       surface.addEventListener("dragleave", () => surface.classList.remove("is-drag-over"));
+      const caretFromPoint = (e) => {
+        const at = document.caretPositionFromPoint ? document.caretPositionFromPoint(e.clientX, e.clientY) : null;
+        let range = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+        if (!range && at) {
+          range = document.createRange();
+          range.setStart(at.offsetNode, at.offset);
+        }
+        if (range && surface.contains(range.commonAncestorContainer)) lastEditorRange = range.cloneRange();
+      };
+      const readablePictures = (files) => [...files].filter((f) => f.type.startsWith("image/"));
       surface.addEventListener("drop", async (e) => {
         surface.classList.remove("is-drag-over");
-        const files = e.dataTransfer && e.dataTransfer.files;
-        if (!files || !files.length) return;
-        const imgFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
-        if (!imgFiles.length) return;
-        e.preventDefault();
-        if (document.caretRangeFromPoint) {
-          const dropRange = document.caretRangeFromPoint(e.clientX, e.clientY);
-          if (dropRange && surface.contains(dropRange.commonAncestorContainer)) {
-            lastEditorRange = dropRange.cloneRange();
-          }
-        }
-        for (const f of imgFiles) {
-          const dataUrl = await compressImageFile(f);
-          insertMediaIntoActiveChamber(dataUrl, "", "full");
+        const dt = e.dataTransfer, files = dt ? [...dt.files] : [];
+        if (files.length) {
+          e.preventDefault();
+          const pictures = readablePictures(files);
+          if (!pictures.length) return;                    /* the page catches it below, with a word */
+          e.stopPropagation();
+          caretFromPoint(e);
+          for (const f of pictures) await addPictureFile(f);
+          if (pictures.length < files.length) whisper("The pictures came in. Other files stay out: open them and paste their text");
+        } else if (dt && dt.getData("text/html") && !dragFromPage) {      /* text dragged in from elsewhere is cleaned like a paste */
+          e.preventDefault();
+          caretFromPoint(e);
+          restoreEditorRange();
+          pasteText(dt.getData("text/html"), dt.getData("text/plain"));
         }
       });
+      let dragFromPage = false;
+      surface.addEventListener("dragstart", () => { dragFromPage = true; });
+      document.addEventListener("dragend", () => { dragFromPage = false; });
 
-      // Paste image directly from clipboard
-      surface.addEventListener("paste", async (e) => {
-        const items = e.clipboardData && e.clipboardData.items;
-        if (!items) return;
-        for (const item of Array.from(items)) {
-          if (item.type && item.type.startsWith("image/")) {
-            e.preventDefault();
-            const file = item.getAsFile();
-            if (file) {
-              const dataUrl = await compressImageFile(file);
-              insertMediaIntoActiveChamber(dataUrl, "", "full");
-            }
-            return;
-          }
-        }
+      /* a file dropped anywhere on the page never opens in place of the studio (a2.3) */
+      const hasFiles = (e) => e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files");
+      document.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+      document.addEventListener("drop", (e) => {
+        if (!hasFiles(e) && !(e.dataTransfer && e.dataTransfer.files.length)) return;
+        e.preventDefault();
+        const files = [...e.dataTransfer.files], snapshot = files.find((f) => /\.json$/i.test(f.name));
+        if (snapshot) loadSnapshotFile(snapshot);
+        else if (readablePictures(files).length) whisper("Drop a picture on the writing itself, where it should stand");
+        else whisper(`"${files[0] ? files[0].name : "That"}" is a file the page can't take. Open it and paste its text here`);
+      });
+
+      /* text wins when there is text; a picture comes in when there is only a picture (Word sends both) */
+      surface.addEventListener("paste", (e) => {
+        const cb = e.clipboardData;
+        if (!cb) return;
+        const html = cb.getData("text/html"), plain = cb.getData("text/plain");
+        const picture = [...(cb.items || [])].filter((i) => i.type && i.type.startsWith("image/")).map((i) => i.getAsFile()).find(Boolean);
+        e.preventDefault();
+        captureEditorRange();
+        if (pasteText(html, plain)) return;
+        if (picture) addPictureFile(picture);
       });
 
       // Cover art swap button
@@ -3762,9 +4375,11 @@ ${a20ExportCss()}
       coverArtInput.onchange = async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const dataUrl = await compressImageFile(file, 1600, 0.88);
         const doc = getActiveDoc();
-        doc.coverArt = dataUrl;
+        try { doc.coverArt = await compressImageFile(file, 1600, 0.88); } catch (err) {
+          whisper(`"${file.name}" can't be read. Your cover art stays as it was.`);
+          return;
+        }
         saveVault();
         renderCoverPage(doc);
         whisper("Cover art updated");
@@ -3818,148 +4433,60 @@ ${a20ExportCss()}
         document.body.classList.toggle("focus-mode", next);
       }
       document.getElementById("btnFocusMode").onclick = () => { closePhonePanels(); toggleFocusMode(true); };
-      ["btnOpenUnsaid", "btnOpenExport", "btnOpenSkin", "btnAddMedia", "btnSwitchPiece", "btnNewDoc"].forEach((id) => {
+      ["btnOpenUnsaid", "btnOpenExport", "btnOpenSkin", "btnAddMedia", "btnSwitchPiece", "btnNewDoc", "btnPrevChamber", "btnNextChamber"].forEach((id) => {
         document.getElementById(id).addEventListener("click", closePhonePanels);
       });
       document.getElementById("btnExitFocus").onclick = () => toggleFocusMode(false);
 
-      const player = document.getElementById("trackPlayer");
-      const btnPlay = document.getElementById("btnDomePlay");
-      const scrubber = document.getElementById("domeScrubber");
-      const timecodeEl = document.getElementById("domeTimecode");
-
-      document.getElementById("audioFileInput").onchange = (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        player.src = URL.createObjectURL(file);
-        const song = docSong(getActiveDoc());
-        if (!song.title) { song.title = file.name.replace(/\.[^.]+$/, ""); saveVault(); renderLyrics(); }
-        document.getElementById("domeTrackLabel").textContent = song.title;
-        player.play().catch(() => {});
-        btnPlay.innerHTML = "&#10074;&#10074;";
-        whisper("Loaded audio: " + file.name);
-      };
-
-      btnPlay.onclick = () => {
-        if (!player.getAttribute("src")) {
-          const t = docSong(getActiveDoc()).title;
-          whisper(t ? "Load the " + t + " MP3 first" : "Load this essay's song (MP3) first");
-          return;
-        }
-        if (player.paused) {
-          player.play().catch(() => {});
-          btnPlay.innerHTML = "&#10074;&#10074;";
-        } else {
-          player.pause();
-          btnPlay.innerHTML = "&#9654;";
-        }
-      };
-
-      player.addEventListener("loadedmetadata", () => {
-        const song = docSong(getActiveDoc());
-        if (player.duration && Math.round(player.duration) !== song.len) { song.len = Math.round(player.duration); saveVault(); }
-        scrubber.max = String(Math.floor(player.duration || 165));
-        timecodeEl.textContent = `0:00 / ${formatTime(player.duration)}`;
-      });
-
-      /* a1.9b: the button follows the player when the song ends or is paused from outside */
-      player.addEventListener("ended", () => { btnPlay.innerHTML = "&#9654;"; });
-      player.addEventListener("pause", () => { btnPlay.innerHTML = "&#9654;"; });
-      player.addEventListener("play", () => { btnPlay.innerHTML = "&#10074;&#10074;"; });
-      player.addEventListener("timeupdate", () => {
-        scrubber.value = String(player.currentTime);
-        timecodeEl.textContent = `${formatTime(player.currentTime)} / ${formatTime(player.duration || docSong(getActiveDoc()).len || 0)}`;
-        syncActiveLyric(player.currentTime);
-        pulseRgbPillars();
-      });
-
-      scrubber.addEventListener("input", () => {
-        if (player.getAttribute("src")) player.currentTime = parseFloat(scrubber.value);
-        syncActiveLyric(parseFloat(scrubber.value));
-      });
-
-      document.getElementById("domeLiveLyric").onclick = () => {
-        if (currentActiveLyric) insertCueChip(currentActiveLyric.t, currentActiveLyric.line);
-        else lyricsDrawer.classList.add("is-open");
-      };
-
+      /* the song: its sheet, its fields, its times */
       const lyricsDrawer = document.getElementById("lyricsDrawer");
-      document.getElementById("btnToggleLyrics").onclick = () => lyricsDrawer.classList.toggle("is-open");
-      document.getElementById("btnCloseLyrics").onclick = () => lyricsDrawer.classList.remove("is-open", "is-editing", "is-tapping");
-
-      /* a1.9: paste this song's lyrics, then time them by tapping Mark while it plays */
-      const lyricsEditText = document.getElementById("lyricsEditText");
-      function parseLyricLines(text) {
-        return text.split(/\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
-          const m = l.match(/^\[?(\d{1,2}):(\d{2})(?:\.\d+)?\]?\s+(.+)$/);
-          return m ? { t: `${parseInt(m[1], 10)}:${m[2]}`, line: m[3].trim() } : { t: "", line: l };
-        });
-      }
-      function lyricsToText(list) {
-        return list.map((x) => (x.t ? x.t + " " : "") + x.line).join("\n");
-      }
-      document.getElementById("btnEditLyrics").onclick = () => {
-        lyricsEditText.value = lyricsToText(activeLyrics());
-        lyricsDrawer.classList.remove("is-tapping");
-        lyricsDrawer.classList.toggle("is-editing");
-        if (lyricsDrawer.classList.contains("is-editing")) lyricsEditText.focus();
+      const songField = (id) => document.getElementById(id);
+      document.getElementById("domeLiveLyric").onmousedown = (e) => { e.preventDefault(); captureEditorRange(); };
+      document.getElementById("domeLiveLyric").onclick = () => {
+        const held = heldLine(getActiveDoc());
+        if (held) insertCueChip(held.t, held.line);
       };
+      function closeSheet() {
+        doneTapping();
+        lyricsDrawer.classList.remove("is-open", "is-editing");
+      }
+      document.getElementById("btnToggleLyrics").onclick = () => (lyricsDrawer.classList.contains("is-open") ? closeSheet() : openSheet());
+      document.getElementById("btnCloseLyrics").onclick = closeSheet;
+      function editSong(first) {
+        doneTapping();
+        const song = docSong(getActiveDoc());
+        songField("songTitleInput").value = song.title || "";
+        songField("songArtistInput").value = song.artist || "";
+        songField("songLinkInput").value = song.link || "";
+        songField("lyricsEditText").value = song.lyrics.map((x) => (x.t ? x.t + " " : "") + x.line).join("\n");
+        lyricsDrawer.classList.add("is-open", "is-editing");
+        if (first) songField(first).focus();
+      }
+      document.getElementById("btnEditLyrics").onclick = () => (lyricsDrawer.classList.contains("is-editing") ? lyricsDrawer.classList.remove("is-editing") : editSong());
+      document.getElementById("btnSongName").onclick = () => editSong("songTitleInput");
       document.getElementById("btnLyricsCancel").onclick = () => lyricsDrawer.classList.remove("is-editing");
-      function saveLyricsFromBox() {
-        docSong(getActiveDoc()).lyrics = parseLyricLines(lyricsEditText.value);
-        saveVault();
-        renderLyrics();
-        syncActiveLyric(player.currentTime || 0);
-      }
       document.getElementById("btnLyricsSave").onclick = () => {
-        saveLyricsFromBox();
-        lyricsDrawer.classList.remove("is-editing");
-        whisper("Lyrics saved");
-      };
-      let tapIndex = 0;
-      function showTapLine() {
-        const list = activeLyrics();
-        const now = list[tapIndex];
-        document.getElementById("tapStatus").textContent = now
-          ? `Line ${tapIndex + 1} of ${list.length} · tap Mark the moment it starts`
-          : `All ${list.length} lines timed · press Done`;
-        document.getElementById("tapNow").textContent = now ? now.line : "Done";
-        const next = list[tapIndex + 1];
-        document.getElementById("tapNext").textContent = next ? "next: " + next.line : "";
-        document.getElementById("btnTapMark").disabled = !now;
-      }
-      document.getElementById("btnLyricsTap").onclick = () => {
-        saveLyricsFromBox();
-        if (!activeLyrics().length) { whisper("Paste the lyrics first"); return; }
-        if (!player.getAttribute("src")) { whisper("Load the song's MP3 first, then Tap to time"); return; }
-        tapIndex = 0;
-        lyricsDrawer.classList.remove("is-editing");
-        lyricsDrawer.classList.add("is-tapping");
-        showTapLine();
-        player.currentTime = 0;
-        player.play().catch(() => {});
-        btnPlay.innerHTML = "&#10074;&#10074;";
-      };
-      document.getElementById("btnTapMark").onclick = () => {
-        const list = activeLyrics();
-        if (!list[tapIndex]) return;
-        list[tapIndex].t = formatTime(player.currentTime || 0);
-        tapIndex++;
+        const link = cleanLink(songField("songLinkInput").value);
+        if (link === null) { whisper("That isn't a web address (it has to start with https://)"); return; }
+        const song = docSong(getActiveDoc());
+        song.title = songField("songTitleInput").value.trim();
+        song.artist = songField("songArtistInput").value.trim();
+        song.link = link;
+        song.lyrics = songField("lyricsEditText").value.split(/\n/).filter((l) => l.trim()).map(readLyricLine);
+        if (song.lyrics.length) delete song.cleared;
         saveVault();
-        showTapLine();
-      };
-      document.getElementById("btnTapBack").onclick = () => {
-        if (tapIndex > 0) tapIndex--;
-        player.currentTime = Math.max(0, (player.currentTime || 0) - 3);
-        showTapLine();
-      };
-      document.getElementById("btnTapDone").onclick = () => {
-        lyricsDrawer.classList.remove("is-tapping");
-        saveVault();
+        lyricsDrawer.classList.remove("is-editing");
         renderLyrics();
-        syncActiveLyric(player.currentTime || 0);
-        whisper("Lyrics timed");
+        syncDocArtworkEverywhere(getActiveDoc());
+        whisper("Song saved");
       };
+      document.getElementById("btnClearSheet").onclick = clearSheet;
+      document.getElementById("btnTimeLyrics").onclick = openTapping;
+      document.getElementById("btnTapMark").onclick = pressMark;
+      document.getElementById("btnTapPause").onclick = () => { runTapClock(false); showTapLine(); };
+      document.getElementById("btnTapBack").onclick = () => { TAP.at = Math.max(0, TAP.at - 1); showTapLine(); };
+      document.getElementById("btnTapAgain").onclick = () => { stopTapClock(); showTapLine(); };
+      document.getElementById("btnTapDone").onclick = doneTapping;
 
       const unsaidModal = document.getElementById("unsaidModal");
       document.getElementById("btnOpenUnsaid").onclick = () => unsaidModal.classList.add("is-open");
@@ -4012,8 +4539,8 @@ ${a20ExportCss()}
         vault.docs[id] = {
           id,
           title,
-          author: DB.meta.author || "Nate",
-          handle: DB.meta.handle || "@IZ.NENAD.AN",
+          author: getActiveDoc().author || "",           /* whoever writes here goes on writing */
+          handle: getActiveDoc().handle || "",
           reelUrl: "",
           song: { title: "", len: 0, lyrics: [] },
           subtitle: sub,
@@ -4084,7 +4611,7 @@ ${a20ExportCss()}
           const openOnes = panels.filter((m) => m.classList.contains("is-open"));
           const phoneOpen = document.body.classList.contains("nav-open") || document.body.classList.contains("tools-open");
           if (openOnes.length || phoneOpen) {
-            openOnes.forEach((m) => m.classList.remove("is-open", "is-editing", "is-tapping"));
+            openOnes.forEach((m) => (m === lyricsDrawer ? closeSheet() : m.classList.remove("is-open")));
             closePhonePanels();
           } else {
             toggleFocusMode();
@@ -4094,7 +4621,7 @@ ${a20ExportCss()}
           goNextChamber();
         } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "K" || e.key === "k")) {
           e.preventDefault();
-          insertCurrentAudioCue();
+          openSheet();
         }
       });
 
@@ -4132,6 +4659,52 @@ ${a20ExportCss()}
       saveVault();
     }
 
+    /* a2.3: once - lines pasted with their time as [00:15.20] kept it inside the words; now it is their time */
+    function applyA23Fixes() {
+      if (vault.fixA23) return;
+      Object.values(vault.docs).forEach((d) => docSong(d).lyrics.forEach((l) => {
+        if (!l.t && /^\[\d/.test(l.line || "")) Object.assign(l, readLyricLine(l.line));
+      }));
+      vault.fixA23 = true;
+      saveVault();
+    }
+
+    /* a2.3: the iPhone lays its keyboard over the page and says nothing to the layout; only the visible part shrinks. So the
+       visible part is measured: --kb is what the keyboard covers, --seen what is left. The bar, the menus, the windows and
+       the page all stand on it. Chrome's own bottom row, coming and going with the scroll, changes the page's height
+       instead, and everything here hangs from the bottom edge, so it follows by itself */
+    function watchKeyboard() {
+      const vv = window.visualViewport, root = document.documentElement, isField = (el) => el && el.matches("input:not([type=file]):not([type=radio]):not([type=color]), textarea, [contenteditable]:not(#writingSurface)");
+      const caretInView = () => {
+        const sel = window.getSelection(), scroller = document.getElementById("editorScroll");
+        if (!document.body.classList.contains("is-typing") || !sel.rangeCount || !surfaceEl().contains(sel.anchorNode)) return;
+        const range = sel.getRangeAt(0).cloneRange(), box = scroller.getBoundingClientRect();
+        let at = [...range.getClientRects()].pop();
+        if (!at) at = (sel.anchorNode.nodeType === 1 ? sel.anchorNode.childNodes[caretPlace(sel)] || sel.anchorNode : sel.anchorNode.parentElement);
+        if (at.getBoundingClientRect) at = at.getBoundingClientRect();
+        if (at.bottom > box.bottom - 12) scroller.scrollTop += at.bottom - box.bottom + 40;
+      };
+      const measure = () => {
+        if (!vv || vv.scale > 1.01) return;                  /* zoomed in by hand: the page stays as it is */
+        const covered = Math.max(0, Math.round(root.clientHeight - vv.offsetTop - vv.height)), up = covered > 80;
+        if (up === root.classList.contains("has-keyboard") && root.style.getPropertyValue("--kb") === (up ? covered + "px" : "0px")) return;
+        root.classList.toggle("has-keyboard", up);
+        root.style.setProperty("--kb", (up ? covered : 0) + "px");
+        if (up) root.style.setProperty("--seen", Math.round(vv.height) + "px");
+        else root.style.removeProperty("--seen");
+        if (up) caretInView();
+      };
+      if (vv) ["resize", "scroll"].forEach((ev) => vv.addEventListener(ev, measure));
+      document.addEventListener("focusin", (e) => { document.body.classList.toggle("field-typing", Boolean(isField(e.target))); });
+      document.addEventListener("focusout", () => document.body.classList.remove("field-typing"));
+      ["btnKeyboardDone", "btnFieldDone"].forEach((id) => {
+        const b = document.getElementById(id);
+        b.onmousedown = (e) => e.preventDefault();
+        b.onclick = () => document.activeElement && document.activeElement.blur();
+      });
+      measure();
+    }
+
     /* a1.7: close the phone's chamber drawer and tools */
     function closePhonePanels() {
       document.body.classList.remove("nav-open", "tools-open");
@@ -4163,7 +4736,6 @@ ${a20ExportCss()}
       if (!["s", "m", "l"].includes(p.textSize)) p.textSize = "m";
       if (!["art", "colour"].includes(p.lightMode)) p.lightMode = "art";
       if (!/^#[0-9a-f]{6}$/i.test(p.lightColour || "")) p.lightColour = "#ff4fa3";
-      if (!["still", "song"].includes(p.motion)) p.motion = "still";
       if (!Array.isArray(p.hlNames) || p.hlNames.length !== 4) p.hlNames = ["", "", "", ""];
       return p;
     }
@@ -4171,10 +4743,8 @@ ${a20ExportCss()}
       const p = a20Prefs();
       const root = document.documentElement;
       root.setAttribute("data-text-size", p.textSize);
-      root.setAttribute("data-motion", p.motion);
       document.querySelectorAll("#segSize [data-size]").forEach((b) => b.classList.toggle("is-on", b.dataset.size === p.textSize));
       document.querySelectorAll("#segLight [data-light]").forEach((b) => b.classList.toggle("is-on", b.dataset.light === p.lightMode));
-      document.querySelectorAll("#segMotion [data-motion]").forEach((b) => b.classList.toggle("is-on", b.dataset.motion === p.motion));
       const lc = document.getElementById("lightColour");
       if (lc) { lc.value = p.lightColour; lc.style.opacity = p.lightMode === "colour" ? "1" : ".35"; }
       document.querySelectorAll("[data-hlname]").forEach((inp) => { inp.value = p.hlNames[Number(inp.dataset.hlname) - 1] || ""; });
@@ -4330,7 +4900,8 @@ ${a20ExportCss()}
       const bar = document.getElementById("floatBar");
       const r = selectionInSurface();
       if (!r || vault.viewMode === "full") {
-        if (!bar.matches(":hover")) closeFloatBar();
+        /* a finger leaves its hover behind on the last button it pressed: on the phone the bar goes with the selection */
+        if (!bar.matches(":hover") || window.matchMedia("(hover: none)").matches) closeFloatBar();
         return;
       }
       bar.classList.add("is-open");
@@ -5029,11 +5600,15 @@ ${a20ExportCss()}
     }
     function cleanSong(song) {
       const own = song && typeof song === "object" ? song : {};
-      const lines = (Array.isArray(own.lyrics) ? own.lyrics : []).filter((l) => l && typeof l.line === "string");
-      return Object.assign({}, own, {
+      const good = (l) => l && typeof l.line === "string";
+      const lines = (Array.isArray(own.lyrics) ? own.lyrics : []).filter(good), held = good(own.held) ? { t: /^\d+:\d{2}$/.test(own.held.t || "") ? own.held.t : "", line: own.held.line } : undefined;
+      const more = { artist: String(own.artist || ""), link: /^https?:\/\//i.test(own.link || "") ? String(own.link) : "", held, cleared: Boolean(own.cleared) };
+      Object.keys(more).forEach((k) => { if (!more[k]) delete more[k]; });
+      const { artist, link, held: h, cleared, ...rest } = own;
+      return Object.assign(rest, more, {
         title: String(own.title || ""),
         len: Number(own.len) || 0,
-        lyrics: lines.map((l) => Object.assign({}, l, { t: /^\d+:\d{2}$/.test(l.t || "") ? l.t : "" }))
+        lyrics: lines.map((l) => (/^\d+:\d{2}$/.test(l.t || "") ? l : Object.assign({}, l, /^\[\d/.test(l.line) ? readLyricLine(l.line) : { t: "" })))
       });
     }
     /* a file from outside, made safe to show */
@@ -5088,13 +5663,18 @@ ${a20ExportCss()}
       ["cover text", (d) => d.subtitle],
       ["cover art", (d) => d.coverArt],
       ["link", (d) => d.reelUrl],
-      ["lyrics and their times", (d) => (((d.song || {}).lyrics || []).length ? JSON.stringify(d.song.lyrics) : "")]
+      ["song", (d) => songNamed(d.song || {})],
+      ["link to the song", (d) => (d.song || {}).link],
+      ["lyrics and their times", (d) => (((d.song || {}).lyrics || []).length ? JSON.stringify(d.song.lyrics) : (d.song || {}).cleared ? "cleared" : "")]
     ];
     function chapterNames(d) {
       return new Map(d.chapters.flatMap((c) => c.subs).map((s) => [s.id, s.title]));
     }
-    /* the 22hrs essay every new browser starts with, never touched */
+    /* what a new browser starts with, never touched: a clean first piece, or before a2.3 an empty 22hrs */
     function isStarter(d) {
+      if (d.first && isBareEssay(d) && d.title === "Untitled" && d.chapters.length === 2 && d.chapters[1].title === "Opening" && !docSong(d).title && !docSong(d).lyrics.length) {
+        return !["author", "handle", "subtitle", "reelUrl", "coverArt"].some((k) => d[k]);
+      }
       if (d.id !== ESSAY_22 || !isBareEssay(d) || d.coverArt) return false;
       const first = buildInitialEssayDoc();
       const same = (get) => JSON.stringify(get(d) || null) === JSON.stringify(get(first) || null);
@@ -5165,6 +5745,7 @@ ${a20ExportCss()}
         ["activeDocId", "activeSectionId", "activeSkin", "bodyFont", "showVisualAnchor", "captionPresets", "a20"].forEach((k) => {
           if (parsed.vault[k] !== undefined) next[k] = parsed.vault[k];
         });
+        Object.values(vault.docs).filter((d) => d.first && next.docs[d.id] === d && Object.keys(next.docs).length > 1).forEach((d) => { delete next.docs[d.id]; });      /* the untouched first page makes way */
       }
       return next;
     }
@@ -5195,7 +5776,9 @@ ${a20ExportCss()}
     function fillEmpties(d, from) {
       ["subtitle", "reelUrl", "reelLabel", "coverArt", "author", "handle"].forEach((k) => { if (!d[k] && from[k]) d[k] = from[k]; });
       const song = d.song || {}, theirs = from.song || {};
-      if (!(song.lyrics || []).length && (theirs.lyrics || []).length) d.song = theirs;
+      if (!(song.lyrics || []).length && (theirs.lyrics || []).length && !song.cleared) song.lyrics = theirs.lyrics;      /* a sheet he emptied stays empty */
+      ["title", "artist", "link", "len", "held"].forEach((k) => { if (!song[k] && theirs[k]) song[k] = theirs[k]; });
+      d.song = song;
       const pads = Object.assign({}, d.scratchpads);
       Object.entries(from.scratchpads || {}).forEach(([id, text]) => { pads[id] = joinPads(pads[id], text); });
       d.scratchpads = pads;
@@ -5478,7 +6061,7 @@ ${a20ExportCss()}
       Object.keys(d).forEach((k) => {
         if (JSON.stringify(m[k]) === JSON.stringify(w[k]) && k in t) d[k] = t[k];
       });
-      if (!(d.lyrics || []).length && ((m.lyrics || []).length || (t.lyrics || []).length)) d.lyrics = (m.lyrics || []).length ? m.lyrics : t.lyrics;
+      if (!(d.lyrics || []).length && !d.cleared && ((m.lyrics || []).length || (t.lyrics || []).length)) d.lyrics = (m.lyrics || []).length ? m.lyrics : t.lyrics;
       return d;
     }
     /* the map changed on both sides: his order, their new names, their new topics; what either one deleted goes if it is empty */
@@ -5641,6 +6224,14 @@ ${a20ExportCss()}
         vault.docs = Object.assign({}, vault.docs, { [c.doc.id]: mine ? joinEssay(mine, c.doc, was) : c.doc });
         KEEP.liveIds.add(c.doc.id);
       });
+      /* a browser that went down before it kept anything opens on its clean first page: that one makes way for his words */
+      const first = Object.values(vault.docs).find((d) => d.first && isStarter(d));
+      if (missing.length && first && vault.activeDocId === first.id && missing.some((c) => c.doc.id !== first.id)) {
+        const { [first.id]: gone, ...docs } = vault.docs;
+        vault.docs = docs;
+        vault.activeDocId = missing[missing.length - 1].doc.id;
+        vault.activeSectionId = flattenSections(getActiveDoc())[0].subId;
+      }
       const light = lightOf(before);
       if (missing.length) {
         vault.seen = seen;
@@ -5994,8 +6585,129 @@ ${a20ExportCss()}
       return `:root { --song1: ${c1}; --song2: ${c2}; }\n` + art.replace(/<\/style/gi, "");
     }
 
+    /* ---------- the guide, what's new, and a line to the maker (a2.3) ---------- */
+    /* what each version brought, in plain words, newest first. The full record is the CHANGELOG */
+    const NOTES = [
+      ["a2.3", "23 December 2026", [
+        "Pictures have their own big storage, so an essay with a heavy GIF fits on a phone. The GIF stays as it is.",
+        "The song: its name, artist and a link to where you listen. The waterline shows a light where each of your quotes stands.",
+        "Clear the sheet, keep my quotes: the lyrics go, every line you quoted stays in the essay.",
+        "Tap to time is a stopwatch now: start it together with the song, wherever you play it.",
+        "The phone: undo, letters and + Insert are on the bar, Done puts the keyboard away, every menu opens inside the screen.",
+        "Pasted text takes the page's letters and colour. Bold, italics, links and lists stay.",
+        "This guide, what's new, and a line to the maker."
+      ]],
+      ["a2.2", "23 December 2026", [
+        "Snapshots take themselves every hour, and before anything is loaded, rolled back or deleted.",
+        "Loading a file shows what would change first. Merge never removes your words.",
+        "Words typed right before a crash come back. Two open tabs are joined, never swapped."
+      ]],
+      ["a2.1", "7 December 2026", ["Its own icon, and a home: the surface lights, the transcript opens."]],
+      ["a2.0", "5 December 2026", [
+        "Its own look: writing from underneath the song, in the light of the essay's art.",
+        "Highlights, lit words, looks, breaks, pull lines, and pictures as designs."
+      ]]
+    ];
+    const MAIL = "innate.app.builds@gmail.com";
+    function openGuide(pane) {
+      closePhonePanels();
+      document.querySelectorAll(".guide-tabs button").forEach((b) => {
+        const on = b.dataset.pane === pane;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", String(on));
+        document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+      });
+      document.getElementById("guideModal").classList.add("is-open");
+    }
+    /* what goes along with a message: the version and the browser, nothing he wrote */
+    function whereItRuns() {
+      const ua = navigator.userAgent, device = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "another device";
+      const browser = /CriOS|Chrome/.test(ua) ? (/Edg/.test(ua) ? "Edge" : "Chrome") : /Firefox|FxiOS/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "a browser";
+      const app = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      return `TranscriptuS ${DB.meta.version}, ${device}, ${app ? "home-screen app" : browser}, ${window.innerWidth} by ${window.innerHeight}`;
+    }
+    function initGuide() {
+      document.getElementById("guideVersion").textContent = DB.meta.version;
+      document.getElementById("btnStudioNew").textContent = DB.meta.version + ": what's new";
+      const news = document.getElementById("paneNew");
+      NOTES.forEach(([version, day, brought]) => {
+        const note = part("section", "g-note", undefined, news), head = part("h3", "", version, note);
+        part("small", "", day, head);
+        const list = part("ul", "", undefined, note);
+        brought.forEach((t) => part("li", "", t, list));
+      });
+      document.querySelectorAll(".guide-tabs button").forEach((b) => { b.onclick = () => openGuide(b.dataset.pane); });
+      document.getElementById("btnOpenGuide").onclick = () => openGuide("how");
+      document.getElementById("btnStudioNew").onclick = () => {
+        document.getElementById("studioModal").classList.remove("is-open");
+        openGuide("new");
+      };
+      const guide = document.getElementById("guideModal");
+      document.getElementById("btnCloseGuide").onclick = () => guide.classList.remove("is-open");
+      guide.addEventListener("click", (e) => { if (e.target === guide) guide.classList.remove("is-open"); });
+      document.querySelectorAll(".g-bar button").forEach((b) => { b.onclick = () => { document.getElementById("gSample").className = b.dataset.g; }; });
+      document.getElementById("gLyric").onclick = () => {
+        const page = document.getElementById("gQuote");
+        page.textContent = "And then ";
+        part("span", "cue-chip", "[0:42 “a line you can't let go of”]", page);
+      };
+      const text = document.getElementById("feedbackText"), mail = document.getElementById("btnFeedbackMail");
+      const letter = () => text.value.trim() + "\n\n" + whereItRuns();
+      document.getElementById("feedbackAlong").textContent = "This goes along, and nothing from your essays: " + whereItRuns();
+      mail.onclick = (e) => {
+        if (!text.value.trim()) {
+          e.preventDefault();
+          whisper("Write something first");
+          return;
+        }
+        mail.href = `mailto:${MAIL}?subject=${encodeURIComponent("TranscriptuS " + DB.meta.version)}&body=${encodeURIComponent(letter())}`;
+      };
+      document.getElementById("btnFeedbackCopy").onclick = async () => {
+        if (!text.value.trim()) { whisper("Write something first"); return; }
+        try {
+          await navigator.clipboard.writeText(letter());
+          whisper("Copied. Send it to " + MAIL);
+        } catch (err) {
+          text.select();
+          whisper("Press Ctrl+C to copy it");
+        }
+      };
+    }
+
+    /* ---------- windows and the keyboard (a2.3) ----------
+       An open window holds the focus: the rest of the page sleeps until it closes, then the focus goes back to where he was */
+    const WINDOWS = { open: [], outside: null };
+    function followWindow(m) {
+      const is = m.classList.contains("is-open"), at = WINDOWS.open.findIndex((w) => w.m === m);
+      if (is === at >= 0) return;
+      if (is) WINDOWS.open.push({ m, from: WINDOWS.open.length ? WINDOWS.open[WINDOWS.open.length - 1].m.querySelector(".holo-modal") : WINDOWS.outside });
+      const gone = is ? null : WINDOWS.open.splice(at, 1)[0], top = WINDOWS.open.length ? WINDOWS.open[WINDOWS.open.length - 1].m : null;
+      [...document.body.children].forEach((el) => { el.inert = Boolean(top) && el !== top && !["whisperToast", "saveProblem", "btnFieldDone", "tsHome"].includes(el.id); });
+      if (is) {
+        if (!m.contains(document.activeElement)) m.querySelector(".holo-modal").focus({ preventScroll: true });
+        return;
+      }
+      const back = gone.from, phone = window.matchMedia("(max-width: 760px)").matches;
+      if (back && back.isConnected && !(phone && back.matches("[contenteditable], input, textarea"))) back.focus({ preventScroll: true });
+    }
+    const settleWindows = () => document.querySelectorAll(".modal-backdrop").forEach(followWindow);
+    function mindWindows() {
+      document.querySelectorAll(".modal-backdrop").forEach((m) => {
+        const title = m.querySelector(".modal-title");
+        if (!title.id) title.id = m.id + "Title";
+        m.setAttribute("role", "dialog");
+        m.setAttribute("aria-modal", "true");
+        m.setAttribute("aria-labelledby", title.id);
+        m.querySelector(".holo-modal").tabIndex = -1;
+        new MutationObserver(() => followWindow(m)).observe(m, { attributes: true, attributeFilter: ["class"] });
+      });
+      document.addEventListener("focusin", (e) => { if (!e.target.closest(".modal-backdrop")) WINDOWS.outside = e.target; });
+    }
+
     /* ---------- wiring ---------- */
     function initA20() {
+      initGuide();
+      mindWindows();
       /* a1.x functions the new layer follows */
       const origSync = syncDocArtworkEverywhere;
       syncDocArtworkEverywhere = function (doc) { origSync(doc); refreshSurfaceArt(); relight(); };
@@ -6050,11 +6762,6 @@ ${a20ExportCss()}
         if (e.inputType === "historyUndo" || e.inputType === "historyRedo") { e.preventDefault(); historyStepA20(e.inputType === "historyUndo" ? "undo" : "redo"); }
       });
 
-      /* the song: the light can breathe only while it plays */
-      const player = document.getElementById("trackPlayer");
-      player.addEventListener("play", () => document.body.classList.add("song-playing"));
-      ["pause", "ended", "emptied"].forEach((ev) => player.addEventListener(ev, () => document.body.classList.remove("song-playing")));
-
       /* the floating bar */
       const bar = document.getElementById("floatBar");
       let barQueued = false;
@@ -6076,7 +6783,13 @@ ${a20ExportCss()}
           const menu = b.closest(".fb-menu");
           const open = !menu.classList.contains("is-open");
           bar.querySelectorAll(".fb-menu").forEach((m) => m.classList.remove("is-open"));
+          menu.classList.remove("opens-up", "opens-left");
           menu.classList.toggle("is-open", open);
+          if (open && !window.matchMedia("(max-width: 760px)").matches) {       /* a2.3: where there is no room below, it opens upward */
+            const pop = menu.querySelector(".fb-pop").getBoundingClientRect();
+            menu.classList.toggle("opens-up", pop.bottom > window.innerHeight - 8);
+            menu.classList.toggle("opens-left", pop.right > window.innerWidth - 8);
+          }
           return;
         }
         if (act === "bold") { document.execCommand("bold"); handleEditorInput(); }
@@ -6094,6 +6807,15 @@ ${a20ExportCss()}
       /* Insert */
       const insertMenu = document.getElementById("insertMenu");
       const btnInsert = document.getElementById("btnInsertMenu");
+      /* the desk line may take a second row in a narrow window: the page steps down by its height */
+      new ResizeObserver(([e]) => { if (e.contentRect.height) document.documentElement.style.setProperty("--desk-h", Math.round(e.contentRect.height) + "px"); })
+        .observe(document.querySelector(".hud-top-right"));
+      insertMenu.querySelectorAll("[data-press]").forEach((b) => {
+        b.onclick = () => {
+          insertMenu.classList.remove("is-open");
+          document.getElementById(b.dataset.press).click();
+        };
+      });
       btnInsert.onmousedown = (e) => { e.preventDefault(); captureEditorRange(); };
       btnInsert.onclick = () => insertMenu.classList.toggle("is-open");
       insertMenu.querySelector(".t-pop").addEventListener("mousedown", (e) => e.preventDefault());
@@ -6136,7 +6858,6 @@ ${a20ExportCss()}
       studio.addEventListener("click", (e) => { if (e.target === studio) studio.classList.remove("is-open"); });
       document.querySelectorAll("#segSize [data-size]").forEach((b) => b.onclick = () => { a20Prefs().textSize = b.dataset.size; saveVault(); applyA20Prefs(); });
       document.querySelectorAll("#segLight [data-light]").forEach((b) => b.onclick = () => { a20Prefs().lightMode = b.dataset.light; lastArtKey = ""; saveVault(); applyA20Prefs(); });
-      document.querySelectorAll("#segMotion [data-motion]").forEach((b) => b.onclick = () => { a20Prefs().motion = b.dataset.motion; saveVault(); applyA20Prefs(); });
       document.getElementById("lightColour").addEventListener("input", (e) => {
         const p = a20Prefs(); p.lightColour = e.target.value; p.lightMode = "colour"; saveVault(); applyA20Prefs();
       });
@@ -6173,7 +6894,7 @@ ${a20ExportCss()}
       /* Esc closes the new panels before it ever means Focus */
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        const mine = [studio, snap, load].filter((m) => m.classList.contains("is-open"));
+        const mine = [studio, snap, load, document.getElementById("guideModal")].filter((m) => m.classList.contains("is-open"));
         if (bar.classList.contains("is-open")) closeFloatBar();
         if (mine.length || insertMenu.classList.contains("is-open")) {
           mine.forEach((m) => m.classList.remove("is-open"));

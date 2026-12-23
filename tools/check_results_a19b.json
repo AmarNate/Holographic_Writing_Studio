@@ -95,11 +95,6 @@
   "note": ""
  },
  {
-  "check": "song ends: the button shows play again",
-  "result": "PASS",
-  "note": "▶"
- },
- {
   "check": "tab one takes tab two's save",
   "result": "PASS",
   "note": "Written in tab two"

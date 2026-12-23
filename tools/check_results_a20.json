@@ -57,7 +57,7 @@
  {
   "check": "calm: no work at rest",
   "result": "PASS",
-  "note": "0.0 s per 2.5 s"
+  "note": "0.001 s per 2.5 s"
  },
  {
   "check": "calm: no animations running at rest",
@@ -82,12 +82,12 @@
  {
   "check": "floating bar never covers the selected words",
   "result": "PASS",
-  "note": "{'open': True, 'b': [710, 354, 1104.828125, 396], 'r': [856.578125, 405.90625, 957.890625, 426.90625], 'w': 1904, 'h': 901}"
+  "note": "{'open': True, 'b': [710, 356, 1104.828125, 398], 'r': [856.578125, 407.90625, 957.890625, 428.90625], 'w': 1904, 'h': 901}"
  },
  {
   "check": "floating bar stays inside the window",
   "result": "PASS",
-  "note": "[710, 354, 1104.828125, 396]"
+  "note": "[710, 356, 1104.828125, 398]"
  },
  {
   "check": "highlight: the words wear colour 2",
@@ -260,11 +260,6 @@
   "note": ""
  },
  {
-  "check": "Moves: with the song",
-  "result": "PASS",
-  "note": ""
- },
- {
   "check": "Highlight names: saved and shown on the bar",
   "result": "PASS",
   "note": ""
@@ -277,7 +272,7 @@
  {
   "check": "Take snapshot: one dated file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_2012.json"
+  "note": "TranscriptuS_2026-12-23_2044.json"
  },
  {
   "check": "the file is the whole studio (every essay, settings)",
@@ -302,7 +297,7 @@
  {
   "check": "rolling back kept a snapshot of 'now' first",
   "result": "PASS",
-  "note": "today 20:12 · before roll back|today 20:12 · taken by you|today 20:12 · by itself, every hour"
+  "note": "today 20:44 · before roll back|today 20:44 · taken by you|today 20:44 · by itself, every hour"
  },
  {
   "check": "Load snapshot: the other device's studio opens",
@@ -380,14 +375,14 @@
   "note": "[]"
  },
  {
-  "check": "phone: Tools holds the desk line and the dock",
+  "check": "phone: writing tools on the bar, the rest in Tools (a2.3)",
   "result": "PASS",
   "note": ""
  },
  {
   "check": "phone: the floating bar docks above the phone bar, inside the screen",
   "result": "PASS",
-  "note": "[True, 8, 394, 808, 402, 874]"
+  "note": "[True, 8, 394, 810, 402, 874]"
  },
  {
   "check": "(review 3) phone: Snapshots opens the shelf (Load snapshot reachable)",
@@ -437,7 +432,7 @@
  {
   "check": "(review minor) the bar never sits on the desk line",
   "result": "PASS",
-  "note": "[303, 108]"
+  "note": "[305, 108]"
  },
  {
   "check": "zero page errors",

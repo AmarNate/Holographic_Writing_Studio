@@ -7,7 +7,7 @@
  {
   "check": "load: it names what Replace all would remove",
   "result": "PASS",
-  "note": "Replace all would remove in \"The Push&Pull, Glitches, and the Shrouded Guardian\": Introduction, its lyrics and their times."
+  "note": "Replace all would remove in \"The Push&Pull, Glitches, and the Shrouded Guardian\": Introduction, its song, its lyrics and their times."
  },
  {
   "check": "load: nothing is changed before he presses",
@@ -161,8 +161,8 @@
  },
  {
   "check": "outside: tables, right-to-left and odd pictures stay; words never run together",
-  "result": "FAIL",
-  "note": "<div>alpha</div><div>beta</div><table><tbody><tr><td>left</td><td>right</td></tr></tbody></table><p dir=\"rtl\">x</p><img src=\"ts-pic:fe79802a429200530b065e6076e85cf7.27\">"
+  "result": "PASS",
+  "note": "<div>alpha</div><div>beta</div><table><tbody><tr><td>left</td><td>right</td></tr></tbody></table><p dir=\"rtl\">x</p><img src=\"data:image/heic;base64,AAAA\">"
  },
  {
   "check": "outside: lyrics keep their times, broken lines go",
@@ -182,7 +182,7 @@
  {
   "check": "by itself: a snapshot is taken while he writes, labelled",
   "result": "PASS",
-  "note": "[{'note': 'by itself, every hour', 'words': 9, 'auto': True, 'unread': False, 'list': [{'id': 'essay-22hrs', 'title': 'The Push&Pull, Glitches, and the Shrouded Guardian', 'words': 9}], 'bytes': 5012}]"
+  "note": "[{'note': 'by itself, every hour', 'words': 5, 'auto': True, 'unread': False, 'list': [{'id': 'essay-22hrs', 'title': 'The Push&Pull, Glitches, and the Shrouded Guardian', 'words': 5}], 'bytes': 5002}]"
  },
  {
   "check": "by itself: not again within the hour",
@@ -197,7 +197,7 @@
  {
   "check": "by hand: one press, one dated file with the whole studio",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_2012.json"
+  "note": "TranscriptuS_2026-12-23_2046.json"
  },
  {
   "check": "shelf: thirty emptier ones later, the fullest copy is still there",
@@ -471,8 +471,8 @@
  },
  {
   "check": "heavy: typing doesn't write the whole studio at every letter",
-  "result": "FAIL",
-  "note": "6 ms a letter here"
+  "result": "PASS",
+  "note": "6 ms a letter here, 4965 letters a save"
  },
  {
   "check": "heavy: and it is all saved a moment later",
@@ -492,7 +492,7 @@
  {
   "check": "heavy: the shelf opens without reading the studios on it",
   "result": "PASS",
-  "note": "2 ms"
+  "note": "1 ms"
  },
  {
   "check": "phone: every part of the load window is on screen, pressable, nothing cut",
