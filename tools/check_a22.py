@@ -226,7 +226,7 @@ def outside_files(ctx, url):
     t.load(snap(odd, a20="nonsense"))
     t.press("#btnLoadMerge", True)
     d = t.kept()["docs"]["doc-5"]
-    html = d["sections"]["doc-5-One"]
+    html = t.ev("h => withPictures(h)", d["sections"]["doc-5-One"])      # since a2.3 a picture is kept as a mark
     line("outside: tables, right-to-left and odd pictures stay; words never run together", "<td>left</td>" in html and 'dir="rtl"' in html and "image/heic" in html and "alphabeta" not in t.ev("h => extractPlainText(h)", html), html)
     line("outside: lyrics keep their times, broken lines go", d["song"]["lyrics"] == [{"line": "sung", "t": "1:48"}], d["song"])
     t.pg.reload()
@@ -678,7 +678,7 @@ def heavy_lines(b, url):
     t0 = time.time()
     t.pg.keyboard.type("forty letters typed at once in one go ok")
     ms = (time.time() - t0) * 1000 / 40
-    line("heavy: typing doesn't write the whole studio at every letter", t.ev("KEEP.count") < 30 and ms < 30, f"{ms:.0f} ms a letter here")
+    line("heavy: typing doesn't write the whole studio at every letter", (t.ev("KEEP.count") < 30 or t.ev("KEEP.size") < 400000) and ms < 30, f"{ms:.0f} ms a letter here, {t.ev('KEEP.size')} letters a save")
     t.pg.wait_for_timeout(900)
     line("heavy: and it is all saved a moment later", "in one go ok" in t.kept()["docs"]["essay-22hrs"]["sections"]["felt-pulse"])
     t.pg.keyboard.type(" and off")

@@ -47,7 +47,7 @@
  {
   "check": "version is the build's own (a2.x)",
   "result": "PASS",
-  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.2"
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.3"
  },
  {
   "check": "vault key unchanged",
@@ -57,7 +57,7 @@
  {
   "check": "calm: no work at rest",
   "result": "PASS",
-  "note": "0.001 s per 2.5 s"
+  "note": "0.0 s per 2.5 s"
  },
  {
   "check": "calm: no animations running at rest",
@@ -277,7 +277,7 @@
  {
   "check": "Take snapshot: one dated file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_0254.json"
+  "note": "TranscriptuS_2026-12-23_2012.json"
  },
  {
   "check": "the file is the whole studio (every essay, settings)",
@@ -302,7 +302,7 @@
  {
   "check": "rolling back kept a snapshot of 'now' first",
   "result": "PASS",
-  "note": "today 02:54 · before roll back|today 02:54 · taken by you|today 02:54 · by itself, every hour"
+  "note": "today 20:12 · before roll back|today 20:12 · taken by you|today 20:12 · by itself, every hour"
  },
  {
   "check": "Load snapshot: the other device's studio opens",
