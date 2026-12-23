@@ -379,6 +379,8 @@
   .full-essay-h2::after { content: ":"; color: var(--song1); }
   .full-essay-h3 { font: 600 15px var(--font-sans); letter-spacing: .04em; color: color-mix(in srgb, var(--song2) 50%, var(--ink)); margin: 1.6em 0 .6em; }
   .full-essay-body { font-family: var(--font-writing); font-size: var(--writing-size); line-height: 1.78; color: var(--ink); }
+  .full-essay-body > div, .full-essay-body > p, .full-essay-body > ul, .full-essay-body > ol { margin: 0 0 .9em; }      /* the same breath between paragraphs as in a chamber (a2.3) */
+  .full-essay-body > ul, .full-essay-body > ol { padding-left: 1.4em; }
 
   /* ---------- pictures ---------- */
   /* a picture whose place is here and which this browser doesn't have (a2.3): a quiet frame that says so */
@@ -584,6 +586,8 @@
     .holo-modal { max-height: 100%; padding: 22px 20px; }
     .holo-modal .relay-switch, .holo-modal .holo-mini-btn, .holo-modal .holo-action-link, .holo-modal .t-btn, .seg button, .holo-drawer .relay-switch, .holo-drawer .holo-mini-btn { min-height: 44px; }
     .seg .font-pill { height: 44px !important; }
+    .holo-modal .sw { min-height: 24px; }
+    .sw::before { content: ""; position: absolute; inset: -10px 0; }        /* a finger's worth around the small switch */
     .modal-actions { flex-wrap: wrap; }
     .lyric-line-btn { min-height: 44px; align-items: center; }
     .lyric-hold { width: 44px; height: 44px; }
@@ -732,12 +736,12 @@
   }
   .load-says { padding-top: 14px; border-top: 1px solid var(--hair); font: 14px/1.55 var(--font-sans); color: var(--ink); }
   .load-loses { margin-top: 6px; font: 13px/1.55 var(--font-sans); color: #ffb3c4; }
-  .load-actions button:disabled { opacity: .4; cursor: default; }
+  .load-actions button:disabled, .modal-actions button:disabled, .tap-panel button:disabled { opacity: .4; cursor: default; }
   .load-modal { width: min(620px, 100%); }
   /* a save that can't be kept: one line that stays, with the way out on it */
   .save-problem {
-    position: fixed; left: calc(300px + (100vw - 300px) / 2); top: 116px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 14px;
-    box-sizing: border-box; width: max-content; max-width: min(760px, 94vw); padding: 5px 8px 5px 14px; border-radius: 10px;
+    position: fixed; left: calc(var(--margin-w) + 12px); right: 12px; top: calc(var(--surface-h) + 22px + var(--desk-h, 30px)); margin: 0 auto; z-index: 9999; display: flex; align-items: center; gap: 14px;
+    box-sizing: border-box; width: fit-content; max-width: 760px; padding: 5px 8px 5px 14px; border-radius: 10px;
     background: #2a0d18; border: 1px solid #a83352; color: #ffd6df; font: 14px/1.45 var(--font-sans);
     box-shadow: 0 8px 24px rgba(0, 0, 0, .6), 0 0 14px rgba(255, 61, 102, .25);
   }
@@ -753,7 +757,7 @@
     .guide-tabs button { flex: 1; padding: 0 6px; }
     .g-bar button { height: 44px; min-width: 40px; }
     .g-send > * { flex: 1; }
-    .save-problem { left: 50%; top: calc(66px + env(safe-area-inset-top)); width: 94vw; }
+    .save-problem { top: calc(66px + env(safe-area-inset-top)); width: auto; }
     .save-problem button { min-height: 44px; }
     .snap-row { flex-direction: column; gap: 10px; }
     .snap-row .sn { width: 100%; }
@@ -2004,8 +2008,8 @@ Closing</textarea></div>
     /* a snapshot first, one delete at a time: a second press while it is being taken does nothing */
     async function keptBefore(note) {
       KEEP.busy = true;
-      const kept = await keepNowFirst(note);
-      KEEP.busy = false;
+      let kept = false;
+      try { kept = await keepNowFirst(note); } finally { KEEP.busy = false; }
       show(catchUp());
       return kept;
     }
@@ -2539,12 +2543,49 @@ Closing</textarea></div>
       if (chip) chip.scrollIntoView({ block: "center" });
     }
 
+    /* the song's form remembers whose it is and what stood in it: only what he changed is written, so a sheet emptied in
+       another tab meanwhile stays empty */
+    const SONG_FORM = { id: null, was: {} };
+    const SONG_FIELDS = { title: "songTitleInput", artist: "songArtistInput", link: "songLinkInput", lyrics: "lyricsEditText" };
+    function fillSongForm() {
+      const d = getActiveDoc(), song = docSong(d);
+      SONG_FORM.id = d.id;
+      SONG_FORM.was = { title: song.title || "", artist: song.artist || "", link: song.link || "", lyrics: song.lyrics.map((x) => (x.t ? x.t + " " : "") + x.line).join("\n") };
+      Object.entries(SONG_FIELDS).forEach(([k, id]) => { document.getElementById(id).value = SONG_FORM.was[k]; });
+    }
+    /* false: the link isn't one, the form stays open */
+    function keepSongForm() {
+      const doc = vault.docs[SONG_FORM.id];
+      if (!doc) return true;
+      const now = (k) => document.getElementById(SONG_FIELDS[k]).value, changed = (k) => now(k) !== SONG_FORM.was[k], song = docSong(doc);
+      if (changed("link") && cleanLink(now("link")) === null) {
+        whisper("That isn't a web address (it has to start with https://)");
+        return false;
+      }
+      if (Object.keys(SONG_FIELDS).some(changed)) {
+        if (changed("title")) song.title = now("title").trim();
+        if (changed("artist")) song.artist = now("artist").trim();
+        if (changed("link")) song.link = cleanLink(now("link"));
+        if (changed("lyrics")) {
+          song.lyrics = now("lyrics").split(/\n/).filter((l) => l.trim()).map(readLyricLine);
+          if (song.lyrics.length) delete song.cleared;
+          else song.cleared = true;
+        }
+        saveVault();
+      }
+      SONG_FORM.id = null;
+      renderLyrics();
+      syncDocArtworkEverywhere(getActiveDoc());
+      return true;
+    }
+
     /* the song's own state changes with the essay */
     let songDocId = null;
     function syncSongToDome(doc) {
       const d = doc || getActiveDoc();
       if (songDocId !== d.id) {
         songDocId = d.id;
+        if (!keepSongForm()) SONG_FORM.id = null;
         renderLyrics();
         document.getElementById("lyricsDrawer").classList.remove("is-editing", "is-tapping");
         stopTapClock();
@@ -2785,22 +2826,33 @@ Closing</textarea></div>
     const PASTE_BLOCKS = /^(address|article|aside|center|dd|div|dl|dt|figcaption|footer|form|h[1-6]|header|main|nav|p|pre|section|table|tbody|tfoot|thead|tr)$/;
     const OWN_INLINE = "mark.hl, span.lit, span.look-whisper, span.look-loud, span.look-machine, span.look-spoken";
     const PASTE = { left: 0 };
+    /* spaces and tabs in front of a line are his layout: kept as spaces that hold */
+    const keepIndent = (l) => l.replace(/^[ \t]+/, (sp) => "\u00a0".repeat([...sp].reduce((n, c) => n + (c === "\t" ? 4 : 1), 0)));
+    const lineOf = (b) => (b.line !== undefined ? b.line : (/^<div[^>]*>([\s\S]*)<\/div>$/.exec(b.whole) || [0, b.whole])[1]);
     /* one node from outside as studio HTML: { inline } runs of letters, { block } whole lines */
     function pasteNode(node, out) {
       if (node.nodeType === 3) {
+        const kept = node.nodeValue.trim() && node.parentElement.closest('pre, textarea, [style*="white-space: pre"], [style*="white-space:pre"]');
+        if (kept) {                       /* here the line ends and the indents are part of the text */
+          node.nodeValue.replace(/\r\n?/g, "\n").split("\n").forEach((l, i) => {
+            if (i) out.push({ br: true });
+            if (l) out.push({ inline: escHtml(keepIndent(l)) });
+          });
+          return;
+        }
         const text = node.nodeValue.replace(/[\t\n\r ]+/g, " ");
         if (text) out.push({ inline: escHtml(text) });
         return;
       }
       if (node.nodeType !== 1) return;
       const tag = node.localName, style = node.getAttribute("style") || "";
-      if (/^(script|style|title|meta|link|template|noscript|iframe|object|svg|math|button|input|select|textarea|o:p|xml)$/.test(tag) && !(tag === "o:p" && node.textContent.trim())) return;
+      if (/^(script|style|title|meta|link|template|noscript|iframe|object|svg|math|button|input|select|textarea|o:p|xml)$/.test(tag) && !(tag === "o:p" && node.textContent)) return;
       if (/display:\s*none|mso-list:\s*ignore/i.test(style)) return;
       if (node.matches("figure.holo-media-block")) { pasteFigure(node, out); return; }
-      if (node.matches("hr.brk, div.breath")) { out.push({ block: node.localName === "hr" ? `<hr class="${escHtml(node.className)}">` : '<div class="breath" contenteditable="false"></div>' }); return; }
+      if (node.matches("hr.brk, div.breath")) { out.push({ block: node.localName === "hr" ? `<hr class="brk ${["brk-motes", "brk-fissure"].find((c) => node.classList.contains(c)) || "brk-seam"}">` : '<div class="breath" contenteditable="false"></div>' }); return; }
       if (node.matches(".cue-chip")) { out.push({ inline: `<span class="cue-chip" contenteditable="false">${escHtml(node.textContent)}</span>` }); return; }
       if (tag === "img" || tag === "picture" || tag === "v:shape") { PASTE.left += 1; return; }
-      if (tag === "br") { out.push({ br: true }); return; }
+      if (tag === "br") { if (!node.matches(".Apple-interchange-newline")) out.push({ br: true }); return; }
       if (tag === "ul" || tag === "ol") { out.push({ block: pasteList(node) }); return; }
       const inside = [];
       node.childNodes.forEach((n) => pasteNode(n, inside));
@@ -2809,7 +2861,7 @@ Closing</textarea></div>
       if (PASTE_BLOCKS.test(tag)) {
         const own = node.className && String(node.className).split(" ").filter((c) => /^(centred|dropcap|pull|side)$/.test(c)).join(" ");
         const wrap = /^h[1-6]$/.test(tag) ? (x) => `<b>${x}</b>` : (x) => x;
-        pasteBlocks(inside).forEach((b) => out.push({ block: b.whole || `<div${own ? ` class="${own}"` : ""}>${wrap(b.line)}</div>` }));
+        pasteBlocks(inside).forEach((b) => out.push({ block: b.whole || `<div${own ? ` class="${own}"` : ""}>${b.line ? wrap(b.line) : "<br>"}</div>` }));
         return;
       }
       out.push(...pasteDress(node, tag, style, inside));
@@ -2825,6 +2877,7 @@ Closing</textarea></div>
       if (bold) wraps.push(["<b>", "</b>"]);
       if (italic) wraps.push(["<i>", "</i>"]);
       if (strike) wraps.push(["<s>", "</s>"]);
+      if (tag === "u" || tag === "ins" || (tag !== "a" && /text-decoration[^;]*underline/i.test(style))) wraps.push(["<u>", "</u>"]);
       if (/^(https?:|mailto:)/i.test(href)) wraps.push([`<a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">`, "</a>"]);
       if (own) wraps.push(tag === "mark" ? [`<mark class="${own}">`, "</mark>"] : [`<span class="${own}">`, "</span>"]);
       if (!wraps.length) return inside;
@@ -2862,20 +2915,27 @@ Closing</textarea></div>
       });
       return `<${list.localName}>${items.join("")}</${list.localName}>`;
     }
-    /* loose letters gathered into lines; whole blocks stay whole */
+    /* loose letters gathered into lines; whole blocks stay whole; a line end with nothing before it is an empty line */
     function pasteBlocks(parts) {
       const lines = [];
-      let run = "", had = false;
-      const flush = () => { if (run.replace(/<[^>]+>/g, "").trim() || run.includes("cue-chip")) lines.push({ line: run.trim() }); run = ""; };
+      let run = "";
+      const flush = (ended) => {
+        const line = run.replace(/^[ \t]+|[ \t]+$/g, "");
+        if (line.replace(/<[^>]+>/g, "") || line.includes("cue-chip")) lines.push({ line });
+        else if (ended) lines.push({ line: "" });
+        run = "";
+      };
       parts.forEach((x) => {
         if (x.inline) run += x.inline;
-        else { flush(); if (x.block) lines.push({ whole: x.block }); }
-        had = true;
+        else {
+          flush(Boolean(x.br));
+          if (x.block) lines.push({ whole: x.block });
+        }
       });
-      if (had) flush();
+      flush(false);
       return lines;
     }
-    const pasteLines = (parts) => pasteBlocks(parts).map((b) => b.line || (/^<div[^>]*>([\s\S]*)<\/div>$/.exec(b.whole) || [0, b.whole])[1]);
+    const pasteLines = (parts) => pasteBlocks(parts).map(lineOf);
     /* Word writes its lists as plain lines with a bullet typed in front: back to real lists */
     function wordLists(body) {
       const isItem = (el) => el && /mso-list:\s*l\d/i.test(el.getAttribute("style") || "");
@@ -2904,8 +2964,10 @@ Closing</textarea></div>
         body.childNodes.forEach((n) => pasteNode(n, parts));
         blocks = pasteBlocks(parts);
       }
-      if (!blocks.length && plain && plain.trim()) blocks = plain.split(/\r?\n/).filter((l) => l.trim()).map((l) => ({ line: escHtml(l.trim()) }));
-      return blocks.length ? blocks : null;
+      const says = (b) => b.whole ? !/^<div[^>]*>(<br>)?<\/div>$/.test(b.whole) : b.line.replace(/<[^>]+>|\u00a0|&nbsp;/g, "").trim() || b.line.includes("cue-chip");
+      if (!blocks.some(says) && plain && plain.trim()) blocks = plain.split(/\r?\n/).map((l) => ({ line: escHtml(keepIndent(l.replace(/[ \t]+$/, ""))) }));
+      while (blocks.length && !says(blocks[blocks.length - 1])) blocks.pop();      /* the line end every copied text drags along */
+      return blocks.some(says) ? blocks : null;
     }
     /* puts it where the caret stands: one line goes into his line, several split it and stand as their own */
     function pasteText(html, plain) {
@@ -2916,7 +2978,14 @@ Closing</textarea></div>
       historyRecordNow();
       if (!restoreEditorRange()) placeCaretAtEnd(surface);
       const sel = window.getSelection();
-      sel.getRangeAt(0).deleteContents();
+      if (!sel.isCollapsed) {                       /* the browser's own delete joins what is left of the lines, as when he presses it */
+        document.execCommand("delete");
+        surface.querySelectorAll('span[style*="caret-color"]:not([class])').forEach((x) => x.replaceWith(...x.childNodes));      /* the browser dresses the line it joined */
+        if (!surface.textContent.trim() && !surface.querySelector("img, hr, .breath")) {
+          surface.innerHTML = "";
+          placeCaretAtEnd(surface);
+        }
+      }
       if (sel.anchorNode === surface && sel.anchorOffset) {        /* the caret behind the last line stands at that line's end */
         const line = surface.childNodes[caretPlace(sel) - 1];
         if (line && line.nodeType === 1 && line.matches("div, p") && !line.matches(".breath")) placeCaretAtEnd(line);
@@ -2925,8 +2994,11 @@ Closing</textarea></div>
       const make = (h) => { const t = document.createElement("template"); t.innerHTML = h; return t.content; };
       let last;
       if (at.inner || (blocks.length === 1 && blocks[0].line)) {          /* into the line, the bullet or the quote he is in */
-        const flat = blocks.map((b) => b.line || (/^<div[^>]*>([\s\S]*)<\/div>$/.exec(b.whole) || [0, b.whole])[1]).join("<br>");
-        const frag = make(plain && /^\s/.test(plain) && blocks.length === 1 ? " " + flat : flat);
+        const one = blocks.length === 1 && plain, space = document.createRange();
+        space.selectNodeContents(at.block || surface);
+        space.setStart(sel.getRangeAt(0).endContainer, sel.getRangeAt(0).endOffset);
+        const after = space.toString();               /* a space at a line's very end only holds as one that can't break */
+        const frag = make((one && /^[ \t]/.test(plain) ? " " : "") + blocks.map(lineOf).join("<br>") + (one && /[ \t\u00a0]$/.test(plain) ? (after && !/^\s/.test(after) ? " " : "&nbsp;") : ""));
         last = frag.lastChild;
         sel.getRangeAt(0).insertNode(frag);
       } else {
@@ -2934,7 +3006,7 @@ Closing</textarea></div>
         tail.setStart(sel.anchorNode, caretPlace(sel));
         if (at.block) tail.setEnd(at.block, at.block.childNodes.length);
         else tail.collapse(true);
-        const rest = at.block ? tail.extractContents() : null, frag = make(blocks.map((b) => b.whole || `<div>${b.line}</div>`).join(""));
+        const rest = at.block ? tail.extractContents() : null, frag = make(blocks.map((b) => b.whole || `<div>${b.line || "<br>"}</div>`).join(""));
         last = frag.lastElementChild;
         if (!at.block) sel.getRangeAt(0).insertNode(frag);
         else {
@@ -3824,6 +3896,8 @@ ${a20ExportCss()}
 
     function exportActiveDoc(kind) {
       const doc = getActiveDoc();
+      const lacks = kind === "md" ? 0 : [...marksIn({ d: doc })].filter((m) => !PICS.texts.has(m)).length;
+      const lacking = lacks ? `. ${nPictures(lacks)} this device can't read ${lacks === 1 ? "is" : "are"} not in it` : "";
       const safeName = (doc.title || "").replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "") || "TranscriptuS";
       if (kind === "md") {
         let md = `# ${doc.title}\n${doc.author ? `**Authored by:** ${doc.author}${doc.handle ? ` (${doc.handle})` : ""}\n` : ""}\n${coverText(doc) ? coverText(doc).split("\n").map((l) => "> " + l).join("\n") + "\n\n" : ""}` +
@@ -3842,7 +3916,7 @@ ${a20ExportCss()}
       } else if (kind === "html") {
         const holoHtml = buildHolographicExportDocument(doc, false);
         downloadBlob(safeName + "-Holographic.html", holoHtml, "text/html;charset=utf-8");
-        whisper("Saved as an HTML page");
+        whisper("Saved as an HTML page" + lacking);
       } else if (kind === "pdf") {
         const holoPdfHtml = buildHolographicExportDocument(doc, true);
         const win = window.open("", "_blank");
@@ -3850,7 +3924,7 @@ ${a20ExportCss()}
           win.document.open();
           win.document.write(holoPdfHtml);
           win.document.close();
-          whisper("The print sheet is open: choose Save as PDF, with background graphics on");
+          whisper("The print sheet is open: choose Save as PDF, with background graphics on" + lacking);
         } else {
           downloadBlob(safeName + "-Holographic-Print.html", holoPdfHtml, "text/html;charset=utf-8");
           whisper("The browser blocked the new window, so the print sheet was saved instead: open it and print it as a PDF");
@@ -3966,9 +4040,11 @@ ${a20ExportCss()}
           if (e.key === "Enter" && !keepEnter) { e.preventDefault(); el.blur(); }
           if (e.key === "Escape") { e.stopPropagation(); el.blur(); }
         });
+        let was = "";                                                     /* a title left empty goes back to what it was */
+        el.addEventListener("focus", () => { was = read(); });
         const read = () => (keepEnter ? el.innerText.replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n") : el.textContent.replace(/\s+/g, " ")).trim();
         el.addEventListener("input", () => onSave(read(), true));          /* a2.3: kept with every letter, like the writing */
-        el.addEventListener("blur", () => onSave(read(), false));
+        el.addEventListener("blur", () => onSave(read() || (el.matches("h1") ? was : ""), false));
       }
       editableLine(document.getElementById("chamberHeading"), (t, typing) => {
         const doc = getActiveDoc();
@@ -4258,7 +4334,9 @@ ${a20ExportCss()}
         const capVal = mediaCaptionInput.value.trim();
         const sizeVal = mediaSizeInput.value || "full";
         if (file) {
-          await addPictureFile(file, capVal, sizeVal);
+          const add = document.getElementById("btnInsertMedia");
+          add.disabled = true;                          /* a big one takes a moment to read: one press, one picture */
+          try { await addPictureFile(file, capVal, sizeVal); } finally { add.disabled = false; }
         } else if (urlVal) {
           mediaModal.classList.remove("is-open");
           insertMediaIntoActiveChamber(urlVal, capVal, sizeVal);
@@ -4375,12 +4453,17 @@ ${a20ExportCss()}
       coverArtInput.onchange = async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const doc = getActiveDoc();
-        try { doc.coverArt = await compressImageFile(file, 1600, 0.88); } catch (err) {
+        const id = getActiveDoc().id;
+        let art;
+        try { art = await compressImageFile(file, 1600, 0.88); } catch (err) {
           whisper(`"${file.name}" can't be read. Your cover art stays as it was.`);
           return;
         }
+        const doc = vault.docs[id];                     /* looked up again: another tab may have saved meanwhile */
+        if (!doc) return;
+        doc.coverArt = art;
         saveVault();
+        if (getActiveDoc().id !== id) return;
         renderCoverPage(doc);
         whisper("Cover art updated");
       };
@@ -4440,6 +4523,7 @@ ${a20ExportCss()}
 
       /* the song: its sheet, its fields, its times */
       const lyricsDrawer = document.getElementById("lyricsDrawer");
+      new MutationObserver(sayDrawer).observe(lyricsDrawer, { attributes: true, attributeFilter: ["class"] });
       const songField = (id) => document.getElementById(id);
       document.getElementById("domeLiveLyric").onmousedown = (e) => { e.preventDefault(); captureEditorRange(); };
       document.getElementById("domeLiveLyric").onclick = () => {
@@ -4448,36 +4532,26 @@ ${a20ExportCss()}
       };
       function closeSheet() {
         doneTapping();
+        if (!keepSongForm()) return;                 /* leaving it keeps it, like everything else; only Cancel drops it */
         lyricsDrawer.classList.remove("is-open", "is-editing");
       }
       document.getElementById("btnToggleLyrics").onclick = () => (lyricsDrawer.classList.contains("is-open") ? closeSheet() : openSheet());
       document.getElementById("btnCloseLyrics").onclick = closeSheet;
       function editSong(first) {
         doneTapping();
-        const song = docSong(getActiveDoc());
-        songField("songTitleInput").value = song.title || "";
-        songField("songArtistInput").value = song.artist || "";
-        songField("songLinkInput").value = song.link || "";
-        songField("lyricsEditText").value = song.lyrics.map((x) => (x.t ? x.t + " " : "") + x.line).join("\n");
+        if (!lyricsDrawer.classList.contains("is-editing")) fillSongForm();
         lyricsDrawer.classList.add("is-open", "is-editing");
         if (first) songField(first).focus();
       }
-      document.getElementById("btnEditLyrics").onclick = () => (lyricsDrawer.classList.contains("is-editing") ? lyricsDrawer.classList.remove("is-editing") : editSong());
+      document.getElementById("btnEditLyrics").onclick = () => editSong();
       document.getElementById("btnSongName").onclick = () => editSong("songTitleInput");
-      document.getElementById("btnLyricsCancel").onclick = () => lyricsDrawer.classList.remove("is-editing");
-      document.getElementById("btnLyricsSave").onclick = () => {
-        const link = cleanLink(songField("songLinkInput").value);
-        if (link === null) { whisper("That isn't a web address (it has to start with https://)"); return; }
-        const song = docSong(getActiveDoc());
-        song.title = songField("songTitleInput").value.trim();
-        song.artist = songField("songArtistInput").value.trim();
-        song.link = link;
-        song.lyrics = songField("lyricsEditText").value.split(/\n/).filter((l) => l.trim()).map(readLyricLine);
-        if (song.lyrics.length) delete song.cleared;
-        saveVault();
+      document.getElementById("btnLyricsCancel").onclick = () => {
+        SONG_FORM.id = null;
         lyricsDrawer.classList.remove("is-editing");
-        renderLyrics();
-        syncDocArtworkEverywhere(getActiveDoc());
+      };
+      document.getElementById("btnLyricsSave").onclick = () => {
+        if (!keepSongForm()) return;
+        lyricsDrawer.classList.remove("is-editing");
         whisper("Song saved");
       };
       document.getElementById("btnClearSheet").onclick = clearSheet;
@@ -5262,6 +5336,13 @@ ${a20ExportCss()}
        10. a studio that can't be read, storage that is full or blocked
        ===================================================================== */
 
+    /* the iPhone's stores sometimes never answer at all: whoever asks gets a no after a while, never silence (cold review, a2.3) */
+    const STORE_WAIT = { open: 4000, work: 20000 };
+    const answerWithin = (promise, ms) => new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error("no answer")), ms);
+      promise.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+    });
+
     /* ---------- 1. the shelf ---------- */
     /* two stores: "shelf" holds what a row shows, "texts" the studios themselves. A studio can be 4 MB, and the list never
        has to read them (a2.2; entries from before are moved over once, when the store opens) */
@@ -5291,8 +5372,8 @@ ${a20ExportCss()}
       });
     }
     async function snapTx(mode, fn) {
-      const db = await snapDb();
-      return new Promise((resolve, reject) => {
+      const db = await answerWithin(snapDb(), STORE_WAIT.open);
+      return answerWithin(new Promise((resolve, reject) => {
         const tx = db.transaction([A20.SNAP_STORE, "texts"], mode);
         let out;
         const end = (done, v) => { db.close(); done(v); };
@@ -5300,7 +5381,7 @@ ${a20ExportCss()}
         tx.oncomplete = () => end(resolve, out);
         tx.onerror = () => end(reject, tx.error);
         tx.onabort = () => end(reject, tx.error);
-      });
+      }), STORE_WAIT.work);
     }
     function reqP(req) { return new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); }); }
     const shelfText = (id) => snapTx("readonly", (rows, texts) => reqP(texts.get(id)));
@@ -5308,9 +5389,13 @@ ${a20ExportCss()}
     async function shelfList() {
       try {
         const all = (await snapTx("readonly", (rows) => reqP(rows.getAll()))) || [];
-        for (const e of all.filter((x) => !x.list)) {
-          e.list = [];
-          try { e.list = essayList(parseSnapshotText(await shelfText(e.id)).vault); } catch (err) { /* shown without its words */ }
+        for (const e of all.filter((x) => !x.list || !x.marks)) {
+          const text = await shelfText(e.id);
+          e.marks = marksInText(text);
+          if (!e.list) {
+            e.list = [];
+            try { e.list = essayList(parseSnapshotText(text).vault); } catch (err) { /* shown without its words */ }
+          }
           await snapTx("readwrite", (rows) => { rows.put(e); });
         }
         return all.sort((a, b) => b.id - a.id);
@@ -5381,6 +5466,7 @@ ${a20ExportCss()}
       const list = essayList(vault);
       return {
         id: now.getTime(),
+        marks: marksInText(text),               /* pictures it couldn't take along */
         name: snapName(now),
         at: now.toISOString(),
         note: note || "",
@@ -5405,7 +5491,7 @@ ${a20ExportCss()}
     }
     async function saveSnapshotFile(entry) {
       const name = entry.name + ".json";
-      const text = entry.text !== undefined ? entry.text : await shelfText(entry.id);
+      const text = entry.text !== undefined ? entry.text : await wholeText(await shelfText(entry.id));
       try {
         const file = new File([text], name, { type: "application/json" });
         if (window.matchMedia("(max-width: 760px)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -5421,7 +5507,7 @@ ${a20ExportCss()}
 
     /* by hand: on the shelf and as a file */
     async function takeSnapshot() {
-      await PICS.ready;
+      await gatherPictures(marksIn(vault.docs));
       const entry = makeSnapshot("");
       let shelved = true;
       try { await shelfPut(entry); } catch (e) { shelved = false; }
@@ -5430,7 +5516,9 @@ ${a20ExportCss()}
       if (how === "cancelled") whisper(shelved ? "Kept on this device's shelf (file not saved)" : "Snapshot not saved");
       else {
         stampSnapshot(entry.at);
-        whisper(entry.name + (shelved ? " saved, and kept on the shelf" : " saved (the shelf isn't available in this browser)"));
+        const lacks = entry.marks.length;
+        whisper(entry.name + (shelved ? " saved, and kept on the shelf" : " saved (the shelf isn't available in this browser)") +
+          (lacks ? `. ${nPictures(lacks)} this device can't read ${lacks === 1 ? "is" : "are"} not in it` : ""));
       }
       renderShelf();
       return entry;
@@ -5439,13 +5527,14 @@ ${a20ExportCss()}
     /* by itself, labelled with why. True when the studio as it is now is on the shelf */
     async function autoSnapshot(note) {
       try {
-        await PICS.ready;
+        const lacks = await gatherPictures(marksIn(vault.docs));
         const all = await shelfList();
         if (!all) return false;
         const last = all.find((e) => !e.unread);
-        if (last && last.writing === writingKey()) return true;      // the newest one already holds exactly this
+        const key = writingKey() + (lacks.length ? " without " + lacks.join(" ") : "");      /* one that lacks pictures never stands for the whole */
+        if (last && last.writing === key) return true;      // the newest one already holds exactly this
         const entry = makeSnapshot(note, true);
-        entry.writing = writingKey();
+        entry.writing = key;
         await shelfPut(entry);
         stampSnapshot(entry.at);
         return true;
@@ -5540,6 +5629,7 @@ ${a20ExportCss()}
           part("span", "snap-title", d.title, line);
           part("span", "snap-words", d.words ? nWords(d.words) : "empty", line);
         });
+        if ((e.marks || []).length) part("small", "is-empty", nPictures(e.marks.length) + " couldn't be read then", sn);
       }
       const acts = part("div", "sa", undefined, row);
       const save = part("button", "holo-mini-btn", "Save file", acts);
@@ -5555,6 +5645,9 @@ ${a20ExportCss()}
     const OK_ATTRS = new Set("class style title alt src href target rel contenteditable type color face size start dir lang colspan rowspan".split(" "));
     const OK_STYLES = new Set(("color background-color font-family font-size font-style font-weight text-align text-decoration " +
       "text-decoration-line letter-spacing line-height").split(" "));
+    /* the only classes writing can wear: the studio's own edits. Anything else could dress up as one of its windows */
+    const OK_CLASSES = new Set(("hl hl-1 hl-2 hl-3 hl-4 lit lit-1 lit-2 lit-3 lit-4 look-whisper look-loud look-machine look-spoken brk brk-seam brk-motes brk-fissure " +
+      "breath centred dropcap pull side cue-chip holo-media-block holo-media-controls holo-media-caption media-ctrl-btn is-danger is-focused-block").split(" "));
     /* a chapter from a file: the words, their edits and their pictures stay; anything that could run or call out goes */
     function cleanHtml(html) {
       if (!html) return "";
@@ -5570,6 +5663,13 @@ ${a20ExportCss()}
         [...el.attributes].forEach((a) => {
           if (!OK_ATTRS.has(a.name) && !a.name.startsWith("data-")) el.removeAttribute(a.name);
         });
+        if (el.hasAttribute("class")) {
+          const own = [...el.classList].filter((c) => OK_CLASSES.has(c));
+          if (own.length !== el.classList.length) {
+            if (own.length) el.className = own.join(" ");
+            else el.removeAttribute("class");
+          }
+        }
         if (el.localName === "img" && !okPicture(el.getAttribute("src"))) {
           el.replaceWith("[a picture that can't be shown]");
           return;
@@ -5882,9 +5982,11 @@ ${a20ExportCss()}
         if (losses.length && !window.confirm("Replace all removes " + losses.join("; ") + " from this device.\n\nA snapshot of now is kept on the shelf first. Replace?")) return;
       }
       KEEP.busy = true;
-      const kept = await keepNowFirst("before loading " + name);
-      if (kept) await keepPictures(marksIn(parsed.vault.docs));
-      KEEP.busy = false;
+      let kept = false;
+      try {
+        kept = await keepNowFirst("before loading " + name);
+        if (kept) await keepPictures(marksIn(parsed.vault.docs));
+      } finally { KEEP.busy = false; }
       if (!kept || !pendingLoad) return;
       show(catchUp());
       /* something was written here while the window was open: he sees the new picture before anything happens */
@@ -5932,14 +6034,18 @@ ${a20ExportCss()}
     async function rollBack(entry) {
       if (KEEP.busy) return;
       let parsed;
-      try { parsed = cleanStudio(parseSnapshotText(await shelfText(entry.id))); } catch (e) { whisper("That snapshot can't be read"); return; }
+      try { parsed = cleanStudio(parseSnapshotText(await wholeText(await shelfText(entry.id)))); } catch (e) { whisper("That snapshot can't be read"); return; }
       const losses = lossesOf(parsed);
-      const loses = losses.length ? "\n\nIt would remove " + losses.join("; ") + "." : "";
+      const lacks = [...marksIn(parsed.vault.docs)].filter((m) => !PICS.texts.has(m));
+      const loses = (losses.length ? "\n\nIt would remove " + losses.join("; ") + "." : "") +
+        (lacks.length ? `\n\n${nPictures(lacks.length)} in it can't be read on this device: ${namesOfPictures(lacks, parsed.vault.docs).join(", ")}.` : "");
       if (!window.confirm(`Roll back to ${fmtWhen(entry.at)} (${nWords(essayList(parsed.vault).reduce((n, d) => n + d.words, 0))})?${loses}\n\nA snapshot of now is kept on the shelf first.`)) return;
       KEEP.busy = true;
-      const kept = await keepNowFirst("before roll back");
-      if (kept) await keepPictures(marksIn(parsed.vault.docs));
-      KEEP.busy = false;
+      let kept = false;
+      try {
+        kept = await keepNowFirst("before roll back");
+        if (kept) await keepPictures(marksIn(parsed.vault.docs));
+      } finally { KEEP.busy = false; }
       if (!kept) return;
       if (writeStudio(parsed.vault, "There's no room for that one in this browser. Nothing was changed.")) reopenSaying("Rolled back to " + fmtWhen(entry.at));
     }
@@ -6062,6 +6168,7 @@ ${a20ExportCss()}
         if (JSON.stringify(m[k]) === JSON.stringify(w[k]) && k in t) d[k] = t[k];
       });
       if (!(d.lyrics || []).length && !d.cleared && ((m.lyrics || []).length || (t.lyrics || []).length)) d.lyrics = (m.lyrics || []).length ? m.lyrics : t.lyrics;
+      if ((d.lyrics || []).length) delete d.cleared;
       return d;
     }
     /* the map changed on both sides: his order, their new names, their new topics; what either one deleted goes if it is empty */
@@ -6123,6 +6230,8 @@ ${a20ExportCss()}
         moved = true;
       }
       renderChapterTree();
+      renderLyrics();
+      renderSurface();
       const here = getActiveDoc(), id = vault.activeSectionId, old = news.before[here.id];
       const pad = document.getElementById("unsaidTextarea"), parked = (here.scratchpads || {})[id] || "";
       if (pad.value !== parked) {
@@ -6162,7 +6271,7 @@ ${a20ExportCss()}
     }
     let liveOpen = null;
     async function liveTx(mode, fn) {
-      if (!liveOpen) liveOpen = liveDb();
+      if (!liveOpen) liveOpen = answerWithin(liveDb(), STORE_WAIT.open);
       const db = await liveOpen;
       return new Promise((resolve, reject) => {
         const tx = db.transaction("essays", mode, { durability: "strict" });
@@ -6251,9 +6360,9 @@ ${a20ExportCss()}
       if (!raw) return;
       KEEP.hold = true;
       const now = new Date();
-      await fetchPictures(raw.match(PIC_MARK) || []);        /* its copy takes its pictures along */
+      await fetchPictures(marksInText(raw));        /* its copy takes its pictures along; the ones it can't are held for it */
       const whole = withPictures(raw);
-      const entry = { id: now.getTime(), name: snapName(now) + "_unreadable", at: now.toISOString(), note: "couldn't be read", unread: true, essays: 0, words: 0, list: [], bytes: whole.length, text: whole };
+      const entry = { id: now.getTime(), marks: marksInText(whole), name: snapName(now) + "_unreadable", at: now.toISOString(), note: "couldn't be read", unread: true, essays: 0, words: 0, list: [], bytes: whole.length, text: whole };
       try {
         await shelfPut(entry);
         if ((await shelfText(entry.id)) !== whole) throw new Error("not proven");
@@ -6316,7 +6425,7 @@ ${a20ExportCss()}
     /* closing the page while the last words aren't saved asks first */
     function askBeforeLosing() {
       window.addEventListener("beforeunload", (e) => {
-        if (KEEP.leaving || !(KEEP.failing || KEEP.hold || picturesUnkept().length)) return;
+        if (KEEP.leaving || !(KEEP.failing || KEEP.hold || (!PICS.inline && picturesWaiting(vault.docs).size))) return;
         e.preventDefault();
         e.returnValue = "";
       });
@@ -6340,6 +6449,7 @@ ${a20ExportCss()}
     const PICS = {
       DB: "transcriptus_pictures",
       LOOSE_DAYS: 2,                  /* a picture no essay holds any more stays this long: another tab's undo may want it */
+      KNOWN: "transcriptus_known_missing",      /* missing pictures he was told about */
       TRY_AGAIN: 30000,               /* a refused picture is offered again after this long, in milliseconds */
       texts: new Map(),               /* mark: the picture */
       marks: new Map(),               /* the picture: its mark */
@@ -6419,15 +6529,15 @@ ${a20ExportCss()}
       });
     }
     async function picOnce(mode, fn) {
-      if (!PICS.open) PICS.open = picDb();
+      if (!PICS.open) PICS.open = answerWithin(picDb(), STORE_WAIT.open);
       const db = await PICS.open;
-      return new Promise((resolve, reject) => {
+      return answerWithin(new Promise((resolve, reject) => {
         const tx = db.transaction(["pictures", "loose"], mode, { durability: "strict" });
         const req = fn(tx.objectStore("pictures"), tx.objectStore("loose"));
         tx.oncomplete = () => resolve(req && req.result);
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error);
-      });
+      }), STORE_WAIT.work);
     }
     /* the phone drops the connection in the background: once more on a new one */
     async function picTx(mode, fn) {
@@ -6443,13 +6553,15 @@ ${a20ExportCss()}
           const picture = PICS.texts.get(mark);
           if (!picture || PICS.safe.has(mark)) continue;
           try {
-            let there = await picTx("readonly", (p) => p.get(mark));
+            let there = await picTx("readwrite", (p, loose) => {           /* wanted again: from here on no sweep takes it */
+              loose.delete(mark);
+              return p.get(mark);
+            });
             if (there !== picture) {
               await picTx("readwrite", (p) => p.put(picture, mark));
               there = await picTx("readonly", (p) => p.get(mark));
             }
             if (there !== picture) throw new Error("not proven");
-            await picTx("readwrite", (p, loose) => loose.delete(mark));
             PICS.safe.add(mark);
             PICS.unkept.delete(mark);
           } catch (e) {
@@ -6462,6 +6574,22 @@ ${a20ExportCss()}
       PICS.line = turn.catch(() => {});
       return turn;
     }
+    const marksInText = (text) => [...new Set((text || "").match(PIC_MARK) || [])];
+    const picturesMissing = () => [...marksIn(vault.docs)].filter((m) => !PICS.texts.has(m));
+    /* before anything leaves the studio or is kept as a copy: what isn't here yet is asked for once more. Gives back what
+       still isn't, so nobody calls that copy whole (cold review, a2.3) */
+    async function gatherPictures(marks) {
+      await PICS.ready;
+      const need = [...marks].filter((m) => !PICS.texts.has(m));
+      if (need.length) await fetchPictures(need);
+      return need.filter((m) => !PICS.texts.has(m));
+    }
+    /* a text from the shelf or a file with every picture this device has put into it */
+    async function wholeText(text) {
+      await gatherPictures(marksInText(text));
+      return withPictures(text);
+    }
+    const nPictures = (n) => (n === 1 ? "1 picture" : n + " pictures");
     /* reads what the studio needs and this tab doesn't have yet, then puts it on the page */
     async function fetchPictures(marks) {
       const need = [...marks].filter((m) => !PICS.texts.has(m));
@@ -6474,7 +6602,10 @@ ${a20ExportCss()}
           }
           learnPicture(mark, picture);
           PICS.safe.add(mark);
-        } catch (e) { return; }
+        } catch (e) {
+          need.filter((m) => !PICS.texts.has(m)).forEach((m) => PICS.gone.set(m, Date.now()));      /* asked, no answer */
+          break;
+        }
       }
       if (need.length) picturesArrived();
     }
@@ -6487,7 +6618,10 @@ ${a20ExportCss()}
     }
     /* on opening: the words are on screen at once, their pictures a blink later */
     function openPictures() {
-      PICS.ready = fetchPictures(marksIn(vault.docs)).then(() => document.body.classList.add("pictures-read"));
+      PICS.ready = fetchPictures(marksIn(vault.docs)).catch(() => {}).then(() => {
+        document.body.classList.add("pictures-read");
+        sayPictures();
+      });
       return PICS.ready;
     }
     /* what no essay holds any more goes after two days */
@@ -6497,14 +6631,24 @@ ${a20ExportCss()}
         const held = marksIn(vault.docs), now = Date.now();
         const copies = (await liveTx("readonly", (s) => s.getAll())) || [];
         marksIn(Object.fromEntries(copies.map((c, i) => [i, c.doc || {}]))).forEach((m) => held.add(m));
-        ((localStorage.getItem(STORAGE_KEY) || "").match(PIC_MARK) || []).forEach((m) => held.add(m));
+        marksInText(localStorage.getItem(STORAGE_KEY)).forEach((m) => held.add(m));
+        const shelf = await shelfList();
+        if (!shelf) return;                           /* what the copies there still need isn't known: nothing goes */
+        shelf.forEach((e) => (e.marks || []).forEach((m) => held.add(m)));
         const all = await picTx("readonly", (p) => p.getAllKeys());
         for (const mark of all.filter((m) => !held.has(m))) {
-          const since = await picTx("readonly", (p, loose) => loose.get(mark));
-          if (!since) await picTx("readwrite", (p, loose) => loose.put(now, mark));
-          else if (now - since > PICS.LOOSE_DAYS * 86400000) {
-            await picTx("readwrite", (p, loose) => { p.delete(mark); return loose.delete(mark); });
-          }
+          /* asked and done in one go: another tab may be putting this very picture back */
+          await picTx("readwrite", (p, loose) => {
+            const since = loose.get(mark);
+            since.onsuccess = () => {
+              if (!since.result) loose.put(now, mark);
+              else if (now - since.result > PICS.LOOSE_DAYS * 86400000) {
+                p.delete(mark);
+                loose.delete(mark);
+              }
+            };
+            return since;
+          });
         }
         const loose = await picTx("readonly", (p, l) => l.getAllKeys());
         for (const mark of loose.filter((m) => held.has(m))) await picTx("readwrite", (p, l) => l.delete(mark));
@@ -6539,7 +6683,7 @@ ${a20ExportCss()}
       PICS.safe.forEach((m) => { if (!held.has(m)) PICS.safe.delete(m); });
       PICS.unkept.forEach((m) => { if (!held.has(m)) PICS.unkept.delete(m); });
       const missing = [...held].filter((m) => !PICS.texts.has(m) && !(Date.now() - PICS.gone.get(m) < PICS.TRY_AGAIN));
-      if (missing.length && document.body.classList.contains("pictures-read")) fetchPictures(missing);
+      if (missing.length && document.body.classList.contains("pictures-read")) fetchPictures(missing).then(sayPictures);
       if (!waiting.size) { sayPictures(); return; }
       if ([...waiting].every((m) => PICS.unkept.has(m)) && Date.now() - PICS.refusedAt < PICS.TRY_AGAIN) { sayPictures(); return; }
       keepPictures(waiting).then(() => {
@@ -6551,14 +6695,23 @@ ${a20ExportCss()}
     /* pictures kept nowhere: said by name, for as long as it is so */
     const picturesUnkept = () => (PICS.inline || KEEP.failing ? [] : [...marksIn(vault.docs)].filter((m) => PICS.unkept.has(m)));
     function sayPictures() {
-      const lost = picturesUnkept(), said = document.getElementById("saveProblem");
-      if (lost.length) {
-        const n = lost.length === 1 ? "a picture isn't" : lost.length + " pictures aren't";
-        const words = `Your words are saved, but ${n}: ${namesOfPictures(lost, vault.docs).join(", ")}. This browser has no room for ${lost.length === 1 ? "it" : "them"}.`;
-        if (said && said.dataset.why === "pictures" && PROBLEMS.pictures[0] !== words) showSaveProblem(null);
-        PROBLEMS.pictures = [words, "Take snapshot"];
-        showSaveProblem("pictures");
-      } else if (said && said.dataset.why === "pictures") showSaveProblem(null);
+      const refused = picturesUnkept(), read = document.body.classList.contains("pictures-read"), missing = read ? picturesMissing() : [];
+      let known = "";
+      try { known = localStorage.getItem(PICS.KNOWN) || ""; } catch (e) { /* then it says it again */ }
+      const news = missing.filter((m) => PICS.gone.has(m) && !known.includes(m)), said = document.getElementById("saveProblem");
+      const names = (marks) => namesOfPictures(marks, vault.docs).join(", "), one = (marks) => marks.length === 1;
+      if (said && !/^pictures/.test(said.dataset.why)) return;           /* a studio that isn't saved goes first */
+      const why = refused.length ? "pictures" : news.length ? "pictures missing" : null;
+      if (refused.length) {
+        PROBLEMS.pictures = [`Your words are saved, but ${one(refused) ? "a picture isn't" : refused.length + " pictures aren't"}: ${names(refused)}. This browser has no room for ${one(refused) ? "it" : "them"}.`, "Take snapshot"];
+      } else if (news.length) {
+        PROBLEMS["pictures missing"] = [`${one(news) ? "A picture" : news.length + " pictures"} can't be read on this device: ${names(news)}. ${one(news) ? "Its place is" : "Their places are"} kept; loading a snapshot that has ${one(news) ? "it" : "them"} brings ${one(news) ? "it" : "them"} back.`, "I know"];
+      }
+      if (said && (said.dataset.why !== why || said.firstChild.textContent !== PROBLEMS[why][0])) showSaveProblem(null);
+      if (why) showSaveProblem(why, why === "pictures" ? undefined : () => {
+        try { localStorage.setItem(PICS.KNOWN, missing.join(" ")); } catch (e) { /* said again next time */ }
+        showSaveProblem(null);
+      });
     }
     /* a picture by its caption and its chapter */
     function namesOfPictures(marks, docs) {
@@ -6589,7 +6742,7 @@ ${a20ExportCss()}
     /* what each version brought, in plain words, newest first. The full record is the CHANGELOG */
     const NOTES = [
       ["a2.3", "23 December 2026", [
-        "Pictures have their own big storage, so an essay with a heavy GIF fits on a phone. The GIF stays as it is.",
+        "Pictures have their own big storage, so an essay with a heavy GIF fits on a phone. The GIF stays whole.",
         "The song: its name, artist and a link to where you listen. The waterline shows a light where each of your quotes stands.",
         "Clear the sheet, keep my quotes: the lyrics go, every line you quoted stays in the essay.",
         "Tap to time is a stopwatch now: start it together with the song, wherever you play it.",
@@ -6690,9 +6843,9 @@ ${a20ExportCss()}
       const back = gone.from, phone = window.matchMedia("(max-width: 760px)").matches;
       if (back && back.isConnected && !(phone && back.matches("[contenteditable], input, textarea"))) back.focus({ preventScroll: true });
     }
-    const settleWindows = () => document.querySelectorAll(".modal-backdrop").forEach(followWindow);
+    const settleWindows = () => document.querySelectorAll("body > .modal-backdrop").forEach(followWindow);
     function mindWindows() {
-      document.querySelectorAll(".modal-backdrop").forEach((m) => {
+      document.querySelectorAll("body > .modal-backdrop").forEach((m) => {
         const title = m.querySelector(".modal-title");
         if (!title.id) title.id = m.id + "Title";
         m.setAttribute("role", "dialog");
@@ -6894,10 +7047,12 @@ ${a20ExportCss()}
       /* Esc closes the new panels before it ever means Focus */
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        const mine = [studio, snap, load, document.getElementById("guideModal")].filter((m) => m.classList.contains("is-open"));
+        settleWindows();
+        const top = WINDOWS.open.length ? WINDOWS.open[WINDOWS.open.length - 1].m : null;
         if (bar.classList.contains("is-open")) closeFloatBar();
-        if (mine.length || insertMenu.classList.contains("is-open")) {
-          mine.forEach((m) => m.classList.remove("is-open"));
+        if (top || insertMenu.classList.contains("is-open")) {
+          if (top === load) closeLoad();
+          else if (top) top.classList.remove("is-open");
           insertMenu.classList.remove("is-open");
           closeFloatBar();
           e.stopImmediatePropagation();
@@ -6908,8 +7063,9 @@ ${a20ExportCss()}
     window.addEventListener("DOMContentLoaded", initStudio);
     window.addEventListener("DOMContentLoaded", initA20);
     window.addEventListener("DOMContentLoaded", async () => {
-      await openPictures();
-      await bringBackLive();
+      const pictures = openPictures();
+      await bringBackLive();                      /* his words come first, whatever the pictures' store does */
+      await pictures;
       await shelveOldCopies();
       renderShelf();
       sweepPictures();

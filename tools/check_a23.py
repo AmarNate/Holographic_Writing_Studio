@@ -564,7 +564,7 @@ def writing_part(b, url):
     t.ev("() => { const n = writingSurface.firstChild.firstChild, r = document.createRange(); r.setStart(n, 7); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }")
     t.ev(PASTE, [["text/plain", "one\r\n\r\ntwo\r\nthree"]])
     t.pg.wait_for_timeout(200)
-    line("plain lines pasted mid-line split it, each on its own", re.sub(r"</div>", "|", re.sub(r"<div>", "", sec("felt-pulse"))) == "before |one|two|three|after|", sec("felt-pulse"))
+    line("plain lines pasted mid-line split it, each on its own", re.sub(r"</div>", "|", re.sub(r"<div>", "", sec("felt-pulse"))) == "before |one|<br>|two|three|after|", sec("felt-pulse"))
     t.press("#btnUndo")
     line("a paste is one step back", "before after" in sec("felt-pulse") and "two" not in sec("felt-pulse"), sec("felt-pulse"))
     fresh("felt-pulse", "<div>say </div>")
@@ -723,9 +723,220 @@ def explains_part(b, url):
     line("explains: zero page errors", not t.errs, t.errs)
     ctx.close()
 
+# ---------- the cold review, 23 Dec: every finding with its own line ----------
+""" stores that fail (throw) or hang (never answer), by name, switched on in sessionStorage """
+MOODS = """(() => { const o = IDBFactory.prototype.open; IDBFactory.prototype.open = function (name, v) { const m = JSON.parse(sessionStorage.moods || '{}'), mood = m[name] || m['*'];
+  if (mood === 'fail') throw new DOMException('no', 'UnknownError'); if (mood === 'hang') return {}; return v ? o.call(this, name, v) : o.call(this, name); }; })()"""
+
+
+def review_part(b, url):
+    moods = lambda t, **m: t.ev("m => { sessionStorage.moods = JSON.stringify(m); PICS.open = null; liveOpen = null; }", {k.replace("ALL", "*"): v for k, v in m.items()})
+    pic = small_png((3, 120, 90))
+
+    def studio(kind=PC):
+        ctx = b.new_context(**kind)
+        ctx.add_init_script(MOODS)
+        t = Tab(ctx, url)
+        t.write("intro-main", "words with a picture ")
+        t.ev("p => insertMediaIntoActiveChamber(p, 'the one', 'full')", pic)
+        t.pg.wait_for_timeout(600)
+        return ctx, t
+    # 1 and 5: a copy without its pictures never stands for the whole
+    ctx, t = studio()
+    moods(t, transcriptus_pictures="fail")
+    t.ev("snapTx('readwrite', (r, x) => { r.clear(); x.clear(); }).then(() => { localStorage.removeItem('transcriptus_last_hourly'); })")
+    t.pg.reload()
+    t.settle()
+    t.pg.wait_for_timeout(500)
+    says = t.pg.inner_text("#saveProblem") if t.pg.locator("#saveProblem").count() else ""
+    line("review 5: a picture that can't be read is named, with the way back", '"the one" in Introduction' in says and "brings it back" in says, says)
+    t.ev("autoSnapshot('in the dark')")
+    first = t.ev("shelfList().then(l => l.map(e => [e.note, e.marks.length]))")
+    line("review 1: a snapshot that couldn't take a picture along knows it", first and first[0][1] == 1, first)
+    t.ev("takeSnapshot = takeSnapshot")
+    text = take(t)
+    t.pg.wait_for_timeout(300)
+    line("review 1: Take snapshot says what is not in the file", "can't read" in t.pg.inner_text("#whisperToast") and MARK.search(text), t.pg.inner_text("#whisperToast"))
+    moods(t)
+    t.pg.reload()
+    t.settle()
+    line("review 5: the line goes when the store answers again", not t.pg.locator("#saveProblem").count() and shows(t, "#writingSurface img")[0:0] == [])
+    t.ev("autoSnapshot('in the light')")
+    now = t.ev("shelfList().then(async l => [l.length, l[0].note, (await shelfText(l[0].id)).includes('data:image'), l[0].marks.length])")
+    line("review 1: the next one is taken anew, whole", now[1] == "in the light" and now[2] and now[3] == 0, now)
+    t.ev("snapTx('readwrite', (r, x) => { const q = r.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (c.value.note === 'in the light') { x.delete(c.value.id); c.delete(); } c.continue(); }; })")
+    t.ev("getActiveDoc().sections['intro-main'] = 'gone'; saveVault(); liveTx('readwrite', s => s.clear())")
+    age = "picTx('readwrite', (p, l) => { const q = l.openCursor(); q.onsuccess = () => { const c = q.result; if (c) { c.update(Date.now() - 3 * 86400000); c.continue(); } }; return q; })"
+    for _ in range(2):
+        t.ev("sweepPictures()")
+        t.ev(age)
+        t.ev("liveTx('readwrite', s => s.clear())")
+    line("review 1: the sweep keeps what a copy on the shelf still needs", len(t.ev("picTx('readonly', p => p.getAllKeys())")) == 1)
+    with t.pg.expect_navigation():
+        t.ev("shelfList().then(l => rollBack(l.find(e => e.marks.length)))")
+    t.settle()
+    t.ev("selectSection('intro-main')")
+    line("review 6: rolling back to a copy without its picture fills it from this device", [x for _, x in shows(t)] == [pic])
+    ctx.close()
+    # 3: the sweep against another tab putting the picture back
+    ctx, t = studio()
+    t.ev("getActiveDoc().sections['felt-pulse'] = getActiveDoc().sections['intro-main']; getActiveDoc().sections['intro-main'] = 'x'; const keep = getActiveDoc().sections['felt-pulse']; window.__keep = keep; getActiveDoc().sections['felt-pulse'] = ''; saveVault(); liveTx('readwrite', s => s.clear())")
+    t.ev("snapTx('readwrite', (r, x) => { r.clear(); x.clear(); })")
+    t.ev("sweepPictures()")
+    t.ev(age)
+    t.ev("liveTx('readwrite', s => s.clear())")
+    t.ev("async () => { const s = sweepPictures(); getActiveDoc().sections['felt-pulse'] = window.__keep; saveVault(); await s; await PICS.line; }")
+    t.pg.wait_for_timeout(500)
+    line("review 3: a picture put back while a sweep runs is in the store", len(t.ev("picTx('readonly', p => p.getAllKeys())")) == 1 and t.ev("[...marksIn(vault.docs)].every(m => PICS.safe.has(m))"))
+    ctx.close()
+    # 2: stores that never answer
+    ctx, t = studio()
+    moods(t, ALL="hang")
+    t.pg.reload()
+    t.settle()
+    t.pg.wait_for_timeout(300)
+    line("review 2: with every store silent the studio opens and keeps words", t.ev("typeof getActiveDoc() === 'object'") and t.ev("(selectSection('felt-pulse'), surfaceEl().focus(), true)") and (t.pg.keyboard.type("still here") or True) and "still here" in json.dumps(t.kept()))
+    t.ev("() => { navigator.canShare = undefined; }")
+    with t.pg.expect_download(timeout=60000) as d:
+        t.ev("() => { takeSnapshot(); }")
+    line("review 2: Take snapshot still gives the file", "still here" in open(d.value.path(), encoding="utf-8").read())
+    t.pg.wait_for_timeout(300)
+    t.yes = False
+    t.ev("() => { window.__done = 0; autoSnapshot('x').then(r => { window.__done = r ? 'yes' : 'no'; }); }")
+    for _ in range(60):
+        if t.ev("window.__done"):
+            break
+        t.pg.wait_for_timeout(500)
+    line("review 2: a copy that can't be kept says no instead of nothing", t.ev("window.__done") == "no" and not t.ev("KEEP.busy"))
+    t.yes = True
+    t.ev("p => { selectSection('felt-exposure'); insertMediaIntoActiveChamber(p, 'silent', 'full'); }", small_png((200, 9, 9), 61))
+    t.pg.wait_for_timeout(300)
+    line("review 2: a picture the big store doesn't answer for stays in the small one", "data:image" in t.ev(f"localStorage.getItem('{KEY}')"))
+    ctx.close()
+    ctx, t = studio()
+    t.ev("selectSection('felt-pulse')")
+    t.pg.locator("#writingSurface").click()
+    t.pg.keyboard.type("typed late")
+    t.pg.wait_for_timeout(1500)
+    old = t.kept()
+    old["docs"]["essay-22hrs"]["sections"]["felt-pulse"] = ""
+    old["seen"], old["rev"] = {}, "x.0"
+    moods(t, transcriptus_pictures="hang")
+    t.ev("([k, v]) => { KEEP.hold = true; localStorage.setItem(k, v); }", [KEY, json.dumps(old)])
+    t.pg.reload()
+    t.settle()
+    t.pg.wait_for_timeout(600)
+    line("review 2: words from a crash come back whatever the pictures' store does", "typed late" in json.dumps(t.kept()))
+    ctx.close()
+    # 4: an unreadable studio, its pictures out of reach
+    ctx, t = studio()
+    mark = t.ev("[...marksIn(vault.docs)][0]")
+    moods(t, transcriptus_pictures="fail")
+    t.ev("([k, m]) => { KEEP.hold = true; localStorage.setItem(k, '{broken ' + m); }", [KEY, mark])
+    t.pg.reload()
+    t.settle()
+    t.pg.wait_for_timeout(400)
+    e = t.ev("shelfList().then(l => l.find(e => e.unread))")
+    line("review 4: the copy of an unreadable studio remembers which pictures it still needs", e and e["marks"] == [mark], e and e["marks"])
+    ctx.close()
+    # 7, 8, 9, 10
+    ctx, t = studio()
+    t.ev("getActiveDoc().title = 'My Title'; saveVault(); selectSection('cover-main')")
+    t.pg.locator("#coverMainTitle").click()
+    t.pg.keyboard.press("End")
+    for _ in range(12):
+        t.pg.keyboard.press("Backspace")
+    t.pg.keyboard.press("Escape")
+    line("review 7: a title backspaced to nothing goes back to what it was", t.ev("getActiveDoc().title") == "My Title" and t.pg.inner_text("#coverMainTitle") == "My Title", t.ev("getActiveDoc().title"))
+    t.ev("() => { const o = compressImageFile; compressImageFile = async (...a) => { const r = await o(...a); await new Promise(r => setTimeout(r, 700)); return r; }; }")
+    z = Tab(ctx, url)
+    t.pg.set_input_files("#coverArtFileInput", {"name": "art.png", "mimeType": "image/png", "buffer": base64.b64decode(small_png((90, 10, 160)).split(",")[1])})
+    z.write("felt-exposure", "from the other tab")
+    t.pg.wait_for_timeout(1600)
+    k = t.kept()["docs"]["essay-22hrs"]
+    line("review 8: new cover art stays though another tab saved meanwhile", bool(k.get("coverArt")) and "from the other tab" in json.dumps(k))
+    z.press("#btnToggleLyrics")
+    z.press("#btnEditLyrics")
+    line("review 10: the form says what it is, and Edit isn't offered twice", z.pg.inner_text("#lyricsHeadLabel") == "The song" and not z.pg.locator("#btnEditLyrics").is_visible())
+    t.press("#btnToggleLyrics")
+    t.press("#btnClearSheet")
+    t.pg.wait_for_timeout(500)
+    z.pg.fill("#songArtistInput", "Somebody")
+    z.press("#btnLyricsSave")
+    t.pg.wait_for_timeout(400)
+    g = t.kept()["docs"]["essay-22hrs"]["song"]
+    line("review 9: a sheet cleared in one tab doesn't come back from a form open in the other", g["lyrics"] == [] and g.get("artist") == "Somebody" and t.pg.locator(".lyric-row").count() == 0, [len(g["lyrics"]), g.get("artist")])
+    z.press("#btnEditLyrics")
+    z.pg.fill("#lyricsEditText", "one line\ntwo lines")
+    z.pg.locator("#lyricsEditText").focus()
+    z.pg.keyboard.press("Escape")
+    z.pg.wait_for_timeout(300)
+    line("review 10: Esc keeps the lyrics he typed", [x["line"] for x in z.kept()["docs"]["essay-22hrs"]["song"]["lyrics"]] == ["one line", "two lines"])
+    t.pg.wait_for_timeout(300)
+    line("review 9: and the other tab's open sheet shows them", t.pg.locator(".lyric-row").count() == 2)
+    z.pg.close()
+    ctx.close()
+    # 11, 12, 13, 18, 19 and the lines of a paste
+    ctx, t = studio()
+    t.ev("(selectSection('felt-pulse'), surfaceEl().focus())")
+    t.ev(PASTE, [["text/html", '<p>a</p><hr class="brk modal-backdrop is-open"><p>b</p>'], ["text/plain", "a"]])
+    f = essay("doc-e", "Dressed up", One='<div class="modal-backdrop is-open" id="x">over everything</div><div class="centred evil">fine</div>')
+    t.load(snap(f))
+    t.press("#btnLoadMerge", True)
+    h = t.kept()["docs"]
+    line("review 11: writing can't dress up as a window, pasted or from a file", "modal-backdrop" not in json.dumps(h) and 'class=\\"centred\\"' in json.dumps(h["doc-e"]))
+    t.ev("vault.docs['doc-e'].sections['doc-e-One'] = '<div class=\"modal-backdrop is-open\">old</div>'; saveVault()")
+    t.pg.reload()
+    t.settle()
+    t.ev("vault.activeDocId = 'doc-e'; selectSection('doc-e-One'); insertCueChip('0:01', 'x')")
+    t.ev("document.getElementById('btnOpenStudio').click()")
+    t.pg.wait_for_timeout(150)
+    line("review 11: and one already in there breaks nothing", t.pg.locator("#studioModal.is-open").count() == 1 and not t.errs, t.errs)
+    t.ev("document.getElementById('btnOpenSkin').click()")
+    t.pg.wait_for_timeout(150)
+    t.pg.keyboard.press("Escape")
+    t.pg.wait_for_timeout(150)
+    a = t.ev("[...document.querySelectorAll('body > .modal-backdrop.is-open')].map(m => m.id)")
+    t.pg.keyboard.press("Escape")
+    t.pg.wait_for_timeout(150)
+    line("review 12: Esc closes the window on top, then the one under it", a == ["studioModal"] and not t.ev("[...document.querySelectorAll('body > .modal-backdrop.is-open')].length") and not t.ev("[...document.body.children].some(e => e.inert)"), a)
+    t.ev("vault.activeDocId = 'essay-22hrs'; selectSection('glitches-trope'); document.getElementById('btnAddMedia').click()")
+    t.pg.set_input_files("#mediaFileInput", {"name": "big.gif", "mimeType": "image/gif", "buffer": base64.b64decode(gif(2_000_000).split(",")[1])})
+    t.ev("() => { btnInsertMedia.click(); btnInsertMedia.click(); }")
+    t.pg.wait_for_timeout(1800)
+    line("review 13: pressed twice, the picture goes in once", t.pg.locator("#writingSurface figure").count() == 1)
+
+    def pasted(html, sel, *items):
+        t.ev("h => { getActiveDoc().sections['felt-exposure'] = h; saveVault(); selectSection('felt-exposure'); surfaceEl().focus(); placeCaretAtEnd(surfaceEl()); }", html)
+        if sel:
+            t.ev("""([a, i, b, j]) => { const T = e => { const w = document.createTreeWalker(e, 4); return w.nextNode(); }; const L = [...writingSurface.querySelectorAll('div, li')], r = document.createRange();
+              r.setStart(T(L[a]), i); r.setEnd(T(L[b]), j); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }""", sel)
+        t.ev(PASTE, [list(i) for i in items])
+        t.pg.wait_for_timeout(80)
+        return t.ev("getActiveDoc().sections['felt-exposure']")
+    h = pasted("", None, ("text/html", '<div style="white-space:pre-wrap">l1\nl2\nl3</div>'), ("text/plain", "l1"))
+    line("review 14: lines kept by a page's own layout stay lines", h == "<div>l1</div><div>l2</div><div>l3</div>", h)
+    h = pasted("", None, ("text/plain", "a\n  b\n\nc\n"))
+    line("review 15: a poem keeps its empty lines and its indents", h == "<div>a</div><div>&nbsp;&nbsp;b</div><div><br></div><div>c</div>", h)
+    h = pasted("<div>oneTWO</div>", [0, 3, 0, 3], ("text/plain", "hello "))
+    line("review 16: a space at the end of what is pasted holds", h == "<div>onehello TWO</div>", h)
+    three = "<div>first</div><div>mid</div><div>third</div>"
+    h = [pasted(three, [0, 2, 2, 2], ("text/plain", "ONE")), pasted("<ul><li>first</li><li>x</li><li>third</li></ul>", [0, 2, 2, 2], ("text/plain", "ONE"))]
+    line("review 17: pasted over several lines, what is left of them joins", h == ["<div>fiONEird</div>", "<ul><li>fiONEird</li></ul>"], h)
+    h = pasted("", None, ("text/html", "<div>x <u>under</u> y</div>"), ("text/plain", "x"))
+    line("review 18: underline stays", "<u>under</u>" in h, h)
+    for w, hh in ((874, 402), (1000, 800), (1904, 901), (402, 874)):
+        t.pg.set_viewport_size({"width": w, "height": hh})
+        t.ev("() => { showSaveProblem(null); showSaveProblem('full'); }")
+        t.pg.wait_for_timeout(150)
+        q = t.ev("(() => { const p = saveProblem.getBoundingClientRect(), b = saveProblem.querySelector('button').getBoundingClientRect(); return [p.left, b.right, p.right, innerWidth]; })()")
+        line(f"review 19: the not-saved line and its button are inside a {w} wide window", q[0] >= 0 and q[1] <= q[3] and q[2] <= q[3], q)
+    line("review: zero page errors", not t.errs, t.errs)
+    ctx.close()
+
 
 PICTURES = (heavy_file, his_file, moving_over, refused, living_with)
-PARTS = (song_part, phone_part, pc_part, writing_part, explains_part)
+PARTS = (song_part, phone_part, pc_part, writing_part, explains_part, review_part)
 
 
 def main():

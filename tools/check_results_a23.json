@@ -166,7 +166,7 @@
  },
  {
   "check": "killed 2.5 s after a heavy GIF went in: the words and the GIF are back",
-  "result": "FAIL",
+  "result": "PASS",
   "note": "9 processes killed"
  },
  {
@@ -717,7 +717,7 @@
  {
   "check": "Google Docs: only what was bold is bold, lists are lists",
   "result": "PASS",
-  "note": "<div>Google says <b>loud</b><i> and slow</i></div><ul><li>one</li><li>two</li></ul>"
+  "note": "<div>Google says <b>loud</b><i> and slow</i></div><div><br></div><ul><li>one</li><li>two</li></ul>"
  },
  {
   "check": "pasting fetches nothing and runs nothing",
@@ -732,7 +732,7 @@
  {
   "check": "plain lines pasted mid-line split it, each on its own",
   "result": "PASS",
-  "note": "<div>before </div><div>one</div><div>two</div><div>three</div><div>after</div>"
+  "note": "<div>before </div><div>one</div><div><br></div><div>two</div><div>three</div><div>after</div>"
  },
  {
   "check": "a paste is one step back",
@@ -886,6 +886,176 @@
  },
  {
   "check": "explains: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "review 5: a picture that can't be read is named, with the way back",
+  "result": "PASS",
+  "note": "A picture can't be read on this device: \"the one\" in Introduction. Its place is kept; loading a snapshot that has it brings it back.\nI know"
+ },
+ {
+  "check": "review 1: a snapshot that couldn't take a picture along knows it",
+  "result": "PASS",
+  "note": "[['by itself, every hour', 1]]"
+ },
+ {
+  "check": "review 1: Take snapshot says what is not in the file",
+  "result": "PASS",
+  "note": "TranscriptuS_2026-12-23_2115 saved, and kept on the shelf. 1 picture this device can't read is not in it"
+ },
+ {
+  "check": "review 5: the line goes when the store answers again",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 1: the next one is taken anew, whole",
+  "result": "PASS",
+  "note": "[4, 'in the light', True, 0]"
+ },
+ {
+  "check": "review 1: the sweep keeps what a copy on the shelf still needs",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 6: rolling back to a copy without its picture fills it from this device",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 3: a picture put back while a sweep runs is in the store",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 2: with every store silent the studio opens and keeps words",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 2: Take snapshot still gives the file",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 2: a copy that can't be kept says no instead of nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 2: a picture the big store doesn't answer for stays in the small one",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 2: words from a crash come back whatever the pictures' store does",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 4: the copy of an unreadable studio remembers which pictures it still needs",
+  "result": "PASS",
+  "note": "['ts-pic:0bb022c0d69ef1042e2be2e215bacee5.230']"
+ },
+ {
+  "check": "review 7: a title backspaced to nothing goes back to what it was",
+  "result": "PASS",
+  "note": "My Title"
+ },
+ {
+  "check": "review 8: new cover art stays though another tab saved meanwhile",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 10: the form says what it is, and Edit isn't offered twice",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 9: a sheet cleared in one tab doesn't come back from a form open in the other",
+  "result": "PASS",
+  "note": "[0, 'Somebody']"
+ },
+ {
+  "check": "review 10: Esc keeps the lyrics he typed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 9: and the other tab's open sheet shows them",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 11: writing can't dress up as a window, pasted or from a file",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 11: and one already in there breaks nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "review 12: Esc closes the window on top, then the one under it",
+  "result": "PASS",
+  "note": "['studioModal']"
+ },
+ {
+  "check": "review 13: pressed twice, the picture goes in once",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "review 14: lines kept by a page's own layout stay lines",
+  "result": "PASS",
+  "note": "<div>l1</div><div>l2</div><div>l3</div>"
+ },
+ {
+  "check": "review 15: a poem keeps its empty lines and its indents",
+  "result": "PASS",
+  "note": "<div>a</div><div>&nbsp;&nbsp;b</div><div><br></div><div>c</div>"
+ },
+ {
+  "check": "review 16: a space at the end of what is pasted holds",
+  "result": "PASS",
+  "note": "<div>onehello TWO</div>"
+ },
+ {
+  "check": "review 17: pasted over several lines, what is left of them joins",
+  "result": "PASS",
+  "note": "['<div>fiONEird</div>', '<ul><li>fiONEird</li></ul>']"
+ },
+ {
+  "check": "review 18: underline stays",
+  "result": "PASS",
+  "note": "<div>x <u>under</u> y</div>"
+ },
+ {
+  "check": "review 19: the not-saved line and its button are inside a 874 wide window",
+  "result": "PASS",
+  "note": "[312, 853, 862, 874]"
+ },
+ {
+  "check": "review 19: the not-saved line and its button are inside a 1000 wide window",
+  "result": "PASS",
+  "note": "[360.5625, 930.4375, 939.4375, 1000]"
+ },
+ {
+  "check": "review 19: the not-saved line and its button are inside a 1904 wide window",
+  "result": "PASS",
+  "note": "[812.5625, 1382.4375, 1391.4375, 1904]"
+ },
+ {
+  "check": "review 19: the not-saved line and its button are inside a 402 wide window",
+  "result": "PASS",
+  "note": "[12, 381, 390, 402]"
+ },
+ {
+  "check": "review: zero page errors",
   "result": "PASS",
   "note": "[]"
  },
@@ -1517,7 +1687,7 @@
  {
   "check": "[iPhone engine] Google Docs: only what was bold is bold, lists are lists",
   "result": "PASS",
-  "note": "<div>Google says <b>loud</b><i> and slow</i></div><ul><li>one</li><li>two</li></ul>"
+  "note": "<div>Google says <b>loud</b><i> and slow</i></div><div><br></div><ul><li>one</li><li>two</li></ul>"
  },
  {
   "check": "[iPhone engine] pasting fetches nothing and runs nothing",
@@ -1532,7 +1702,7 @@
  {
   "check": "[iPhone engine] plain lines pasted mid-line split it, each on its own",
   "result": "PASS",
-  "note": "<div>before </div><div>one</div><div>two</div><div>three</div><div>after</div>"
+  "note": "<div>before </div><div>one</div><div><br></div><div>two</div><div>three</div><div>after</div>"
  },
  {
   "check": "[iPhone engine] a paste is one step back",
@@ -1676,6 +1846,176 @@
  },
  {
   "check": "[iPhone engine] explains: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] review 5: a picture that can't be read is named, with the way back",
+  "result": "PASS",
+  "note": "A picture can't be read on this device: \"the one\" in Introduction. Its place is kept; loading a snapshot that has it brings it back.\nI know"
+ },
+ {
+  "check": "[iPhone engine] review 1: a snapshot that couldn't take a picture along knows it",
+  "result": "PASS",
+  "note": "[['by itself, every hour', 1]]"
+ },
+ {
+  "check": "[iPhone engine] review 1: Take snapshot says what is not in the file",
+  "result": "PASS",
+  "note": "TranscriptuS_2026-12-23_2119 saved, and kept on the shelf. 1 picture this device can't read is not in it"
+ },
+ {
+  "check": "[iPhone engine] review 5: the line goes when the store answers again",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 1: the next one is taken anew, whole",
+  "result": "PASS",
+  "note": "[4, 'in the light', True, 0]"
+ },
+ {
+  "check": "[iPhone engine] review 1: the sweep keeps what a copy on the shelf still needs",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 6: rolling back to a copy without its picture fills it from this device",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 3: a picture put back while a sweep runs is in the store",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 2: with every store silent the studio opens and keeps words",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 2: Take snapshot still gives the file",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 2: a copy that can't be kept says no instead of nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 2: a picture the big store doesn't answer for stays in the small one",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 2: words from a crash come back whatever the pictures' store does",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 4: the copy of an unreadable studio remembers which pictures it still needs",
+  "result": "PASS",
+  "note": "['ts-pic:0bb022c0d69ef1042e2be2e215bacee5.230']"
+ },
+ {
+  "check": "[iPhone engine] review 7: a title backspaced to nothing goes back to what it was",
+  "result": "PASS",
+  "note": "My Title"
+ },
+ {
+  "check": "[iPhone engine] review 8: new cover art stays though another tab saved meanwhile",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 10: the form says what it is, and Edit isn't offered twice",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 9: a sheet cleared in one tab doesn't come back from a form open in the other",
+  "result": "PASS",
+  "note": "[0, 'Somebody']"
+ },
+ {
+  "check": "[iPhone engine] review 10: Esc keeps the lyrics he typed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 9: and the other tab's open sheet shows them",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 11: writing can't dress up as a window, pasted or from a file",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 11: and one already in there breaks nothing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "[iPhone engine] review 12: Esc closes the window on top, then the one under it",
+  "result": "PASS",
+  "note": "['studioModal']"
+ },
+ {
+  "check": "[iPhone engine] review 13: pressed twice, the picture goes in once",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "[iPhone engine] review 14: lines kept by a page's own layout stay lines",
+  "result": "PASS",
+  "note": "<div>l1</div><div>l2</div><div>l3</div>"
+ },
+ {
+  "check": "[iPhone engine] review 15: a poem keeps its empty lines and its indents",
+  "result": "PASS",
+  "note": "<div>a</div><div>&nbsp;&nbsp;b</div><div><br></div><div>c</div>"
+ },
+ {
+  "check": "[iPhone engine] review 16: a space at the end of what is pasted holds",
+  "result": "PASS",
+  "note": "<div>onehello TWO</div>"
+ },
+ {
+  "check": "[iPhone engine] review 17: pasted over several lines, what is left of them joins",
+  "result": "PASS",
+  "note": "['<div>fiONEird</div>', '<ul><li>fiONEird</li></ul>']"
+ },
+ {
+  "check": "[iPhone engine] review 18: underline stays",
+  "result": "PASS",
+  "note": "<div>x <u>under</u> y</div>"
+ },
+ {
+  "check": "[iPhone engine] review 19: the not-saved line and its button are inside a 874 wide window",
+  "result": "PASS",
+  "note": "[312, 853, 862, 874]"
+ },
+ {
+  "check": "[iPhone engine] review 19: the not-saved line and its button are inside a 1000 wide window",
+  "result": "PASS",
+  "note": "[360.5625, 930.4375, 939.4375, 1000]"
+ },
+ {
+  "check": "[iPhone engine] review 19: the not-saved line and its button are inside a 1904 wide window",
+  "result": "PASS",
+  "note": "[812.5625, 1382.4375, 1391.4375, 1904]"
+ },
+ {
+  "check": "[iPhone engine] review 19: the not-saved line and its button are inside a 402 wide window",
+  "result": "PASS",
+  "note": "[12, 381, 390, 402]"
+ },
+ {
+  "check": "[iPhone engine] review: zero page errors",
   "result": "PASS",
   "note": "[]"
  }

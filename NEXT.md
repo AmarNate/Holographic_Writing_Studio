@@ -1,17 +1,15 @@
 # TranscriptuS · what's next (open)
 
-Written 23 December 2026, after a2.2. This file holds what the next versions owe; the CHANGELOG holds what is done.
+Written 23 December 2026, after a2.3. This file holds what the next versions owe; the CHANGELOG holds what is done.
 
-## Owed from a2.2, in this order
-1. The song file and its player leave. The lyrics with their times stay, with the song's name, its artist and a link.
-2. The phone: menus within reach, and a way to close the keyboard. On the PC, the Aa menu that falls off the bottom.
-3. Pasting from documents.
-4. "Clear the sheet, keep my quotes".
-5. The version with its patch notes inside the app, a guide, a feedback spot.
-6. REAL LUX, below.
-7. The split of the single file into files that make sense, as its own pass.
+## Owed, in this order
+1. REAL LUX, below. The surface band was rebuilt in a2.3, so it is finished once.
+2. The split of the single file into files that make sense, as its own pass, under the identity proof. The linters' rule files come with it.
 
-## REAL LUX: the studio's own finish (after 1 to 5, so the surface band is only finished once)
+## Later
+Real sync between his devices instead of files · opening without internet · the exports in the new look · PDF pages left half empty around pictures · pictures inside the Markdown export.
+
+## REAL LUX: the studio's own finish
 
 **What it is.** REAL LUX is the finish of the whole app: the atmosphere, not minimalism and not one spark on a still
 page. Every app has its own version, never another app's skin. Five things make it:

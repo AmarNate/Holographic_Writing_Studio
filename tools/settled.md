@@ -21,3 +21,12 @@ Every correction Nate gave, in his words, and what proves it still holds. Every 
 | An empty essay never goes over a written one (a load on 6 Dec emptied one) | a2.2 (23 Dec 2026) | check_a22 "merge: an empty 22hrs never goes over the written one" |
 | The start animation belongs to opening the app, not to picking or making a piece | 23 Dec 2026 | check_a22 "the home stays closed" lines |
 | Two copies of the studio are joined chapter by chapter, neither one wins over the other | a2.2 (23 Dec 2026) | check_a22 "two tabs", "three tabs", "crash" lines |
+| Pictures live in the big storage, the GIF stays a GIF in full quality; shrinking it is his to rule | a2.3 (23 Dec 2026) | check_a23 "a heavy essay", "his own file", "moving over" lines |
+| The song file and its player are gone: people stream music, he never plays the file there. The sheet, his quotes with their times, the song's name, artist and a link stay | a2.3 (23 Dec 2026) | check_a23 "song:", "quotes:", "fields:" lines |
+| Clear the sheet, keep my quotes: a tool, not a correction. The lyrics stay in the app and the repo: quoted, marked as the artist's, every line there because it is an inspiration | a2.3 (23 Dec 2026) | check_a23 "clear:" lines |
+| On the phone he dislikes options bunched into one button (9 Dec) | a2.3 | check_a23 "Tools, in groups", check_a20 "writing tools on the bar" |
+| Typing on iOS always has a keyboard-dismiss the keyboard can't cover | a2.3 | check_a23 "Done" lines; NEEDS HIS HANDS |
+| The black strip under the home-screen app is known, not a fault; Chrome's bottom row comes and goes. No control under the strip, no fix spent on it | 23 Dec 2026 | DESIGN.md, Phone; the phone lines run three times |
+| His name only on his essays; his own devices never lose 22hrs | a2.3 | check_a23 "a stranger starts", "a studio with 22hrs" lines |
+| The feedback spot goes to innate.app.builds@gmail.com; the maker is InNate Corporus | 23 Dec 2026 | check_a23 "write to me" lines |
+| TranscriptuS is for essays only; it isn't compared with his other writing or tools | 6 Dec 2026 | nothing in the app or its guide does |

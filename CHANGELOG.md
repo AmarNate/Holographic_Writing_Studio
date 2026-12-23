@@ -1,5 +1,45 @@
 # Changelog
 
+## a2.3 - 23 Dec 2026 - 22hrs on the phone, and the song without a player
+Asked: his 22hrs has to fit on his phone (a Merge there answered "too big for this browser's storage"), and steps 0 to 5 of the handoff. During the build he gave the address for the feedback spot and the maker's name.
+
+**What the test before touching showed:** a2.2 untouched, check_a19b 22, check_a20 89, check_a22 107, nothing failing. His Merge, repeated with his file: the same answer, word for word, on a test phone and on the iPhone's own engine (WebKit). Why, measured: the small store holds about 5.2 million plain letters, and one curly quote or dash in the text makes Safari count every letter twice. His 3.87 million counted as 7.7. No clean-up could have made room.
+
+**0. The pictures**
+- They live in the browser's big storage, each once; the essay keeps a short mark where a picture stands. His studio went from 3.87 million letters in the small store to about 20 thousand. The GIF is the same file, letter for letter.
+- It moves by itself on the first open. A mark is written only after the big store has given the picture back.
+- Snapshots, exports, the shelf, undo, two tabs and the crash copy carry the pictures. A snapshot is still one file with everything in it; files from before load as they did.
+- No room for a picture: the words are kept and the picture is named. A picture that can't be read is named too, its place stays, and a snapshot that has it brings it back.
+- Undo in a chapter with a heavy GIF goes back as far as anywhere else (it held about 3 steps).
+
+**1. Clear the sheet, keep my quotes:** one button on the lyric sheet. It says how many lines go and how many quotes stay, keeps a snapshot first, and Bring the sheet back undoes it. A merge or another tab doesn't fill it again.
+
+**2. The song file and its player are gone.** The song has a name, an artist and a link to where he listens. The waterline is the song's length, with a light where each quote stands (press one to go to it) and the line he holds at the surface. Tap to time is a stopwatch. Times written as [00:28.31] are understood; lines pasted that way before got theirs. + Cue opens the sheet beside the page.
+
+**3. The phone:** undo, redo and + Insert are on the bar, Chamber / Full essay on the page, the rest of Tools in three groups. While he types the bar rides on the keyboard with Done first; any other field has its own Done. Lit, Aa and + Insert open inside the screen. No field makes the page zoom. **PC:** Lit and Aa open upward where there is no room below; a narrow window gives the tools a second row.
+
+**4. Writing and pasting:** a list on a new line starts there. Pasted text takes the page's letters and colour; bold, italics, underline, strike, links, lists, empty lines and his own edits stay; nothing is fetched. Text wins over Word's picture of it. A picture that can't be read is named and not kept. A dropped file is caught. Cover text, titles and names are kept with every letter. Each chapter starts plain. An empty art box is quiet.
+
+**5. The app explains itself:** Guide holds how it works (to be tried), what each version brought, and a line to the maker, InNate Corporus, at innate.app.builds@gmail.com. A name and a handle are written on the cover; his stay on his essays. A new browser starts on a clean first piece; a studio that holds 22hrs, written or empty, keeps it. A window holds the keyboard's focus and gives it back.
+
+**Beyond the ask:** an error on the iPhone's engine while changing chapters (there in a2.2) is fixed; a crash in a brand new browser brings the words back onto the right page; the full essay has space between paragraphs, as the chamber does; an emptied cover text no longer shows 22hrs's.
+
+**Words that changed:** "Font armed", "Echo Signal: Clean", "Chamber Echoes", "Visual media projected at cursor", "Exited quote", "Quote ON (click Q...)", "Frame width", "[Chamber awaiting projection]", "[Empty chamber]", the skin colours' names, the export messages and buttons, and the examples inside empty fields (they were his titles) say it in plain words now.
+
+**Taken out:** the player, Load song, the scrubber, and Studio > Moves (the light breathed only while the file played).
+
+**The cold review** (someone who didn't write it, running it) found 19 things the checks had passed: a snapshot taken while the pictures couldn't be read standing in for the real safety copy; a store that never answers stopping snapshots and deletes without a word; a title backspaced to one letter; a pasted line that could switch Studio off for good; poems losing their empty lines, and more. All 19 fixed, each with its own line ("review 1" to "review 19").
+
+**Checks:** check_a23.py is new and runs on Chrome and on the iPhone's engine. check_a22 107 lines, check_a20 88, check_a19b 21. Retired by name with the player: "Moves: with the song" (a20), "song ends: the button shows play again" (a19b). "phone: Tools holds the desk line and the dock" became "phone: writing tools on the bar, the rest in Tools". The older checks begin on the 22hrs map (START_22), since a new browser no longer does.
+
+**Browser guidance looked up:** form-factor-adaptation (44 px under a finger, safe areas, nothing hidden behind a fixed bar); viewport-aware-dropdowns and sanitize-untrusted-html read and not used: their new browser parts aren't everywhere yet, so menus are measured and pasted text goes through the studio's own list of what may come in. Nothing on big stores, keyboards or pasting from Word.
+
+**Not touched:** the vault key, any essay's text (Gravituum's quotes that read 0:00 “[00:28.31]… are his to change), the look, the exports' look, the home, the icon.
+
+**Not seen by the checks:** the real iPhone keyboard, the real Word and Google Docs clipboards, his mail app opening, the share window.
+
+**Owed, next versions:** REAL LUX; the split of the single file, with the linters' rule files. The linter (ESLint) was run by hand: no errors, 8 warnings about unused names.
+
 ## a2.2 - 23 Dec 2026 - the vault
 Asked, after a load on 6 December emptied an essay on the phone: snapshots that work like Sapphire's ("why make new stuff up when we already have something that works"). The essay was put back from an older export.
 

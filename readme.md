@@ -1,23 +1,20 @@
-# TranscriptuS: Verum Simulacrum (`a2.2`)
+# TranscriptuS: Verum Simulacrum (`a2.3`)
 
-*Formerly the Push&Pull / Holographic Writing Studio. Designed and directed by Nate; built by Claude.*
+*Formerly the Push&Pull / Holographic Writing Studio. Designed and directed by Nate; built by Claude. Made by InNate Corporus.*
 
-A zero-dependency, single-file holographic writing environment built for crafting multi-chamber personal essays and audio-synced reviews—created around **_The Push&Pull, Glitches, and the Shrouded Guardian_** by **Nate** ([@IZ.NENAD.AN](https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==)).
+A writing studio for personal essays that grow out of a song. One file (`index.html`), nothing to install, nothing loaded from anywhere else. Created around **_The Push&Pull, Glitches, and the Shrouded Guardian_** by **Nate** ([@IZ.NENAD.AN](https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==)).
 
 ---
 
-## Architecture & Highlights
+## What it does
 
-- **Single-File Portability (`index.html`):** All markup, styling, spatial particle canvas, SVG orbital geometry, and state logic live inside one self-contained HTML file—no build step, bundler, or external CDN required.
-- **RGB Triple-Shield Hologram UI:** Custom CSS token matrix (`--rgb-r`, `--rgb-g`, `--rgb-b`, `--holo`, `--veil`) with mood-reactive chapter states, slice-glitch bursts, and a live skin switcher.
-- **Multi-Chamber & Multi-Piece Vault:**
-  - Dedicated **Cover & Title** chamber (`0. Cover & Title`) with customizable hero artwork, external reel links, and an interactive Table of Contents.
-  - Structured chapters and sub-chambers with latched formatting relays (**Bold**, **Italic**, **Blockquote**, **Serif / Sans / Mono**), **Typewriter Flow**, **Echo Check**, and per-chamber **Unsaid Pockets**.
-  - Separate **Piece** switcher and **+ New** piece creator backed by browser `localStorage`.
-- **Per-Essay Audio Dome:** Each essay carries its own song, lyrics, cover art and link. Local MP3 loader with live timecode scrubbing, a synced lyric sheet you can paste and tap-to-time, and one-click timestamp cue chips (`Ctrl+Shift+K`) stamped straight into your draft. (KAIA — 22hrs keeps its own.)
-- **Rich Media & Multi-Format Export:**
-  - Drag-and-drop, clipboard paste, or `+Pic` insertion for visual frames with saved caption presets and width toggles (`100%` / `72%` / `48%`).
-  - Export to **Standalone Holographic HTML** (with an interactive left-rail TOC and page-by-page navigation), **Holographic Print PDF**, **Markdown (`.md`)**; the whole studio travels as a **snapshot (`.json`)**.
+- **Essays in chambers:** a cover with its art, title, name and link; topics and subtopics you can rename, add, move and delete; a full view to read the whole.
+- **The song above the page:** its name, artist and a link to where you listen. The lyric sheet: press a line and it stands in the essay as a quote, with its time. The waterline shows a light for every quote. Tap to time is a stopwatch you start together with the song. **Clear the sheet, keep my quotes** empties the lyrics and leaves what you quoted.
+- **Editing the words:** bold, italics, strike, quotes, lists, four highlight colours you can name, lit words, looks, breaks, held breath, drop cap, pull lines. Undo goes back chapter by chapter.
+- **Pictures as designs:** plain, framed, full bleed, beside the text, two side by side; GIFs stay whole. They live in the browser's big storage, so a heavy one fits on a phone too.
+- **Pasting:** text from Word, Google Docs or a page takes the studio's letters and colour; bold, italics, links and lists stay. Nothing is fetched from the web.
+- **Out of it:** PDF, a standalone HTML page, Markdown, and snapshots of the whole studio.
+- **The guide,** what each version brought, and a line to the maker are inside the app: Guide.
 
 ---
 
@@ -57,7 +54,7 @@ You write from underneath the song: it sits at the top edge and its light, colou
 
 ## Snapshots
 
-A snapshot is the whole studio: every essay, picture, song timing, Unsaid line and setting. The core is the vault from Nate's own CRM, Sapphire.
+A snapshot is the whole studio: every essay, picture, song, Unsaid line and setting, in one file. The core is the vault from Nate's own CRM, Sapphire.
 
 - **By itself:** every hour while you write, and before anything is loaded, rolled back or deleted. Each one says why it was taken and how many words every essay had.
 - **By you:** **Take snapshot** also hands you the file, `TranscriptuS_YYYY-MM-DD_HHMM.json`, for the other device.
@@ -66,4 +63,4 @@ A snapshot is the whole studio: every essay, picture, song timing, Unsaid line a
 
 ## Data & Privacy Note
 
-All writing, settings and pictures stay inside your browser (`localStorage`, plus an IndexedDB shelf for snapshots). Nothing is sent to a server, and nothing of yours is in this repository. Phone and computer don't share a browser, so a snapshot file is how the studio travels.
+All writing, settings and pictures stay inside your browser (`localStorage` for the words, IndexedDB for the pictures and the snapshots). Nothing is sent to a server: a message to the maker opens in your own mail, and nothing of yours is in this repository. Phone and computer don't share a browser, so a snapshot file is how the studio travels.

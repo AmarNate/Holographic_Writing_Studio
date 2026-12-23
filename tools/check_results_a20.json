@@ -57,7 +57,7 @@
  {
   "check": "calm: no work at rest",
   "result": "PASS",
-  "note": "0.001 s per 2.5 s"
+  "note": "0.0 s per 2.5 s"
  },
  {
   "check": "calm: no animations running at rest",
@@ -272,7 +272,7 @@
  {
   "check": "Take snapshot: one dated file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-23_2044.json"
+  "note": "TranscriptuS_2026-12-23_2127.json"
  },
  {
   "check": "the file is the whole studio (every essay, settings)",
@@ -297,7 +297,7 @@
  {
   "check": "rolling back kept a snapshot of 'now' first",
   "result": "PASS",
-  "note": "today 20:44 · before roll back|today 20:44 · taken by you|today 20:44 · by itself, every hour"
+  "note": "today 21:27 · before roll back|today 21:27 · taken by you|today 21:27 · by itself, every hour"
  },
  {
   "check": "Load snapshot: the other device's studio opens",
