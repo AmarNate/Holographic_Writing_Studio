@@ -87,11 +87,11 @@ async def main():
                 rec("home: write: takes it away and its loop stops", await page.evaluate("!TSHome.isOpen() && !TSHome.running() && document.getElementById('tsHome').hidden"))
                 await page.click("#btnSwitchPiece"); await page.wait_for_timeout(250)
                 await page.click(".piece-card-btn >> nth=0"); await page.wait_for_timeout(400)
-                rec("home: opening a piece goes through its home", await page.evaluate("TSHome.isOpen()"))
+                rec("home: picking a piece goes straight to the page (his ruling, 23 Dec)", not await page.evaluate("TSHome.isOpen()"))
+                await page.evaluate("TSHome.show()"); await page.wait_for_timeout(400)
                 await page.keyboard.press("Enter"); await page.wait_for_timeout(600)
                 rec("home: Enter on write: opens the piece", await page.evaluate("!TSHome.isOpen()"))
-                await page.click("#btnSwitchPiece"); await page.wait_for_timeout(250)
-                await page.click(".piece-card-btn >> nth=0"); await page.wait_for_timeout(400)
+                await page.evaluate("TSHome.show()"); await page.wait_for_timeout(400)
                 focus0 = await page.evaluate("document.body.classList.contains('focus-mode')")
                 await page.keyboard.press("Escape"); await page.wait_for_timeout(150)
                 focus1 = await page.evaluate("document.body.classList.contains('focus-mode')")
@@ -262,36 +262,38 @@ async def main():
             rec("footer says when", (await page.text_content("#btnSnapStatus")).startswith("Last snapshot today"))
             await page.click("#btnSnapStatus"); await page.wait_for_timeout(400)
             rows = await page.evaluate("document.querySelectorAll('#snapList .snap-row').length")
-            rec("the shelf keeps it", rows == 1, rows)
+            rec("the shelf keeps it (beside the ones taken by itself)", 1 <= rows <= 2, rows)
             await page.screenshot(path=f"{OUT}/pc_shelf.png")
             # change something, then roll back
             await page.evaluate("() => { getActiveDoc().title = 'Changed after the snapshot'; saveVault(); }")
             answers[:] = []
-            await page.click("#snapList .snap-row button:nth-of-type(2)"); await page.wait_for_timeout(1500)
+            await page.click("#snapList .snap-row button:has-text('Roll back')"); await page.wait_for_timeout(1500)
             back = await page.evaluate("getActiveDoc().title")
             rec("Roll back: the studio is as it was", back != "Changed after the snapshot", back)
             await page.click("#btnSnapStatus"); await page.wait_for_timeout(400)
-            notes = await page.evaluate("[...document.querySelectorAll('#snapList small')].map(e=>e.textContent).join('|')")
+            notes = await page.evaluate("[...document.querySelectorAll('#snapList b')].map(e=>e.textContent).join('|')")
             rec("rolling back kept a snapshot of 'now' first", "before roll back" in notes, notes[:120])
             # load a snapshot file
             snap["vault"]["docs"][list(snap["vault"]["docs"])[0]]["title"] = "From the phone"
             open("/tmp/phone_snapshot.json", "w").write(json.dumps(snap))
-            await page.set_input_files("#snapFileInput", "/tmp/phone_snapshot.json"); await page.wait_for_timeout(1600)
+            await page.set_input_files("#snapFileInput", "/tmp/phone_snapshot.json"); await page.wait_for_timeout(500)
+            await page.click("#btnLoadReplace"); await page.wait_for_timeout(1600)
             rec("Load snapshot: the other device's studio opens", await page.evaluate("getActiveDoc().title") == "From the phone")
             # an older a1.9 vault file loads too
             old = snap["vault"]; old["docs"][list(old["docs"])[0]]["title"] = "Old vault file"
             open("/tmp/old_vault.json", "w").write(json.dumps(old))
-            await page.set_input_files("#snapFileInput", "/tmp/old_vault.json"); await page.wait_for_timeout(1600)
+            await page.set_input_files("#snapFileInput", "/tmp/old_vault.json"); await page.wait_for_timeout(500)
+            await page.click("#btnLoadReplace"); await page.wait_for_timeout(1600)
             rec("Load snapshot also opens an a1.9 vault file", await page.evaluate("getActiveDoc().title") == "Old vault file")
             before = await page.evaluate(f"localStorage.getItem('{KEY}')")
             open("/tmp/damaged.json", "w").write(json.dumps({"kind": "TranscriptuS snapshot", "vault": {"docs": {"x": {"title": "no pages"}}}}))
             await page.set_input_files("#snapFileInput", "/tmp/damaged.json"); await page.wait_for_timeout(600)
             rec("a damaged snapshot changes nothing", await page.evaluate(f"localStorage.getItem('{KEY}')") == before)
             for i in range(13):
-                await page.evaluate("takeSnapshot({ file: false, note: 'kit' })"); await page.wait_for_timeout(15)
+                await page.evaluate("shelfPut(makeSnapshot(''))"); await page.wait_for_timeout(15)
             await page.wait_for_timeout(400)
-            n = await page.evaluate("shelfList().then(l => l.length)")
-            rec("the shelf keeps the last 12", n == 12, n)
+            n = await page.evaluate("shelfList().then(l => l.filter(e => !e.auto).length)")
+            rec("the shelf keeps the last 12 taken by hand (and the fullest copies)", 12 <= n <= 13, n)
 
             # ---- exports carry the edits
             await open_chamber_with_text(page)
@@ -390,7 +392,7 @@ async def main():
             # "Roll back?" is answered yes, "Save a file first?" is answered no: nothing may change
             await page.evaluate("""() => { window.__realConfirm = window.confirm; const replies = [true, false];
                 window.confirm = () => replies.length ? replies.shift() : true; }""")
-            await page.evaluate("shelfList().then(l => rollBack(l[0]))"); await page.wait_for_timeout(800)
+            await page.evaluate("shelfList().then(l => rollBack(l[l.length - 1]))"); await page.wait_for_timeout(800)
             await page.evaluate("() => { window.confirm = window.__realConfirm; }")
             rec("(review 2) no shelf + no file = roll back does nothing", await page.evaluate("getActiveDoc().title") == "Keep me")
             await page.evaluate("() => { shelfPut = window.__realPut; }")

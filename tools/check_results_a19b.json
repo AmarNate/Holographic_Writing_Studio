@@ -2,7 +2,7 @@
  {
   "check": "version shows as the build's own",
   "result": "PASS",
-  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.0"
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.2"
  },
  {
   "check": "vault key unchanged",
@@ -72,7 +72,7 @@
  {
   "check": "storage full: a 'Not saved' warning stays on screen",
   "result": "PASS",
-  "note": "Not saved: this browser's storage is full. Your te"
+  "note": "Not saved: this browser's room is full. Your text "
  },
  {
   "check": "save works again: the warning goes",
@@ -103,21 +103,6 @@
   "check": "tab one takes tab two's save",
   "result": "PASS",
   "note": "Written in tab two"
- },
- {
-  "check": "damaged vault file: nothing changed",
-  "result": "PASS",
-  "note": ""
- },
- {
-  "check": "good vault file: imported, the old one kept for Undo",
-  "result": "PASS",
-  "note": ""
- },
- {
-  "check": "unreadable vault: its text is kept aside, untouched",
-  "result": "PASS",
-  "note": "['nate_writing_studio_vault_v1_unreadable_202612052025']"
  },
  {
   "check": "zero page errors",

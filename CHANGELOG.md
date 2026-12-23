@@ -1,5 +1,44 @@
 # Changelog
 
+## a2.2 - 23 Dec 2026 - the vault
+Asked, after a load on 6 December emptied an essay on the phone: snapshots that work like Sapphire's ("why make new stuff up when we already have something that works"). The essay was put back from an older export.
+
+**What the test before touching showed:** a2.1 untouched, check_a20 89 pass, 0 fail. That load, replayed on a test phone: the essay went to 0 words, because loading replaced the whole studio and only said "2 essays".
+
+**The vault (Sapphire's core)**
+- Takes a snapshot of the whole studio by itself: every hour while he writes, and before a load, a roll back or a delete. Each says why it was taken and the words per essay; an empty one says "empty".
+- Take snapshot is still one press and one dated file.
+- Load snapshot opens a window first: the words here and in the file, essay by essay, what comes in, what stays. **Merge** adds what's new and fills what's empty, chapter by chapter. A chapter written on both sides asks: this one, the file's, or both. The same words with other highlights ask too. **Replace all** names what it would remove and asks again.
+- Adapted for writing: the shelf never drops the fullest copy of an essay, whatever comes after it.
+- After a load or a roll back it goes straight back to the page.
+
+**The other ways to lose writing**
+- A crash: every essay he touches is also written to disk by itself a second later, so words typed 2 seconds before a kill come back (a2.1 lost up to a minute), a brand new essay too.
+- Full storage: a line says so between the tools and the page, with Take snapshot on it; closing asks first; the open essay still comes back after a reload.
+- Blocked storage: the studio opens, writes and exports, and says that nothing is kept there.
+- A saved studio that can't be read goes to the shelf as it was, and nothing is written over it before that copy is read back.
+- Two tabs: their studios are joined, chapter by chapter, never swapped. Written in one tab only: that text. In both: both texts. Unsaid lines, topics and pictures the same way. Each save says whose saves it holds, so an old one can't take newer writing away, and each tab keeps its own place.
+- Two deletes at once, or one pressed twice, take only what was pressed.
+- A heavy studio (big pictures) no longer writes all of itself at every letter: it waits for a rest of half a second, and leaving saves at once.
+- Undo keeps to its own chapter.
+- A file from someone else can't run anything: its words, edits, tables and pictures come in, the rest is dropped.
+
+**His ruling, 23 Dec:** the start animation plays when the app opens, not when a piece is picked or made.
+
+**Also:** a picture's own buttons are no longer counted as words or written into Markdown. `.gitignore` is a real one now and keeps snapshots out; the README no longer asks for a LICENSE.
+
+**Taken out:** "Send / Save vault", "Import vault" and "Undo last import". Take and Load snapshot do all three, and older vault files still open. A copy an old import left behind moves to the shelf.
+
+**Not touched:** the vault key, every essay's text, the song, exports' own look, the floating bar, Insert, Studio.
+
+**Two cold reviews** (someone who didn't write it, running it) found 26 ways it could still lose or misname something, before anyone used it. The first 15: a late signal from another tab bringing an older save back, unsaved words wiped while the storage was full, a double delete taking the neighbour, a new essay not coming back after a crash, and more. Then 11 in the joining itself: words typed in a tab still on a2.1 wiped, crash copies told apart by the clock (now by whose saves each one holds) and deleted too early (now kept two days), a topic deleted while words for it waited in another tab, highlights not counted as his, the caret on the wrong line after an undo. All fixed, each with its own check line.
+
+**Checks:** check_a22.py is new (107 lines); check_a20.py follows the new rulings (89 lines); check_a19b.py closes the home first and runs again (22 lines). check_a19.py and check_a19a.mjs went: they needed files the repo never held.
+
+**Browser guidance looked up:** nothing on full storage, two tabs or crashes; built from measurements.
+
+**Owed, next versions:** the song file and player leave, lyrics with times stay; "clear the sheet, keep my quotes"; the phone's menus within reach and a way to close the keyboard; the Aa menu falling off the bottom on the PC; pasting from documents; the version and patch notes inside the app, the guide and the feedback spot; then the split of the single file.
+
 ## a2.1 - 7 Dec 2026
 The icon round and the home (asked: "our own icons instead of the iOS/Safari template", and an idle home for each app that animates, small, with a little button to start). Icon A, the bookends, and the label TS:VS (his picks); storyboard approved (board 4); idle is a quiet loop on the homes only.
 

@@ -568,21 +568,62 @@
 
   /* ---------- snapshots ---------- */
   .snap-actions { display: flex; gap: 8px; margin: 4px 0 14px; flex-wrap: wrap; }
-  .snap-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--hair); }
+  .snap-row { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-top: 1px solid var(--hair); }
   .snap-row .sn { flex: 1; min-width: 0; }
-  .snap-row .sn b { display: block; font: 500 13px var(--font-mono); color: #e3e6f3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .snap-row .sn small { font: 12px var(--font-sans); color: var(--dim); }
+  .snap-row .sn b { display: block; font: 500 14px/1.4 var(--font-sans); color: #e3e6f3; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .snap-row .sn small { display: flex; gap: 12px; font: 13px/1.6 var(--font-sans); color: var(--dim); }
+  .snap-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .snap-words { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .snap-row .is-empty .snap-words { color: #ffb3c4; }
+  .snap-row .sa { display: flex; gap: 8px; flex: none; }
   .snap-empty { font: italic 14px var(--font-serif); color: var(--dim); padding: 10px 0; border-top: 1px solid var(--hair); }
-  .snap-old { margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--hair-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .snap-old span { font: 12px var(--font-sans); color: var(--faint); margin-right: 4px; }
+  /* ---------- loading a file (a2.2): what would change, essay by essay, before it does ---------- */
+  .load-row { padding: 12px 0; border-top: 1px solid var(--hair); }
+  .load-head { display: flex; align-items: baseline; gap: 14px; }
+  .load-head b { flex: 1; min-width: 0; font: 500 15px/1.4 var(--font-sans); color: var(--ink-hi); overflow-wrap: anywhere; }
+  .load-count { font: 13px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--dim); white-space: nowrap; }
+  .load-row small { display: block; font: 13px/1.6 var(--font-sans); color: var(--dim); }
+  .load-row.is-new small, .load-row.is-whole small { color: var(--hl2, #43e0c8); }
+  .load-clash { margin: 10px 0 0; padding: 2px 0 2px 14px; border: 0; border-left: 2px solid color-mix(in srgb, var(--song1) 60%, transparent); }
+  .load-clash legend { padding: 0; font: 500 14px/1.5 var(--font-sans); color: var(--ink); }
+  .load-pick { display: flex; align-items: center; gap: 10px; min-height: 32px; font: 14px/1.4 var(--font-sans); color: var(--ink); cursor: pointer; }
+  .load-pick input {
+    flex: none; width: 18px; height: 18px; margin: 0; appearance: none; -webkit-appearance: none; border-radius: 50%; cursor: pointer;
+    background: #0d1022; border: 1.5px solid #59638a; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .55);
+  }
+  .load-pick input:checked { border-color: var(--hl2, #43e0c8); background: radial-gradient(circle, var(--hl2, #43e0c8) 0 38%, #0d1022 44%); }
+  .load-pick input:focus-visible, .load-actions button:focus-visible, .snap-row button:focus-visible, .save-problem button:focus-visible {
+    outline: 2px solid var(--hl2, #43e0c8); outline-offset: 2px;
+  }
+  .load-says { padding-top: 14px; border-top: 1px solid var(--hair); font: 14px/1.55 var(--font-sans); color: var(--ink); }
+  .load-loses { margin-top: 6px; font: 13px/1.55 var(--font-sans); color: #ffb3c4; }
+  .load-actions button:disabled { opacity: .4; cursor: default; }
+  .load-modal { width: min(620px, 100%); }
+  /* a save that can't be kept: one line that stays, with the way out on it */
+  .save-problem {
+    position: fixed; left: calc(300px + (100vw - 300px) / 2); top: 116px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 14px;
+    box-sizing: border-box; width: max-content; max-width: min(760px, 94vw); padding: 5px 8px 5px 14px; border-radius: 10px;
+    background: #2a0d18; border: 1px solid #a83352; color: #ffd6df; font: 14px/1.45 var(--font-sans);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .6), 0 0 14px rgba(255, 61, 102, .25);
+  }
+  .save-problem button { flex: none; }
+  .has-problem .stage-viewport { margin-top: var(--problem, 0px); }
   @media (max-width: 760px) {
     .float-bar { left: 8px !important; right: 8px; top: auto !important; bottom: calc(66px + env(safe-area-inset-bottom)); justify-content: space-between; flex-wrap: wrap; }
     .studio-row { flex-wrap: wrap; }
     .hl-names { grid-template-columns: 1fr; }
+    .save-problem { left: 50%; top: calc(66px + env(safe-area-inset-top)); width: 94vw; }
+    .save-problem button { min-height: 44px; }
+    .snap-row { flex-direction: column; gap: 10px; }
+    .snap-row .sn { width: 100%; }
+    .snap-row .sa button, .load-actions button { min-height: 44px; }
+    .load-head { flex-direction: column; gap: 2px; }
+    .load-pick { min-height: 44px; }
+    .load-actions { flex-wrap: wrap; }
   }
 
   /* ---------- a2.1: the home. You start from underneath the song: the surface lights, its light falls, the
-     transcript opens with its speaker label. On open and whenever a piece is opened or made; gone on "write:".
+     transcript opens with its speaker label. When the app is opened, never when a piece is picked or made (a2.2); gone on "write:".
      The only place in TranscriptuS that moves at rest (his ruling, 7 Dec 2026: a quiet loop, the homes only). ---------- */
   #tsHome { position: fixed; inset: 0; z-index: 400; background: var(--field); transition: opacity .4s ease; --words: 0; }
   #tsHome.is-gone { opacity: 0; pointer-events: none; }
@@ -984,20 +1025,29 @@
   <div id="snapModal" class="modal-backdrop">
     <div class="holo-modal" style="width:min(620px,100%)">
       <div class="modal-title">Snapshots</div>
-      <div class="modal-sub">A snapshot is the whole studio in one file: every essay, picture, song timing, Unsaid line and setting. Save it to any folder (iCloud, Drive), then Load it on the other device. Taking or loading one never limits what you can get out.</div>
+      <div class="modal-sub">A snapshot is the whole studio: every essay, picture, song timing, Unsaid line and setting. One is taken by itself every hour while you write, and before anything is loaded, rolled back or deleted. Take one yourself to get the file for your other device.</div>
       <div class="snap-actions">
         <button id="btnSnapTake" class="relay-switch is-latched">Take snapshot</button>
         <label class="relay-switch" style="cursor:pointer">Load snapshot&hellip;<input id="snapFileInput" type="file" accept=".json,application/json" style="display:none;" /></label>
       </div>
-      <div class="modal-sub" style="margin:0 0 6px">On this device (the last 12). Rolling back takes a snapshot of now first, so nothing is lost either way.</div>
+      <div class="modal-sub" style="margin:0 0 6px">On this device. The oldest ones go, but never the fullest copy of an essay.</div>
       <div id="snapList"></div>
-      <div class="snap-old">
-        <span>Older vault files (a1.8&ndash;a1.9):</span>
-        <button id="btnExpJson" class="holo-mini-btn">Send / Save vault</button>
-        <label class="holo-mini-btn" style="cursor:pointer;">Import vault<input id="importVaultInput" type="file" accept=".json,application/json" style="display:none;" /></label>
-        <button id="btnUndoImport" class="holo-mini-btn" style="display:none;">Undo last import</button>
-      </div>
       <div class="modal-actions"><button id="btnCloseSnap" class="relay-switch">Close</button></div>
+    </div>
+  </div>
+
+  <div id="loadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loadTitle">
+    <div class="holo-modal load-modal">
+      <div class="modal-title" id="loadTitle">Load</div>
+      <div class="modal-sub" id="loadFrom"></div>
+      <div id="loadRows"></div>
+      <div class="load-says" id="loadSays"></div>
+      <div class="load-loses" id="loadLoses" hidden></div>
+      <div class="modal-actions load-actions">
+        <button id="btnLoadCancel" class="relay-switch">Cancel</button>
+        <button id="btnLoadReplace" class="relay-switch">Replace all</button>
+        <button id="btnLoadMerge" class="relay-switch is-latched">Merge</button>
+      </div>
     </div>
   </div>
 
@@ -1097,7 +1147,7 @@ Closing</textarea></div>
   <input id="coverArtFileInput" type="file" accept="image/*" style="display:none;" />
   <div id="whisperToast" class="whisper-toast" role="status"></div>
   <script>
-    const DB = {"meta": {"project": "TranscriptuS: Verum Simulacrum", "version": "a2.1", "essayTitle": "The Push&Pull, Glitches, and the Shrouded Guardian", "author": "Nate", "handle": "@IZ.NENAD.AN", "reelUrl": "https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==", "essaySubtitle": "An introspective personal essay, combined with an audio review as a showcase of core pillars upon which the artist works and how this essay is built.", "visualizerCaption": "KAIA - 22hrs (Fan-made Visualizer); pivotal track and the inspiration for the essay", "visualizerArt": "data:image/jpeg;base64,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"}, "chapters": [{"id": "cover", "num": "0", "title": "Cover & Title", "subs": [{"id": "cover-main", "title": "Cover & Title", "isRoot": true, "isCover": true}]}, {"id": "intro", "num": "1", "title": "Introduction", "subs": [{"id": "intro-main", "title": "Introduction", "isRoot": true}]}, {"id": "felt", "num": "2", "title": "The Felt", "subs": [{"id": "felt-exposure", "title": "Exposure"}, {"id": "felt-intermission", "title": "Intermission"}, {"id": "felt-pulse", "title": "Pulse&BloodFlow"}]}, {"id": "pushpull", "num": "3", "title": "Push&Pull", "subs": [{"id": "pushpull-gamble", "title": "A Gamble"}, {"id": "pushpull-tether", "title": "Last Tether"}]}, {"id": "glitches", "num": "4", "title": "Glitches", "subs": [{"id": "glitches-trope", "title": "Cheap Trope vs. Distortion Masking"}, {"id": "glitches-visage", "title": "MultiFaced Visage"}, {"id": "glitches-trail", "title": "Unwoven Trail"}]}, {"id": "guardian", "num": "5", "title": "Shrouded Guardian", "subs": [{"id": "guardian-hei", "title": "He&I"}, {"id": "guardian-fidgets", "title": "The Clutch of Fidgets"}, {"id": "guardian-promise", "title": "Unfulfilled Promise"}, {"id": "guardian-hword", "title": "The H- Word"}]}, {"id": "sharplight", "num": "6", "title": "Sharp Light&Defined Edges", "subs": [{"id": "sharplight-main", "title": "Sharp Light&Defined Edges", "isRoot": true}]}, {"id": "unsaid", "num": "7", "title": "All Things Left Unsaid", "subs": [{"id": "unsaid-main", "title": "All Things Left Unsaid", "isRoot": true}]}, {"id": "closing", "num": "8", "title": "Closing Wordsmith", "subs": [{"id": "closing-main", "title": "Closing Wordsmith", "isRoot": true}]}], "lyrics": [{"t": "0:15", "line": "i been waitin' on you"}, {"t": "0:19", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "0:23", "line": "22 hours and i'm fading from view"}, {"t": "0:27", "line": "but i just wanna know about you"}, {"t": "0:31", "line": "just wanna know about you"}, {"t": "0:34", "line": "where ya been, boy?"}, {"t": "0:36", "line": "i was dancing on the ice, gettin' thin, boy"}, {"t": "0:40", "line": "and yeah, you got that thing, boy"}, {"t": "0:43", "line": "put your hands on me and it's the medicine, boy"}, {"t": "0:46", "line": "'cause 22 years got me feelin' like a lifetime"}, {"t": "0:50", "line": "22 years, maybe you could be the lifeline"}, {"t": "0:54", "line": "whatcha think, boy?"}, {"t": "0:56", "line": "can you handle all the baggage, or ya sink, boy?"}, {"t": "1:00", "line": "i been waitin' on you"}, {"t": "1:04", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "1:08", "line": "22 hours and i'm fading from view"}, {"t": "1:12", "line": "but i just wanna know about you"}, {"t": "1:16", "line": "just wanna know about you"}, {"t": "1:20", "line": "so don't let me fade away now"}, {"t": "1:24", "line": "just keep your eyes on me"}, {"t": "1:28", "line": "don't be another letdown"}, {"t": "1:32", "line": "oh baby, don't you see"}, {"t": "1:36", "line": "22 years got me feelin' like a lifetime"}, {"t": "1:40", "line": "22 years, maybe you could be the lifeline"}, {"t": "1:44", "line": "don't let me fade away now"}, {"t": "1:48", "line": "you don't know what i've seen"}, {"t": "1:54", "line": "what i've seen"}, {"t": "2:00", "line": "will you come for me?"}, {"t": "2:08", "line": "and you won't come for me"}, {"t": "2:16", "line": "and you won't come for me"}, {"t": "2:23", "line": "i been waitin' on you"}, {"t": "2:27", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "2:31", "line": "22 hours and i'm fading from view"}, {"t": "2:35", "line": "but i just wanna know about you"}, {"t": "2:39", "line": "just wanna know about you"}]};
+    const DB = {"meta": {"project": "TranscriptuS: Verum Simulacrum", "version": "a2.2", "essayTitle": "The Push&Pull, Glitches, and the Shrouded Guardian", "author": "Nate", "handle": "@IZ.NENAD.AN", "reelUrl": "https://www.instagram.com/reel/DgB-TvyIf9D/?lqvp=MWF0cXRsNGN5emoxaQ==", "essaySubtitle": "An introspective personal essay, combined with an audio review as a showcase of core pillars upon which the artist works and how this essay is built.", "visualizerCaption": "KAIA - 22hrs (Fan-made Visualizer); pivotal track and the inspiration for the essay", "visualizerArt": "data:image/jpeg;base64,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"}, "chapters": [{"id": "cover", "num": "0", "title": "Cover & Title", "subs": [{"id": "cover-main", "title": "Cover & Title", "isRoot": true, "isCover": true}]}, {"id": "intro", "num": "1", "title": "Introduction", "subs": [{"id": "intro-main", "title": "Introduction", "isRoot": true}]}, {"id": "felt", "num": "2", "title": "The Felt", "subs": [{"id": "felt-exposure", "title": "Exposure"}, {"id": "felt-intermission", "title": "Intermission"}, {"id": "felt-pulse", "title": "Pulse&BloodFlow"}]}, {"id": "pushpull", "num": "3", "title": "Push&Pull", "subs": [{"id": "pushpull-gamble", "title": "A Gamble"}, {"id": "pushpull-tether", "title": "Last Tether"}]}, {"id": "glitches", "num": "4", "title": "Glitches", "subs": [{"id": "glitches-trope", "title": "Cheap Trope vs. Distortion Masking"}, {"id": "glitches-visage", "title": "MultiFaced Visage"}, {"id": "glitches-trail", "title": "Unwoven Trail"}]}, {"id": "guardian", "num": "5", "title": "Shrouded Guardian", "subs": [{"id": "guardian-hei", "title": "He&I"}, {"id": "guardian-fidgets", "title": "The Clutch of Fidgets"}, {"id": "guardian-promise", "title": "Unfulfilled Promise"}, {"id": "guardian-hword", "title": "The H- Word"}]}, {"id": "sharplight", "num": "6", "title": "Sharp Light&Defined Edges", "subs": [{"id": "sharplight-main", "title": "Sharp Light&Defined Edges", "isRoot": true}]}, {"id": "unsaid", "num": "7", "title": "All Things Left Unsaid", "subs": [{"id": "unsaid-main", "title": "All Things Left Unsaid", "isRoot": true}]}, {"id": "closing", "num": "8", "title": "Closing Wordsmith", "subs": [{"id": "closing-main", "title": "Closing Wordsmith", "isRoot": true}]}], "lyrics": [{"t": "0:15", "line": "i been waitin' on you"}, {"t": "0:19", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "0:23", "line": "22 hours and i'm fading from view"}, {"t": "0:27", "line": "but i just wanna know about you"}, {"t": "0:31", "line": "just wanna know about you"}, {"t": "0:34", "line": "where ya been, boy?"}, {"t": "0:36", "line": "i was dancing on the ice, gettin' thin, boy"}, {"t": "0:40", "line": "and yeah, you got that thing, boy"}, {"t": "0:43", "line": "put your hands on me and it's the medicine, boy"}, {"t": "0:46", "line": "'cause 22 years got me feelin' like a lifetime"}, {"t": "0:50", "line": "22 years, maybe you could be the lifeline"}, {"t": "0:54", "line": "whatcha think, boy?"}, {"t": "0:56", "line": "can you handle all the baggage, or ya sink, boy?"}, {"t": "1:00", "line": "i been waitin' on you"}, {"t": "1:04", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "1:08", "line": "22 hours and i'm fading from view"}, {"t": "1:12", "line": "but i just wanna know about you"}, {"t": "1:16", "line": "just wanna know about you"}, {"t": "1:20", "line": "so don't let me fade away now"}, {"t": "1:24", "line": "just keep your eyes on me"}, {"t": "1:28", "line": "don't be another letdown"}, {"t": "1:32", "line": "oh baby, don't you see"}, {"t": "1:36", "line": "22 years got me feelin' like a lifetime"}, {"t": "1:40", "line": "22 years, maybe you could be the lifeline"}, {"t": "1:44", "line": "don't let me fade away now"}, {"t": "1:48", "line": "you don't know what i've seen"}, {"t": "1:54", "line": "what i've seen"}, {"t": "2:00", "line": "will you come for me?"}, {"t": "2:08", "line": "and you won't come for me"}, {"t": "2:16", "line": "and you won't come for me"}, {"t": "2:23", "line": "i been waitin' on you"}, {"t": "2:27", "line": "stuck in rain showers, i been prayin' for june"}, {"t": "2:31", "line": "22 hours and i'm fading from view"}, {"t": "2:35", "line": "but i just wanna know about you"}, {"t": "2:39", "line": "just wanna know about you"}]};
 
     const STORAGE_KEY = "nate_writing_studio_vault_v1";
     const SKINS_STORAGE_KEY = "nate_writing_studio_skins_v1";
@@ -1177,7 +1227,7 @@ Closing</textarea></div>
       Object.keys(registeredSkins).forEach((k) => {
         if (!DEFAULT_SKINS[k]) customOnly[k] = registeredSkins[k];
       });
-      localStorage.setItem(SKINS_STORAGE_KEY, JSON.stringify(customOnly));
+      try { localStorage.setItem(SKINS_STORAGE_KEY, JSON.stringify(customOnly)); } catch (e) { whisper("No room left to keep this skin"); }
       renderSkinSelector();
       applySkin(skinDef.id);
     }
@@ -1331,6 +1381,10 @@ Closing</textarea></div>
           const parsed = JSON.parse(raw);
           if (parsed && parsed.docs && Object.keys(parsed.docs).length) {
             vault = { ...vault, ...parsed };
+            KEEP.raw = raw;
+            KEEP.opened = lightOf(vault.docs);
+            remember(vault, KEEP.opened);
+            KEEP.openedSeen = Object.assign({}, vault.seen);
             if (!registeredSkins[vault.activeSkin]) vault.activeSkin = "rgb-triple-holo";
             if (!Array.isArray(vault.captionPresets) || !vault.captionPresets.length) {
               vault.captionPresets = [...DEFAULT_CAPTION_PRESETS];
@@ -1359,41 +1413,46 @@ Closing</textarea></div>
         try { keepUnreadableVault(localStorage.getItem(STORAGE_KEY)); } catch (e2) {}
       }
     }
-    /* a1.9b: if the saved vault can't be read, its raw text is copied to a side key first,
-       so the fresh start that follows can never overwrite the only copy */
-    function keepUnreadableVault(raw) {
-      if (!raw) return;
-      const key = STORAGE_KEY + "_unreadable_" + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
-      try { localStorage.setItem(key, raw); } catch (e) {}
-      setTimeout(() => whisper("The saved vault couldn't be read. It was kept aside as " + key), 800);
-    }
-
-    /* a1.9b: a save that fails says so and stays on screen until a save works again.
-       Before, a full browser store swallowed every save in silence. */
+    /* every change is saved as it happens. Since a2.2 a save first joins in what another tab wrote, says plainly when
+       nothing can be kept, and leaves a crash copy and an hourly snapshot behind (section "keeping the writing") */
     function saveVault() {
+      if (KEEP.hold) return false;
+      clearTimeout(KEEP.typedT);
+      KEEP.typedT = 0;
+      const news = catchUp();
+      const t0 = performance.now();
+      const next = stamped(vault);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(vault));
-        showSaveProblem(false);
-        return true;
+        const text = JSON.stringify(next);
+        localStorage.setItem(STORAGE_KEY, text);
+        KEEP.size = text.length;
+        vault = next;
+        KEEP.raw = text;
+        remember(next, lightOf(next.docs));
+        if (KEEP.failing) showSaveProblem(null);
+        KEEP.failing = false;
       } catch (e) {
-        showSaveProblem(true);
-        return false;
+        KEEP.failing = true;
+        showSaveProblem(storageBlocked() ? "blocked" : "full");
       }
+      KEEP.cost = performance.now() - t0;
+      if (news) show(news);
+      keepLive();
+      hourlySnapshot();
+      return !KEEP.failing;
     }
-    function showSaveProblem(on) {
-      let el = document.getElementById("saveProblem");
-      if (!on) { if (el) el.remove(); return; }
-      if (el) return;
-      el = document.createElement("div");
-      el.id = "saveProblem";
-      el.setAttribute("role", "alert");
-      el.style.cssText = "position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;max-width:min(640px,92vw);" +
-        "padding:10px 16px;border-radius:8px;background:#2a0d18;border:1px solid #ff3d66;color:#ffd6df;" +
-        "font:13px/1.45 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 14px rgba(255,61,102,.35)";
-      el.textContent = "Not saved: this browser's storage is full. Your text is still on screen. " +
-        "Export the vault now (Export / Vault), then remove a large picture.";
-      document.body.appendChild(el);
+    /* typing in a heavy studio (big pictures): writing all of it at every letter would drag, so it waits for a short rest,
+       one second at most. Leaving the page saves at once, and the crash copy runs beside it */
+    function saveTyped() {
+      if (KEEP.cost < 12) {
+        saveVault();
+        return;
+      }
+      keepLive();
+      if (KEEP.typedT) return;
+      KEEP.typedT = setTimeout(saveVault, 600);
     }
+    function flushTyped() { if (KEEP.typedT) saveVault(); }
 
     function getActiveDoc() {
       return vault.docs[vault.activeDocId] || vault.docs["essay-22hrs"] || Object.values(vault.docs)[0];
@@ -1424,6 +1483,7 @@ Closing</textarea></div>
     function extractPlainText(html) {
       const spaced = String(html || "").replace(/<(br|\/div|\/p|\/li|\/h[1-6]|\/blockquote|\/figcaption)\b[^>]*>/gi, " $&");
       const d = inertParser.parseFromString("<body>" + spaced + "</body>", "text/html");
+      d.querySelectorAll(".holo-media-controls").forEach((el) => el.remove());      // a picture's buttons are not words (a2.2)
       return (d.body.textContent || "").replace(/\s+/g, " ").trim();
     }
 
@@ -1488,7 +1548,6 @@ Closing</textarea></div>
           setViewMode("single");
           document.getElementById("switchPieceModal").classList.remove("is-open");
           whisper("Opened: " + d.title);
-          if (window.TSHome) window.TSHome.show();   // a2.1: a piece opens through its home
         };
         const row = document.createElement("div");
         row.className = "piece-row";
@@ -1504,12 +1563,15 @@ Closing</textarea></div>
     }
 
     /* a1.8: delete a piece (one always stays) */
-    function deletePiece(d) {
+    async function deletePiece(d) {
+      if (KEEP.busy) return;
       if (Object.keys(vault.docs).length < 2) {
         whisper("Keep at least one piece");
         return;
       }
-      if (!window.confirm(`Delete "${d.title}" and everything in it? This can't be undone.`)) return;
+      if (!window.confirm(`Delete "${d.title}" and everything in it? A snapshot of now is kept on the shelf first.`)) return;
+      if (!(await keptBefore("before deleting " + d.title))) return;
+      if (!vault.docs[d.id] || Object.keys(vault.docs).length < 2) return;
       delete vault.docs[d.id];
       if (vault.activeDocId === d.id || !vault.docs[vault.activeDocId]) {
         vault.activeDocId = Object.keys(vault.docs)[0];
@@ -1705,29 +1767,44 @@ Closing</textarea></div>
       whisper("Topic added: " + t);
     }
 
-    function deleteSub(ch, sub) {
+    /* a snapshot first, one delete at a time: a second press while it is being taken does nothing */
+    async function keptBefore(note) {
+      KEEP.busy = true;
+      const kept = await keepNowFirst(note);
+      KEEP.busy = false;
+      show(catchUp());
+      return kept;
+    }
+    async function deleteSub(ch, sub) {
+      if (KEEP.busy) return;
       const words = sectionWords([sub.id]);
       const lastOne = ch.subs.length === 1;
       const msg = `Delete "${sub.title}"${words ? ` and its ${words} words` : ""}?` +
-        (lastOne ? ` It is the last page of "${ch.title}", so the topic goes too.` : "") + " This can't be undone.";
-      if (!window.confirm(msg)) return;
+        (lastOne ? ` It is the last page of "${ch.title}", so the topic goes too.` : "") + " A snapshot of now is kept on the shelf first.";
+      const docId = getActiveDoc().id;
+      if (!window.confirm(msg) || !(await keptBefore("before deleting " + sub.title))) return;
       const doc = getActiveDoc();
-      ch.subs.splice(ch.subs.indexOf(sub), 1);
+      ch = doc.chapters.find((c) => c.subs.some((s) => s.id === sub.id));      // found again: the map may have moved meanwhile
+      if (doc.id !== docId || !ch) return;
+      ch.subs.splice(ch.subs.findIndex((s) => s.id === sub.id), 1);
       dropSections([sub.id]);
       if (!ch.subs.length) doc.chapters.splice(doc.chapters.indexOf(ch), 1);
       mapChanged();
       whisper("Deleted: " + sub.title);
     }
 
-    function deleteChapter(ci) {
+    async function deleteChapter(ci) {
+      if (KEEP.busy) return;
       const doc = getActiveDoc();
       const ch = doc.chapters[ci];
       const ids = ch.subs.map((s) => s.id);
       const words = sectionWords(ids);
       const msg = `Delete the topic "${ch.title}"` + (ch.subs.length > 1 ? ` with its ${ch.subs.length} pages` : "") +
-        (words ? ` and ${words} words` : "") + "? This can't be undone.";
-      if (!window.confirm(msg)) return;
-      doc.chapters.splice(ci, 1);
+        (words ? ` and ${words} words` : "") + "? A snapshot of now is kept on the shelf first.";
+      if (!window.confirm(msg) || !(await keptBefore("before deleting " + ch.title))) return;
+      const at = getActiveDoc().chapters.findIndex((c) => c.id === ch.id);      // found again: the map may have moved meanwhile
+      if (getActiveDoc().id !== doc.id || at < 0) return;
+      getActiveDoc().chapters.splice(at, 1);
       dropSections(ids);
       mapChanged();
       whisper("Deleted: " + ch.title);
@@ -2368,7 +2445,7 @@ Closing</textarea></div>
       const surface = document.getElementById("writingSurface");
       if (vault.activeSectionId === "cover-main") return;   // a1.7: the hidden surface never writes into the cover
       doc.sections[vault.activeSectionId] = surface.innerHTML;
-      saveVault();
+      saveTyped();
       updateWordStats();
       updateEchoAnalysis();
       renderChapterTree();
@@ -2495,6 +2572,7 @@ Closing</textarea></div>
     function htmlToPlainMarkdown(html) {
       const tmp = document.createElement("div");
       tmp.innerHTML = html || "";
+      tmp.querySelectorAll(".holo-media-controls").forEach((el) => el.remove());      // a picture's buttons are not text (a2.2)
       tmp.querySelectorAll("blockquote").forEach((bq) => {
         bq.textContent = "\n> " + bq.textContent.trim() + "\n";
       });
@@ -3168,30 +3246,10 @@ ${a20ExportCss()}
 </html>`;
     }
 
-    /* a1.8: the vault travels as one file - the share sheet where there is one (iPhone), a download otherwise */
-    async function sendVault() {
-      const name = "studio-vault-" + new Date().toISOString().slice(0, 10) + ".json";
-      const text = JSON.stringify(vault, null, 2);
-      try {
-        const file = new File([text], name, { type: "application/json" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: "TranscriptuS vault" });
-          whisper("Vault sent");
-          return;
-        }
-      } catch (e) {
-        if (e && e.name === "AbortError") return;
-      }
-      downloadBlob(name, text, "application/json");
-      whisper("Vault saved - open it on the other device with Import Vault");
-    }
-
     function exportActiveDoc(kind) {
       const doc = getActiveDoc();
       const safeName = (doc.title || "").replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "") || "TranscriptuS";
-      if (kind === "json") {
-        sendVault();
-      } else if (kind === "md") {
+      if (kind === "md") {
         let md = `# ${doc.title}\n**Authored by:** ${doc.author || "Nate"} (${doc.handle || "@IZ.NENAD.AN"})\n\n> ${doc.subtitle || DB.meta.essaySubtitle || ""}\n\n` +
           (docLink(doc) ? `[${docLinkLabel(doc)}](${docLink(doc)})\n\n` : "") + `---\n\n`;
         doc.chapters.forEach((ch) => {
@@ -3227,19 +3285,8 @@ ${a20ExportCss()}
     function initStudio() {
       /* a1.9b: ask the browser to keep this site's storage (no eviction when unused) */
       try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-      /* a1.9b: two tabs of the studio no longer overwrite each other: when another tab saves,
-         this one takes that vault and shows it, instead of writing its old copy over it */
-      window.addEventListener("storage", (e) => {
-        if (e.key !== STORAGE_KEY || !e.newValue) return;
-        try {
-          const fresh = JSON.parse(e.newValue);
-          if (!fresh || !fresh.docs) return;
-          vault = { ...vault, ...fresh };
-          renderChapterTree();
-          renderActiveChamber();
-          whisper("Updated from another tab");
-        } catch (err) {}
-      });
+      followOtherTabs();
+      askBeforeLosing();
       loadCustomSkins();
       loadVault();
       applyA18Fixes();
@@ -3382,48 +3429,6 @@ ${a20ExportCss()}
         document.getElementById("btnEditMap").classList.toggle("is-on", window.__editMap);
         document.getElementById("btnEditMap").textContent = window.__editMap ? "Done" : "Edit";
         renderChapterTree();
-      };
-
-      /* a1.8: import a vault from the other device; the one it replaces is kept for Undo */
-      const IMPORT_KEEP = STORAGE_KEY + "_before_import";
-      const btnUndoImport = document.getElementById("btnUndoImport");
-      btnUndoImport.style.display = localStorage.getItem(IMPORT_KEEP) ? "flex" : "none";
-      document.getElementById("importVaultInput").onchange = async (e) => {
-        const f = e.target.files && e.target.files[0];
-        e.target.value = "";
-        if (!f) return;
-        try {
-          const data = JSON.parse(await f.text());
-          if (!data || !data.docs || !Object.keys(data.docs).length) throw new Error("not a vault");
-          /* a1.9b: every essay must have its map and its pages, or the studio would open blank */
-          const broken = Object.values(data.docs).some((d) => !d || !Array.isArray(d.chapters) || typeof d.sections !== "object" || !d.sections ||
-            d.chapters.some((c) => !c || !Array.isArray(c.subs)));
-          if (broken) { whisper("That vault file is damaged (an essay is missing its pages). Nothing was changed."); return; }
-          const n = Object.keys(data.docs).length;
-          if (!window.confirm(`Replace this device's vault with the imported one (${n} piece${n > 1 ? "s" : ""})? The current one is kept, so Undo Last Import can bring it back.`)) return;
-          try {
-            localStorage.setItem(IMPORT_KEEP, JSON.stringify(vault));
-          } catch (keepErr) {
-            if (!window.confirm("There's no room left to keep a copy of this device's vault, so Undo Last Import won't be possible. Export this vault first if you want to keep it. Import anyway?")) return;
-            localStorage.removeItem(IMPORT_KEEP);
-          }
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          } catch (fullErr) {
-            whisper("The imported vault is too big for this browser's storage. Nothing was changed.");
-            return;
-          }
-          location.reload();
-        } catch (err) {
-          whisper("That file isn't a studio vault");
-        }
-      };
-      btnUndoImport.onclick = () => {
-        const prev = localStorage.getItem(IMPORT_KEEP);
-        if (!prev || !window.confirm("Bring back the vault from before the last import? Anything written since that import will be gone.")) return;
-        localStorage.setItem(STORAGE_KEY, prev);
-        localStorage.removeItem(IMPORT_KEEP);
-        location.reload();
       };
 
       /* a1.7: bulleted and numbered lists; press again (or Enter on an empty item) to leave the list */
@@ -4020,7 +4025,6 @@ ${a20ExportCss()}
         document.getElementById("newDocTitle").value = "";
         document.getElementById("newDocSub").value = "";
         whisper("Created: " + title);
-        if (window.TSHome) window.TSHome.show();   // a2.1: a new piece opens through its home
       };
 
       const skinModal = document.getElementById("skinModal");
@@ -4066,7 +4070,6 @@ ${a20ExportCss()}
       document.getElementById("btnExpPdf").onclick = () => { exportActiveDoc("pdf"); exportModal.classList.remove("is-open"); };
       document.getElementById("btnExpHtml").onclick = () => { exportActiveDoc("html"); exportModal.classList.remove("is-open"); };
       document.getElementById("btnExpMd").onclick = () => { exportActiveDoc("md"); exportModal.classList.remove("is-open"); };
-      document.getElementById("btnExpJson").onclick = () => { exportActiveDoc("json"); exportModal.classList.remove("is-open"); };
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
@@ -4139,6 +4142,10 @@ ${a20ExportCss()}
       SNAP_STORE: "shelf",
       SNAP_KEEP: 12,
       LAST_SNAP_KEY: "transcriptus_last_snapshot",
+      HOURLY_KEY: "transcriptus_last_hourly",
+      HOUR: 3600000,
+      LIVE_REST: 1000,         /* the crash copy: this long after the last letter, in milliseconds */
+      LIVE_DAYS: 2, LIVE_LONGEST: 4000,      /* and at least this often while he writes on */
       defaults: { song1: "#ff4fa3", song2: "#43e0c8" }
     };
 
@@ -4493,21 +4500,28 @@ ${a20ExportCss()}
       if (!HIST.bySection[id]) HIST.bySection[id] = { stack: [], idx: -1 };
       return HIST.bySection[id];
     }
+    const CARET_LINES = "div, p, li, blockquote, h1, h2, h3, h4, h5, h6, pre, td, th, dt, dd, figcaption, section, article";
     function caretIndexIn(surface) {
       const sel = window.getSelection();
       if (!sel || !sel.rangeCount || !surface.contains(sel.anchorNode)) return null;
+      let at = sel.anchorNode;
+      if (at.nodeType === 1 && at.childNodes[sel.anchorOffset] && at.childNodes[sel.anchorOffset].nodeType === 1) at = at.childNodes[sel.anchorOffset];
+      let line = (at.nodeType === 1 ? at : at.parentElement).closest(CARET_LINES);
+      if (!line || !surface.contains(line) || line === surface) line = null;
       const r = document.createRange();
-      r.selectNodeContents(surface);
-      r.setEnd(sel.anchorNode, sel.anchorOffset);
-      return r.toString().length;
+      r.selectNodeContents(line || surface);
+      if ((line || surface).contains(sel.anchorNode)) r.setEnd(sel.anchorNode, sel.anchorOffset);
+      else r.collapse(true);
+      return { line: line ? [...surface.querySelectorAll(CARET_LINES)].indexOf(line) : -1, letters: r.toString().length };
     }
     function historyRecordNow(forId) {
       clearTimeout(HIST.timer);
       HIST.timer = 0;
       const surface = surfaceEl();
+      const owner = forId || HIST.pendingId;
+      HIST.pendingId = null;                    /* always let go: left behind, it put one chapter's text into another (a2.2) */
       if (!surface || HIST.applying || vault.viewMode === "full" || vault.activeSectionId === "cover-main" && !forId) return;
-      const h = histFor(forId || HIST.pendingId);
-      HIST.pendingId = null;
+      const h = histFor(owner);
       const html = surface.innerHTML;
       if (h.idx >= 0 && h.stack[h.idx].html === html) return;
       h.stack = h.stack.slice(0, h.idx + 1);
@@ -4535,18 +4549,30 @@ ${a20ExportCss()}
       ensureFigureControls();
       handleEditorInput();
       HIST.applying = false;
-      const caret = h.stack[to].caret;
       surface.focus();
+      putCaret(h.stack[to].caret);
+      captureEditorRange();
+    }
+    /* the caret back to its place: which line it was on, and how many letters in (counting letters over the whole page can't
+       tell the end of one line from the start of the next, a2.2) */
+    function putCaret(caret) {
+      const surface = surfaceEl();
       if (caret !== null && caret !== undefined) {
-        const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT);
-        let left = caret, node, placed = false;
+        const line = caret.line < 0 ? surface : surface.querySelectorAll(CARET_LINES)[caret.line] || surface;
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        let left = caret.letters, node, placed = false;
         while ((node = walker.nextNode())) {
           if (left <= node.length) { window.getSelection().collapse(node, left); placed = true; break; }
           left -= node.length;
         }
-        if (!placed) { const r = document.createRange(); r.selectNodeContents(surface); r.collapse(false); window.getSelection().removeAllRanges(); window.getSelection().addRange(r); }
+        if (!placed) {
+          const r = document.createRange();
+          r.selectNodeContents(line);
+          r.collapse(line !== surface && !line.textContent);      /* an empty line: at its start */
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(r);
+        }
       }
-      captureEditorRange();
     }
 
     /* ---------- Insert: breaks, pauses, pull lines, drop cap ---------- */
@@ -4635,57 +4661,130 @@ ${a20ExportCss()}
       });
     }
 
-    /* ---------- Snapshots ---------- */
+    /* =====================================================================
+       a2.2 - keeping the writing. The core is Sapphire's vault, his ruling (23 Dec 2026): it snaps the whole studio by
+       itself, you can take one yourself, and a load shows what would change before it does.
+
+       Contents
+       1. the shelf: whole-studio snapshots kept in this browser (IndexedDB, much bigger than the studio's own room)
+       2. taking one: by hand, every hour while he writes, and before anything risky
+       3. the shelf on screen
+       4. opening a file: read, checked and cleaned, so nothing inside it can run
+       5. what would change: essay by essay, chapter by chapter
+       6. the load window: Merge (the default) or Replace all
+       7. roll back
+       8. two tabs
+       9. the crash copy: the open essay, written to disk at once
+       10. a studio that can't be read, storage that is full or blocked
+       ===================================================================== */
+
+    /* ---------- 1. the shelf ---------- */
+    /* two stores: "shelf" holds what a row shows, "texts" the studios themselves. A studio can be 4 MB, and the list never
+       has to read them (a2.2; entries from before are moved over once, when the store opens) */
     function snapDb() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error("no IndexedDB"));
-        const req = indexedDB.open(A20.SNAP_DB, 1);
-        req.onupgradeneeded = () => req.result.createObjectStore(A20.SNAP_STORE, { keyPath: "id" });
-        req.onsuccess = () => resolve(req.result);
+        const req = indexedDB.open(A20.SNAP_DB, 2);
+        req.onupgradeneeded = (e) => {
+          const db = req.result;
+          if (e.oldVersion < 1) db.createObjectStore(A20.SNAP_STORE, { keyPath: "id" });
+          const texts = db.createObjectStore("texts");
+          if (e.oldVersion < 1) return;
+          req.transaction.objectStore(A20.SNAP_STORE).openCursor().onsuccess = (ev) => {
+            const cur = ev.target.result;
+            if (!cur) return;
+            const { text, ...row } = cur.value;
+            texts.put(text, row.id);
+            cur.update(row);
+            cur.continue();
+          };
+        };
+        req.onsuccess = () => {
+          req.result.onversionchange = () => req.result.close();
+          resolve(req.result);
+        };
         req.onerror = () => reject(req.error);
       });
     }
     async function snapTx(mode, fn) {
       const db = await snapDb();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(A20.SNAP_STORE, mode);
-        const store = tx.objectStore(A20.SNAP_STORE);
+        const tx = db.transaction([A20.SNAP_STORE, "texts"], mode);
         let out;
-        Promise.resolve(fn(store)).then((v) => { out = v; });
-        tx.oncomplete = () => { db.close(); resolve(out); };
-        tx.onerror = () => { db.close(); reject(tx.error); };
-        tx.onabort = () => { db.close(); reject(tx.error); };
+        const end = (done, v) => { db.close(); done(v); };
+        Promise.resolve(fn(tx.objectStore(A20.SNAP_STORE), tx.objectStore("texts"))).then((v) => { out = v; });
+        tx.oncomplete = () => end(resolve, out);
+        tx.onerror = () => end(reject, tx.error);
+        tx.onabort = () => end(reject, tx.error);
       });
     }
     function reqP(req) { return new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); }); }
+    const shelfText = (id) => snapTx("readonly", (rows, texts) => reqP(texts.get(id)));
+    /* the rows, newest first; one from before a2.2 is read once, to learn its essays and words */
     async function shelfList() {
       try {
-        const all = await snapTx("readonly", (s) => reqP(s.getAll()));
-        return (all || []).sort((a, b) => b.id - a.id);
+        const all = (await snapTx("readonly", (rows) => reqP(rows.getAll()))) || [];
+        for (const e of all.filter((x) => !x.list)) {
+          e.list = [];
+          try { e.list = essayList(parseSnapshotText(await shelfText(e.id)).vault); } catch (err) { /* shown without its words */ }
+          await snapTx("readwrite", (rows) => { rows.put(e); });
+        }
+        return all.sort((a, b) => b.id - a.id);
       } catch (e) { return null; }
     }
+    /* puts one on the shelf and proves it is there before anything else counts on it */
     async function shelfPut(entry) {
-      await snapTx("readwrite", (s) => { s.put(entry); });
+      const { text, ...row } = entry;
+      const rows = await snapTx("readonly", (r) => reqP(r.getAllKeys()));
+      while (rows.includes(row.id)) row.id += 1;          // two in the same millisecond
+      entry.id = row.id;
+      await snapTx("readwrite", (r, texts) => { r.put(row); texts.put(text, row.id); });
       const all = await shelfList();
-      if (all && all.length > A20.SNAP_KEEP) {
-        const extra = all.slice(A20.SNAP_KEEP);
-        await snapTx("readwrite", (s) => { extra.forEach((e) => s.delete(e.id)); });
-      }
+      if (!all || !all.some((e) => e.id === row.id)) throw new Error("not on the shelf");
+      const extra = shelfExtra(all);
+      if (extra.length) await snapTx("readwrite", (r, texts) => { extra.forEach((e) => { r.delete(e.id); texts.delete(e.id); }); });
     }
+
+    function essayWords(d) {
+      return Object.values(d.sections || {}).reduce((n, html) => n + countWordsFromHtml(html), 0);
+    }
+    function essayList(v) {
+      return Object.values(v.docs || {}).map((d) => ({ id: d.id, title: d.title || "Untitled", words: essayWords(d) }));
+    }
+
+    /* what may leave the shelf: past the newest 12 taken by hand and the newest 12 automatic ones, but never the fullest
+       copy of an essay (22hrs was emptied by newer, emptier studios, 6 Dec), and never one that couldn't be read */
+    function shelfExtra(all) {
+      const kept = new Set();
+      ["hand", "auto"].forEach((kind) => {
+        all.filter((e) => !e.unread && (e.auto ? "auto" : "hand") === kind).slice(0, A20.SNAP_KEEP).forEach((e) => kept.add(e));
+      });
+      const fullest = new Map();
+      all.forEach((e) => {
+        if (e.unread) { kept.add(e); return; }
+        (e.list || []).forEach((d) => {
+          const top = fullest.get(d.id);
+          if (d.words && (!top || d.words > top.words)) fullest.set(d.id, { words: d.words, e });
+        });
+      });
+      fullest.forEach((top) => kept.add(top.e));
+      return all.filter((e) => !kept.has(e));
+    }
+
+    /* ---------- 2. taking one ---------- */
     function pad2(n) { return String(n).padStart(2, "0"); }
     function snapName(d) {
       return `TranscriptuS_${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}`;
     }
-    function vaultWords(v) {
-      return Object.values(v.docs || {}).reduce((acc, d) =>
-        acc + Object.values(d.sections || {}).reduce((a, html) => a + countWordsFromHtml(html), 0), 0);
-    }
     function readSkins() {
       try { return JSON.parse(localStorage.getItem(SKINS_STORAGE_KEY) || "null"); } catch (e) { return null; }
     }
-    function makeSnapshot(note) {
+    /* the writing alone, to tell whether two studios hold the same */
+    function writingOf(v) { return JSON.stringify(v.docs || {}); }
+
+    function makeSnapshot(note, auto) {
       const now = new Date();
-      const payload = {
+      const text = JSON.stringify({
         kind: "TranscriptuS snapshot",
         format: 1,
         app: "TranscriptuS: Verum Simulacrum",
@@ -4694,15 +4793,17 @@ ${a20ExportCss()}
         note: note || "",
         vault: vault,
         skins: readSkins()
-      };
-      const text = JSON.stringify(payload);
+      });
+      const list = essayList(vault);
       return {
         id: now.getTime(),
         name: snapName(now),
         at: now.toISOString(),
         note: note || "",
-        essays: Object.keys(vault.docs || {}).length,
-        words: vaultWords(vault),
+        auto: Boolean(auto),
+        essays: list.length,
+        words: list.reduce((n, d) => n + d.words, 0),
+        list,
         bytes: text.length,
         text
       };
@@ -4720,8 +4821,9 @@ ${a20ExportCss()}
     }
     async function saveSnapshotFile(entry) {
       const name = entry.name + ".json";
+      const text = entry.text !== undefined ? entry.text : await shelfText(entry.id);
       try {
-        const file = new File([entry.text], name, { type: "application/json" });
+        const file = new File([text], name, { type: "application/json" });
         if (window.matchMedia("(max-width: 760px)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: entry.name });
           return "shared";
@@ -4729,26 +4831,87 @@ ${a20ExportCss()}
       } catch (e) {
         if (e && e.name === "AbortError") return "cancelled";
       }
-      downloadBlob(name, entry.text, "application/json");
+      downloadBlob(name, text, "application/json");
       return "saved";
     }
-    async function takeSnapshot(opts) {
-      const o = opts || {};
-      const entry = makeSnapshot(o.note);
+
+    /* by hand: on the shelf and as a file */
+    async function takeSnapshot() {
+      const entry = makeSnapshot("");
       let shelved = true;
       try { await shelfPut(entry); } catch (e) { shelved = false; }
-      entry.shelved = shelved;
-      if (shelved || o.file !== false) { try { localStorage.setItem(A20.LAST_SNAP_KEY, entry.at); } catch (e) {} }
-      updateSnapStatus();
-      if (o.file !== false) {
-        const how = await saveSnapshotFile(entry);
-        entry.fileSaved = how === "saved" || how === "shared";
-        if (how === "cancelled") whisper(shelved ? "Kept on this device's shelf (file not saved)" : "Snapshot not saved");
-        else whisper(entry.name + (shelved ? " saved, and kept on the shelf" : " saved (the shelf isn't available in this browser)"));
+      if (shelved) stampSnapshot(entry.at);
+      const how = await saveSnapshotFile(entry);
+      if (how === "cancelled") whisper(shelved ? "Kept on this device's shelf (file not saved)" : "Snapshot not saved");
+      else {
+        stampSnapshot(entry.at);
+        whisper(entry.name + (shelved ? " saved, and kept on the shelf" : " saved (the shelf isn't available in this browser)"));
       }
       renderShelf();
       return entry;
     }
+
+    /* by itself, labelled with why. True when the studio as it is now is on the shelf */
+    async function autoSnapshot(note) {
+      try {
+        const all = await shelfList();
+        if (!all) return false;
+        const last = all.find((e) => !e.unread);
+        if (last && last.writing === writingKey()) return true;      // the newest one already holds exactly this
+        const entry = makeSnapshot(note, true);
+        entry.writing = writingKey();
+        await shelfPut(entry);
+        stampSnapshot(entry.at);
+        return true;
+      } catch (e) { return false; }
+    }
+    /* a short mark of the writing: same mark, same writing */
+    function writingKey() {
+      const text = writingOf(vault);
+      let h = 5381;
+      for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+      return text.length + "." + h;
+    }
+    /* every hour while he writes: asked after each save, taken when the last one is an hour old */
+    let hourlyBusy = false;
+    /* a time ahead of now comes from a clock that was wrong: it counts as none */
+    const withinHour = (at) => at <= Date.now() && Date.now() - at < A20.HOUR;
+    async function hourlySnapshot() {
+      if (hourlyBusy) return;
+      let last = KEEP.hourlyAt;
+      try {
+        const noted = Number(localStorage.getItem(A20.HOURLY_KEY)) || 0;
+        if (noted <= Date.now()) last = Math.max(last, noted);
+      } catch (e) { /* only this tab's own memory */ }
+      if (withinHour(last) || !essayList(vault).some((d) => d.words)) return;
+      hourlyBusy = true;
+      try {
+        const newest = ((await shelfList()) || []).find((e) => e.note === HOURLY_NOTE);
+        const at = newest ? Date.parse(newest.at) : 0;
+        if (withinHour(at)) KEEP.hourlyAt = at;
+        else {
+          KEEP.hourlyAt = Date.now();                       // tried: a full or missing shelf is asked again in an hour, not at every letter
+          await autoSnapshot(HOURLY_NOTE);
+        }
+        localStorage.setItem(A20.HOURLY_KEY, String(KEEP.hourlyAt));
+      } catch (e) { /* no room to note it: this tab remembers */ }
+      hourlyBusy = false;
+    }
+    const HOURLY_NOTE = "by itself, every hour";
+    function stampSnapshot(at) {
+      try { localStorage.setItem(A20.LAST_SNAP_KEY, at); } catch (e) { /* only the footer's words */ }
+      updateSnapStatus();
+    }
+    /* before anything risky: a copy of now on the shelf, or as a file, or nothing happens */
+    async function keepNowFirst(note) {
+      if (await autoSnapshot(note)) return true;
+      if (!window.confirm("This browser can't keep a copy on the shelf. Save this device's studio as a file first? (OK saves the file, then continues; Cancel changes nothing.)")) return false;
+      const how = await saveSnapshotFile(makeSnapshot(note, true));
+      if (how === "cancelled") whisper("Nothing was changed");
+      return how !== "cancelled";
+    }
+
+    /* ---------- 3. the shelf on screen ---------- */
     function updateSnapStatus() {
       const btn = document.getElementById("btnSnapStatus");
       if (!btn) return;
@@ -4756,95 +4919,775 @@ ${a20ExportCss()}
       try { at = localStorage.getItem(A20.LAST_SNAP_KEY); } catch (e) {}
       btn.textContent = at ? "Last snapshot " + fmtWhen(at) : "No snapshot yet";
     }
+    function part(tag, cls, text, parent) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text !== undefined) el.textContent = text;
+      if (parent) parent.appendChild(el);
+      return el;
+    }
+    const nWords = (n) => n.toLocaleString("en-GB") + (n === 1 ? " word" : " words");
+
     async function renderShelf() {
       const box = document.getElementById("snapList");
       if (!box) return;
       const list = await shelfList();
       box.innerHTML = "";
       if (list === null) {
-        box.innerHTML = '<div class="snap-empty">This browser can\'t keep a shelf (private mode?). Take snapshot still saves the file.</div>';
+        part("div", "snap-empty", "This browser can't keep a shelf (private mode?). Take snapshot still saves the file.", box);
         return;
       }
       if (!list.length) {
-        box.innerHTML = '<div class="snap-empty">No snapshots on this device yet.</div>';
+        part("div", "snap-empty", "No snapshots on this device yet. One is taken by itself while you write.", box);
         return;
       }
-      list.forEach((e) => {
-        const row = document.createElement("div");
-        row.className = "snap-row";
-        const sn = document.createElement("div");
-        sn.className = "sn";
-        const b = document.createElement("b");
-        b.textContent = e.name;
-        const sm = document.createElement("small");
-        sm.textContent = `${fmtWhen(e.at)} · ${e.essays} essay${e.essays === 1 ? "" : "s"} · ${e.words.toLocaleString("en-GB")} words · ${fmtBytes(e.bytes)}` + (e.note ? " · " + e.note : "");
-        sn.append(b, sm);
-        const save = document.createElement("button");
-        save.className = "holo-mini-btn"; save.textContent = "Save file";
-        save.onclick = () => saveSnapshotFile(e);
-        const back = document.createElement("button");
-        back.className = "holo-mini-btn"; back.textContent = "Roll back";
-        back.onclick = () => rollBack(e);
-        row.append(sn, save, back);
-        box.appendChild(row);
-      });
+      list.forEach((e) => shelfRow(e, box));
     }
+    function shelfRow(e, box) {
+      const row = part("div", "snap-row", undefined, box);
+      const sn = part("div", "sn", undefined, row);
+      part("b", "", fmtWhen(e.at) + " · " + (e.note || "taken by you"), sn);
+      if (e.unread) part("small", "", "a studio this browser couldn't read, kept as it was · " + fmtBytes(e.bytes), sn);
+      else {
+        (e.list || []).forEach((d) => {
+          const line = part("small", d.words ? "" : "is-empty", "", sn);
+          part("span", "snap-title", d.title, line);
+          part("span", "snap-words", d.words ? nWords(d.words) : "empty", line);
+        });
+      }
+      const acts = part("div", "sa", undefined, row);
+      const save = part("button", "holo-mini-btn", "Save file", acts);
+      save.onclick = () => saveSnapshotFile(e);
+      if (e.unread) return;
+      const back = part("button", "holo-mini-btn", "Roll back", acts);
+      back.onclick = () => rollBack(e);
+    }
+
+    /* ---------- 4. opening a file ---------- */
+    const OK_TAGS = new Set(("a abbr b blockquote br button code del div em figcaption figure font h1 h2 h3 h4 h5 h6 hr i img ins li mark ol p " +
+      "pre s small span strike strong sub sup u ul table caption colgroup col thead tbody tfoot tr td th dl dt dd").split(" "));
+    const OK_ATTRS = new Set("class style title alt src href target rel contenteditable type color face size start dir lang colspan rowspan".split(" "));
+    const OK_STYLES = new Set(("color background-color font-family font-size font-style font-weight text-align text-decoration " +
+      "text-decoration-line letter-spacing line-height").split(" "));
+    /* a chapter from a file: the words, their edits and their pictures stay; anything that could run or call out goes */
+    function cleanHtml(html) {
+      if (!html) return "";
+      const body = inertParser.parseFromString("<body>" + html + "</body>", "text/html").body;
+      body.querySelectorAll("script, style, iframe, object, embed, link, meta, base, form, input, textarea, svg, math, template, noscript").forEach((el) => el.remove());
+      [...body.querySelectorAll("*")].forEach((el) => {
+        if (!OK_TAGS.has(el.localName)) {
+          const plain = document.createElement(/^(section|article|header|footer|main|aside|nav|address|details|summary|center)$/.test(el.localName) ? "div" : "span");
+          plain.append(...el.childNodes);
+          el.replaceWith(plain);
+          return;
+        }
+        [...el.attributes].forEach((a) => {
+          if (!OK_ATTRS.has(a.name) && !a.name.startsWith("data-")) el.removeAttribute(a.name);
+        });
+        if (el.localName === "img" && !okPicture(el.getAttribute("src"))) {
+          el.replaceWith("[a picture that can't be shown]");
+          return;
+        }
+        if (el.hasAttribute("href") && !/^(https?:|mailto:|#)/i.test(el.getAttribute("href").trim())) el.removeAttribute("href");
+        if (el.hasAttribute("style")) {
+          const safe = [...el.style].filter((p) => OK_STYLES.has(p) && !/url\(|expression/i.test(el.style.getPropertyValue(p)));
+          const text = safe.map((p) => p + ": " + el.style.getPropertyValue(p)).join("; ");
+          if (text) el.setAttribute("style", text);
+          else el.removeAttribute("style");
+        }
+      });
+      return body.innerHTML;
+    }
+    const goodId = (id) => typeof id === "string" && /^[\w-]{1,120}$/.test(id);
+    const okPicture = (src) => /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=\s]*$|^https?:\/\/[^\s"'<>]+$/i.test(src || "");
+
     function parseSnapshotText(text) {
       const data = JSON.parse(text);
-      const v = data && data.kind === "TranscriptuS snapshot" ? data.vault : data;      // a snapshot, or an a1.8/a1.9 vault file
+      const snap = Boolean(data && data.kind === "TranscriptuS snapshot");
+      const v = snap ? data.vault : data;      // a snapshot, or an a1.8/a1.9 vault file
       if (!v || !v.docs || !Object.keys(v.docs).length) throw new Error("not a snapshot");
-      const broken = Object.values(v.docs).some((d) => !d || !Array.isArray(d.chapters) || !d.sections || typeof d.sections !== "object" ||
-        d.chapters.some((c) => !c || !Array.isArray(c.subs)));
+      const broken = Object.entries(v.docs).some(([id, d]) => !d || !goodId(id) || !Array.isArray(d.chapters) || !d.chapters.length ||
+        !d.sections || typeof d.sections !== "object" ||
+        d.chapters.some((c) => !c || !goodId(c.id) || !Array.isArray(c.subs) || !c.subs.length || c.subs.some((s) => !s || !goodId(s.id))));
       if (broken) throw new Error("damaged");
-      return { vault: v, skins: data && data.kind === "TranscriptuS snapshot" ? data.skins : null, takenAt: data && data.takenAt };
+      return { vault: v, skins: snap ? data.skins : null, takenAt: data && data.takenAt };
     }
-    function applySnapshotVault(parsed) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed.vault));
-      } catch (e) {
-        whisper("That snapshot is too big for this browser's storage. Nothing was changed.");
-        return false;
+    function cleanSong(song) {
+      const own = song && typeof song === "object" ? song : {};
+      const lines = (Array.isArray(own.lyrics) ? own.lyrics : []).filter((l) => l && typeof l.line === "string");
+      return Object.assign({}, own, {
+        title: String(own.title || ""),
+        len: Number(own.len) || 0,
+        lyrics: lines.map((l) => Object.assign({}, l, { t: /^\d+:\d{2}$/.test(l.t || "") ? l.t : "" }))
+      });
+    }
+    /* a file from outside, made safe to show */
+    function cleanStudio(parsed) {
+      Object.entries(parsed.vault.docs).forEach(([id, d]) => {
+        d.id = id;
+        Object.keys(d.sections).forEach((s) => { d.sections[s] = cleanHtml(String(d.sections[s] || "")); });
+        d.chapters.forEach((c) => { c.num = String(c.num || "").replace(/[^\w.]/g, ""); });
+        if (d.coverArt && !okPicture(d.coverArt)) delete d.coverArt;
+        if (d.reelUrl && !/^https?:\/\//i.test(d.reelUrl)) d.reelUrl = "";
+        const pads = d.scratchpads && typeof d.scratchpads === "object" ? Object.entries(d.scratchpads) : [];
+        d.scratchpads = Object.fromEntries(pads.filter(([k, t]) => goodId(k) && typeof t === "string"));
+        ["title", "subtitle", "author", "handle", "reelLabel"].forEach((k) => { if (d[k] !== undefined) d[k] = String(d[k]); });
+        d.song = cleanSong(d.song);
+      });
+      const v = parsed.vault;
+      if (v.a20 && (typeof v.a20 !== "object" || Array.isArray(v.a20))) delete v.a20;
+      if (v.captionPresets && !(Array.isArray(v.captionPresets) && v.captionPresets.every((t) => typeof t === "string"))) delete v.captionPresets;
+      const skins = {};
+      Object.entries(parsed.skins || {}).forEach(([id, s]) => {
+        if (!goodId(id) || !s || !s.tokens) return;
+        const tokens = Object.fromEntries(Object.entries(s.tokens).filter(([k, c]) => /^--[\w-]+$/.test(k) && /^#[0-9a-f]{3,8}$/i.test(c)));
+        skins[id] = { id, name: String(s.name || id), tokens };
+      });
+      parsed.skins = skins;
+      return parsed;
+    }
+
+    /* ---------- 5. what would change ---------- */
+    const picturesOf = (html) => {
+      if (!/<img\b/i.test(html || "")) return [];
+      return [...inertParser.parseFromString("<body>" + html + "</body>", "text/html").querySelectorAll("img")].map((i) => i.getAttribute("src"));
+    };
+    const isBare = (html) => !countWordsFromHtml(html) && !/<(img|table)\b/i.test(html || "");
+    const padLines = (t) => String(t || "").split("\n").filter((l) => l.trim());
+    const linesNotIn = (from, inside) => padLines(from).filter((l) => !padLines(inside).includes(l));
+    const isBareEssay = (d) => Object.values(d.sections || {}).every(isBare) && !Object.values(d.scratchpads || {}).some((t) => padLines(t).length);
+    const samePictures = (a, b) => picturesOf(a).join("\n") === picturesOf(b).join("\n");
+    const sameText = (a, b) => a === b || (extractPlainText(a) === extractPlainText(b) && samePictures(a, b));
+    /* b grew out of a: all of a's words are still in it, and every one of a's pictures */
+    const grewFrom = (a, b) => {
+      const there = picturesOf(b);
+      return extractPlainText(b).includes(extractPlainText(a)) && picturesOf(a).every((p) => there.includes(p));
+    };
+    /* highlights, lit words, looks and letters: the same words can wear different ones on the two sides */
+    const editsIn = (html) => ((html || "").match(/<(mark|b|i|s|u|strong|em|blockquote|hr)\b|class="(lit|look|breath|centred|dropcap|pull)/gi) || []).length;
+    /* what else an essay carries: where only one side has it, it comes in; where both have one and they differ, his own stays
+       and the window says so */
+    const EXTRAS = [
+      ["title", (d) => d.title],
+      ["cover text", (d) => d.subtitle],
+      ["cover art", (d) => d.coverArt],
+      ["link", (d) => d.reelUrl],
+      ["lyrics and their times", (d) => (((d.song || {}).lyrics || []).length ? JSON.stringify(d.song.lyrics) : "")]
+    ];
+    function chapterNames(d) {
+      return new Map(d.chapters.flatMap((c) => c.subs).map((s) => [s.id, s.title]));
+    }
+    /* the 22hrs essay every new browser starts with, never touched */
+    function isStarter(d) {
+      if (d.id !== ESSAY_22 || !isBareEssay(d) || d.coverArt) return false;
+      const first = buildInitialEssayDoc();
+      const same = (get) => JSON.stringify(get(d) || null) === JSON.stringify(get(first) || null);
+      return ["title", "subtitle", "reelUrl", "author", "handle", "chapters"].every((k) => same((x) => x[k])) && same((x) => docSong(x).lyrics);
+    }
+    /* one essay that both sides have: what the file fills or adds, and which chapters both sides wrote differently */
+    function planEssay(here, file) {
+      const row = { id: file.id, title: here.title, here: essayWords(here), file: essayWords(file), fills: [], clashes: [] };
+      const mine = chapterNames(here), names = new Map([...chapterNames(file), ...mine]);
+      Object.keys(file.sections).forEach((id) => {
+        const a = cleanHtml(here.sections[id]), b = file.sections[id] || "";
+        if (isBare(b) || a === b) return;
+        const c = { id, title: names.get(id) || "a chapter", here: countWordsFromHtml(a), file: countWordsFromHtml(b) };
+        if (isBare(a)) row.fills.push(c);
+        else if (sameText(a, b)) row.clashes.push(Object.assign(c, { look: true, pick: editsIn(b) > editsIn(a) ? "file" : "here" }));
+        else row.clashes.push(Object.assign(c, { pick: grewFrom(a, b) && editsIn(b) >= editsIn(a) ? "file" : grewFrom(b, a) && editsIn(a) >= editsIn(b) ? "here" : "both" }));
+      });
+      const filled = new Set(row.fills.map((c) => c.id));
+      row.adds = [...chapterNames(file)].filter(([id]) => !mine.has(id) && !filled.has(id)).map(([, title]) => title);
+      row.pads = Object.entries(file.scratchpads || {}).reduce((n, [id, t]) => n + linesNotIn(t, (here.scratchpads || {})[id]).length, 0);
+      row.gets = EXTRAS.filter(([, get]) => get(file) && !get(here)).map(([name]) => name);
+      row.own = EXTRAS.filter(([, get]) => get(file) && get(here) && get(file) !== get(here)).map(([name]) => name);
+      const news = row.fills.length + row.clashes.length + row.adds.length + row.pads + row.gets.length;
+      if (news) row.state = isBareEssay(here) && !isBareEssay(file) ? "whole" : "merge";
+      else row.state = isBareEssay(file) && !isBareEssay(here) ? "bare" : "same";
+      return row;
+    }
+    function planLoad(parsed) {
+      const rows = Object.values(parsed.vault.docs).map((file) => {
+        const here = vault.docs[file.id];
+        if (here) return planEssay(here, file);
+        return { id: file.id, title: file.title, here: 0, file: essayWords(file), state: "new", fills: [], clashes: [] };
+      });
+      Object.values(vault.docs).filter((d) => !parsed.vault.docs[d.id] && !isStarter(d)).forEach((d) => {
+        rows.push({ id: d.id, title: d.title, here: essayWords(d), file: 0, state: "only here", fills: [], clashes: [] });
+      });
+      return rows;
+    }
+    /* what Replace all or Roll back would take away, in words */
+    function lossesOf(parsed) {
+      return Object.values(vault.docs).filter((d) => !isStarter(d)).flatMap((here) => {
+        const file = parsed.vault.docs[here.id];
+        const parked = Object.values(here.scratchpads || {}).reduce((n, t) => n + padLines(t).length, 0);
+        if (!file) return [`all of "${here.title}" (${nWords(essayWords(here))}${parked ? `, ${parked} Unsaid` : ""})`];
+        const names = chapterNames(here), theirs = chapterNames(file), gone = [];
+        Object.keys(here.sections).forEach((id) => {
+          if (!isBare(here.sections[id]) && !grewFrom(here.sections[id], file.sections[id] || "")) gone.push(names.get(id) || "a chapter");
+          else if (names.has(id) && !theirs.has(id)) gone.push(names.get(id));
+          else if (editsIn(here.sections[id]) > editsIn(file.sections[id])) gone.push(`highlights and looks in ${names.get(id) || "a chapter"}`);
+        });
+        const lines = Object.entries(here.scratchpads || {}).reduce((n, [id, t]) => n + linesNotIn(t, (file.scratchpads || {})[id]).length, 0);
+        if (lines) gone.push(lines === 1 ? "1 Unsaid line" : lines + " Unsaid lines");
+        EXTRAS.forEach(([name, get]) => { if (get(here) && get(here) !== get(file)) gone.push("its " + name); });
+        return gone.length ? [`in "${here.title}": ${gone.join(", ")}`] : [];
+      });
+    }
+
+    /* Merge: his filled chapters are never overwritten without his say, empty ones are filled, nothing is removed */
+    function mergeStudio(parsed, rows) {
+      const next = Object.assign({}, vault, { docs: Object.assign({}, vault.docs) });
+      const freshDevice = Object.values(vault.docs).every(isStarter);
+      rows.forEach((r) => {
+        const file = parsed.vault.docs[r.id];
+        if (r.state === "new") next.docs[r.id] = file;
+        else if (r.state === "whole" || r.state === "merge") next.docs[r.id] = mergeEssay(vault.docs[r.id], file, r);
+      });
+      if (freshDevice) {
+        ["activeDocId", "activeSectionId", "activeSkin", "bodyFont", "showVisualAnchor", "captionPresets", "a20"].forEach((k) => {
+          if (parsed.vault[k] !== undefined) next[k] = parsed.vault[k];
+        });
       }
-      if (parsed.skins) { try { localStorage.setItem(SKINS_STORAGE_KEY, JSON.stringify(parsed.skins)); } catch (e) {} }
-      return true;
+      return next;
     }
-    /* before anything is replaced: a copy of now on the shelf, or as a file, or nothing happens */
-    async function keepNowFirst(note) {
-      const pre = await takeSnapshot({ note, file: false });
-      if (pre.shelved) return true;
-      if (!window.confirm("This browser can't keep a copy on the shelf. Save this device's studio as a file first? (OK saves the file, then continues; Cancel changes nothing.)")) return false;
-      const how = await saveSnapshotFile(pre);
-      if (how === "cancelled") { whisper("Nothing was changed"); return false; }
-      try { localStorage.setItem(A20.LAST_SNAP_KEY, pre.at); } catch (e) {}
-      return true;
+    function mergeEssay(here, file, r) {
+      const d = fillEmpties(JSON.parse(JSON.stringify(here)), file);
+      r.fills.forEach((c) => { d.sections[c.id] = file.sections[c.id]; });
+      r.clashes.forEach((c) => {
+        if (c.pick === "file") d.sections[c.id] = file.sections[c.id];
+        if (c.pick === "both") d.sections[c.id] = here.sections[c.id] + SEAM + file.sections[c.id];
+      });
+      addChapters(d, file);
+      return d;
     }
-    async function rollBack(entry) {
-      let parsed;
-      try { parsed = parseSnapshotText(entry.text); } catch (e) { whisper("That snapshot can't be read"); return; }
-      if (!window.confirm(`Roll back to ${entry.name} (${fmtWhen(entry.at)})? A snapshot of now is kept on the shelf first.`)) return;
-      if (!(await keepNowFirst("before roll back"))) return;
-      if (applySnapshotVault(parsed)) location.reload();
+    const SEAM = '<hr class="brk brk-seam">';
+    /* chapters only the other one has come in after his own */
+    function addChapters(d, from, wanted = () => true) {
+      const have = new Set(chapterNames(d).keys());
+      from.chapters.forEach((c) => {
+        const subs = c.subs.filter((s) => !have.has(s.id) && wanted(s.id)).map((s) => Object.assign({}, s));
+        if (!subs.length) return;
+        const own = d.chapters.find((x) => x.id === c.id);
+        if (own) own.subs.push(...subs);
+        else d.chapters.push(Object.assign({}, c, { subs, num: String(d.chapters.length) }));
+        subs.forEach((s) => { if (d.sections[s.id] === undefined) d.sections[s.id] = from.sections[s.id] || ""; });
+      });
     }
+    /* what an essay carries beside its chapters: the empty places are filled, his own stay; Unsaid lines from both are kept */
+    function fillEmpties(d, from) {
+      ["subtitle", "reelUrl", "reelLabel", "coverArt", "author", "handle"].forEach((k) => { if (!d[k] && from[k]) d[k] = from[k]; });
+      const song = d.song || {}, theirs = from.song || {};
+      if (!(song.lyrics || []).length && (theirs.lyrics || []).length) d.song = theirs;
+      const pads = Object.assign({}, d.scratchpads);
+      Object.entries(from.scratchpads || {}).forEach(([id, text]) => { pads[id] = joinPads(pads[id], text); });
+      d.scratchpads = pads;
+      return d;
+    }
+    function joinPads(mine, more) {
+      const add = linesNotIn(more, mine);
+      if (!add.length) return mine || "";
+      return (mine ? String(mine).replace(/\n*$/, "\n") : "") + add.join("\n");
+    }
+
+    /* ---------- 6. the load window ---------- */
+    const ROW_SAYS = {
+      new: "new, comes in",
+      whole: "empty here, comes in from the file",
+      bare: "empty in the file, yours stays",
+      same: "the same on both sides",
+      "only here": "not in the file, stays"
+    };
+    let pendingLoad = null;
     async function loadSnapshotFile(file) {
       let parsed;
-      try { parsed = parseSnapshotText(await file.text()); }
+      try { parsed = cleanStudio(parseSnapshotText(await file.text())); }
       catch (e) {
         whisper(e && e.message === "damaged" ? "That file is damaged (an essay is missing its pages). Nothing was changed." : "That file isn't a TranscriptuS snapshot or vault");
         return;
       }
-      const n = Object.keys(parsed.vault.docs).length;
-      const when = parsed.takenAt ? " taken " + fmtWhen(parsed.takenAt) : "";
-      if (!window.confirm(`Load ${file.name} (${n} essay${n === 1 ? "" : "s"}${when})? This device's studio is kept on the shelf first, so you can roll back.`)) return;
-      if (!(await keepNowFirst("before loading " + file.name))) return;
+      pendingLoad = { name: file.name, parsed, rows: planLoad(parsed) };
+      renderLoad();
+      document.getElementById("snapModal").classList.remove("is-open");
+      document.getElementById("loadModal").classList.add("is-open");
+      document.getElementById("btnLoadMerge").focus({ preventScroll: true });
+    }
+    function closeLoad() {
+      pendingLoad = null;
+      document.getElementById("loadModal").classList.remove("is-open");
+    }
+    function renderLoad() {
+      const { name, parsed, rows } = pendingLoad;
+      const box = document.getElementById("loadRows");
+      box.innerHTML = "";
+      document.getElementById("loadFrom").textContent = name + (parsed.takenAt ? ", taken " + fmtWhen(parsed.takenAt) : "");
+      rows.forEach((r) => loadRow(r, box));
+      const nothing = rows.every((r) => ["same", "bare", "only here"].includes(r.state));
+      const losses = lossesOf(parsed);
+      document.getElementById("loadSays").textContent = nothing
+        ? "Everything in this file is already here. There is nothing to merge."
+        : "Merge brings in what's new and fills what's empty. Nothing you wrote is removed.";
+      document.getElementById("btnLoadMerge").disabled = nothing;
+      const lose = document.getElementById("loadLoses");
+      lose.hidden = !losses.length;
+      lose.textContent = losses.length ? "Replace all would remove " + losses.join("; ") + "." : "";
+    }
+    function loadRow(r, box) {
+      const row = part("div", "load-row is-" + r.state.replace(" ", "-"), undefined, box);
+      const head = part("div", "load-head", undefined, row);
+      part("b", "", r.title, head);
+      part("span", "load-count", `here ${r.here.toLocaleString("en-GB")} · file ${r.file.toLocaleString("en-GB")} words`, head);
+      if (r.state !== "merge") part("small", "", ROW_SAYS[r.state], row);
+      if (r.state === "merge" && r.fills.length) part("small", "", "filled from the file: " + r.fills.map((c) => c.title).join(", "), row);
+      const news = [...(r.adds || []).map((t) => `"${t}"`), ...(r.gets || []), ...(r.pads ? [r.pads === 1 ? "1 Unsaid line" : r.pads + " Unsaid lines"] : [])];
+      if (news.length) part("small", "", "comes in: " + news.join(", "), row);
+      if ((r.own || []).length) part("small", "", "differs, yours stays: " + r.own.join(", "), row);
+      r.clashes.forEach((c) => clashRow(c, row));
+    }
+    /* both sides wrote in this chapter: he picks, and the pick starts on the one that loses nothing */
+    function clashRow(c, row) {
+      const g = part("fieldset", "load-clash", undefined, row);
+      part("legend", "", c.title + (c.look ? ": the same words, styled differently" : ": written on both sides"), g);
+      const picks = c.look
+        ? [["here", "keep this one's highlights and looks"], ["file", "take the file's"]]
+        : [["here", `keep this one (${nWords(c.here)})`], ["file", `take the file's (${nWords(c.file)})`], ["both", "keep both, the file's under yours"]];
+      picks.forEach(([v, text]) => {
+        const lab = part("label", "load-pick", undefined, g);
+        const inp = part("input", "", undefined, lab);
+        inp.type = "radio";
+        inp.name = "pick-" + c.id;
+        inp.checked = c.pick === v;
+        inp.onchange = () => { c.pick = v; };
+        part("span", "", text, lab);
+      });
+    }
+    async function finishLoad(replace) {
+      if (!pendingLoad || KEEP.busy) return;
+      const { name, parsed } = pendingLoad;
+      if (replace) {
+        const losses = lossesOf(parsed);
+        if (losses.length && !window.confirm("Replace all removes " + losses.join("; ") + " from this device.\n\nA snapshot of now is kept on the shelf first. Replace?")) return;
+      }
+      KEEP.busy = true;
+      const kept = await keepNowFirst("before loading " + name);
+      KEEP.busy = false;
+      if (!kept || !pendingLoad) return;
+      show(catchUp());
+      /* something was written here while the window was open: he sees the new picture before anything happens */
+      const now = planLoad(parsed), plain = (rows) => JSON.stringify(rows, (k, v) => (k === "pick" ? undefined : v));
+      if (plain(now) !== plain(pendingLoad.rows)) {
+        pendingLoad.rows = now;
+        renderLoad();
+        whisper("Something was written here meanwhile. Look once more, then press again.");
+        return;
+      }
+      const next = replace ? parsed.vault : mergeStudio(parsed, pendingLoad.rows);
+      if (!writeStudio(next, "That snapshot is too big for this browser's storage. Nothing was changed.")) return;
+      const skins = Object.assign({}, parsed.skins, readSkins() || {});
+      try { if (Object.keys(skins).length) localStorage.setItem(SKINS_STORAGE_KEY, JSON.stringify(skins)); } catch (e) { /* the look only */ }
+      reopenSaying(replace ? "Replaced with " + name : "Merged: " + name);
+    }
+    /* the whole studio written in one go, stamped as the newest */
+    function writeStudio(v, tooBig) {
       try {
-        const loaded = makeSnapshot("loaded from file");
-        loaded.id += 1;
-        loaded.name = file.name.replace(/\.json$/i, "");
-        loaded.text = JSON.stringify({ kind: "TranscriptuS snapshot", format: 1, takenAt: parsed.takenAt || new Date().toISOString(), vault: parsed.vault, skins: parsed.skins });
-        loaded.essays = n; loaded.words = vaultWords(parsed.vault); loaded.bytes = loaded.text.length;
-        await shelfPut(loaded);
-      } catch (e) {}
-      if (applySnapshotVault(parsed)) location.reload();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped(v)));
+        return true;
+      } catch (e) {
+        whisper(tooBig);
+        return false;
+      }
+    }
+    /* the page starts over on the new studio, straight to the writing: the home is for opening the app */
+    function reopenSaying(words) {
+      KEEP.leaving = true;
+      try { sessionStorage.setItem("ts_straight", words); } catch (e) { /* then it opens through the home */ }
+      location.reload();
+    }
+
+    /* ---------- 7. roll back ---------- */
+    async function rollBack(entry) {
+      if (KEEP.busy) return;
+      let parsed;
+      try { parsed = cleanStudio(parseSnapshotText(await shelfText(entry.id))); } catch (e) { whisper("That snapshot can't be read"); return; }
+      const losses = lossesOf(parsed);
+      const loses = losses.length ? "\n\nIt would remove " + losses.join("; ") + "." : "";
+      if (!window.confirm(`Roll back to ${fmtWhen(entry.at)} (${nWords(essayList(parsed.vault).reduce((n, d) => n + d.words, 0))})?${loses}\n\nA snapshot of now is kept on the shelf first.`)) return;
+      KEEP.busy = true;
+      const kept = await keepNowFirst("before roll back");
+      KEEP.busy = false;
+      if (!kept) return;
+      if (writeStudio(parsed.vault, "There's no room for that one in this browser. Nothing was changed.")) reopenSaying("Rolled back to " + fmtWhen(entry.at));
+    }
+
+    /* ---------- 8. two tabs ---------- */
+    /* Two studios are joined, never swapped: chapter by chapter, against the state both of them knew. Written on one side
+       only: that side's. On both: both texts. Every save says whose saves it has seen (seen: tab, count), so a late or old
+       one is recognised and can't take newer writing away (cold review, a2.2) */
+    const KEEP = {
+      raw: null, count: 0, bases: [], opened: new Map(), openedSeen: {}, size: 0, hourlyAt: 0,
+      hold: false, failing: false, leaving: false, busy: false,
+      liveT: 0, liveSince: 0, liveIds: new Set(), cost: 0, typedT: 0
+    };
+    const TAB = Math.random().toString(36).slice(2, 10);
+
+    /* the stamps a save carries: when, which one, and whose saves it holds (the last dozen tabs). A try that failed counts
+       too, so what is on disk can always be told from what isn't */
+    function stamped(v) {
+      KEEP.count += 1;
+      const seen = Object.assign({}, vault.seen, { [TAB]: KEEP.count });
+      const tabs = Object.keys(seen).filter((t) => t !== TAB).slice(-11);
+      return Object.assign({}, v, {
+        savedAt: Date.now(),
+        rev: TAB + "." + KEEP.count,
+        seen: Object.fromEntries([...tabs, TAB].map((t) => [t, seen[t]]))
+      });
+    }
+    /* a light picture of the studio to compare against: the texts are shared, not copied */
+    const restOf = (d) => JSON.stringify(Object.assign({}, d, { sections: 0, scratchpads: 0, coverArt: 0 }));
+    function lightOf(docs) {
+      return new Map(Object.values(docs).map((d) => [d.id, {
+        sections: Object.assign({}, d.sections), pads: Object.assign({}, d.scratchpads), art: d.coverArt, rest: restOf(d)
+      }]));
+    }
+    /* every state this tab saved or took in, with whose saves it holds */
+    function remember(v, light) {
+      KEEP.bases.push({ seen: v.seen || {}, rev: v.rev, light });
+      const most = KEEP.size > 300000 ? 3 : 40;       // a heavy studio is remembered fewer times: each one holds its texts
+      while (KEEP.bases.length > most) KEEP.bases.splice(1, 1);       // the first one, from opening, stays
+    }
+    /* the newest state both sides know: every save in it is also in theirs */
+    function bothKnew(seen) {
+      const base = KEEP.bases.findLast((b) => holds(seen, b.seen));
+      return base ? base.light : new Map();            // none: everything that differs is kept from both sides
+    }
+    /* seen holds every save that other lists (a list of a full dozen has let older tabs go) */
+    function holds(seen, other) {
+      const full = Object.keys(seen).length >= 12;
+      return Object.entries(other).every(([tab, n]) => (tab in seen ? seen[tab] >= n : full));
+    }
+    const NOTHING = { sections: {}, pads: {}, art: undefined, rest: "" };
+    function essayChanged(d, was) {
+      return restOf(d) !== was.rest || d.coverArt !== was.art ||
+        [...new Set([...Object.keys(d.sections), ...Object.keys(was.sections)])].some((id) => d.sections[id] !== was.sections[id]) ||
+        Object.keys(d.scratchpads || {}).some((id) => d.scratchpads[id] !== was.pads[id]);
+    }
+    /* one value written on two sides: the side that changed it; both changed it: together() decides */
+    function joinValue(mine, theirs, was, together) {
+      if (mine === theirs || mine === was) return theirs;
+      if (theirs === was) return mine;
+      return together(mine, theirs);
+    }
+    /* both texts, in an order both tabs would pick. Compared part by part (a seam starts a new part): a part that grew out of
+       the other side's takes its place, a part both have stays once, so joining again never piles up */
+    function joinTexts(a, b) {
+      if (!a || !b) return a || b;
+      const inside = (x, y) => grewFrom(x, y) && editsIn(y) >= editsIn(x);
+      if (inside(a, b)) return b;
+      if (inside(b, a)) return a;
+      const [first, second] = [a, b].sort((x, y) => y.length - x.length || (x < y ? -1 : 1)).map((t) => t.split(SEAM));
+      const left = new Set(second.filter((p) => !isBare(p)));
+      const parts = first.map((p) => {
+        const grown = isBare(p) ? null : [...left].find((q) => inside(p, q));
+        if (grown) left.delete(grown);
+        return grown || p;
+      });
+      return [...parts, ...[...left].filter((q) => !parts.some((p) => inside(q, p)))].join(SEAM);
+    }
+    /* old: the other side is a tab still on a version before a2.2. It writes what is on its own screen, whatever was written
+       here since, so where its text differs both are kept */
+    function joinEssay(mine, theirs, was, old) {
+      const d = joinRest(mine, theirs, was.rest ? JSON.parse(was.rest) : {});
+      d.coverArt = joinValue(mine.coverArt, theirs.coverArt, was.art, (a) => a);
+      if (!d.coverArt) delete d.coverArt;
+      d.sections = {};
+      new Set([...Object.keys(theirs.sections), ...Object.keys(mine.sections)]).forEach((id) => {
+        const m = mine.sections[id], t = theirs.sections[id], w = was.sections[id];
+        const text = old && t !== w ? joinTexts(m, t) : joinValue(m, t, w, joinTexts);
+        if (text !== undefined) d.sections[id] = text;
+      });
+      d.scratchpads = {};
+      const a = mine.scratchpads || {}, b = theirs.scratchpads || {};
+      new Set([...Object.keys(b), ...Object.keys(a)]).forEach((id) => {
+        const text = joinValue(a[id], b[id], was.pads[id], joinPads);
+        if (text !== undefined) d.scratchpads[id] = text;
+      });
+      /* writing always has its chapter: one deleted on the other side while words were still coming in here comes back */
+      const written = (id) => !isBare(d.sections[id]) || padLines(d.scratchpads[id]).length > 0;
+      if ([...Object.keys(d.sections), ...Object.keys(d.scratchpads)].some((id) => written(id) && !chapterNames(d).has(id))) {
+        d.chapters = JSON.parse(JSON.stringify(d.chapters));
+        addChapters(d, mine, written);
+        addChapters(d, theirs, written);
+      }
+      return d;
+    }
+    /* title, cover line, link, song and the map, each by itself */
+    function joinRest(mine, theirs, was) {
+      const d = {}, text = (v) => (v === undefined ? "" : JSON.stringify(v));
+      new Set([...Object.keys(theirs), ...Object.keys(mine)]).forEach((k) => {
+        if (["sections", "scratchpads", "coverArt"].includes(k)) return;
+        const m = text(mine[k]), t = text(theirs[k]), w = text(was[k]);
+        const v = m === w ? theirs[k] : t === w || m === t ? mine[k] : k === "chapters" ? joinMaps(mine, theirs, was) : k === "song" ? joinSongs(mine[k], theirs[k], was[k]) : mine[k];
+        if (v !== undefined) d[k] = v;
+      });
+      return d;
+    }
+    function joinSongs(mine, theirs, was) {
+      const m = mine || {}, t = theirs || {}, w = was || {}, d = Object.assign({}, t, m);
+      Object.keys(d).forEach((k) => {
+        if (JSON.stringify(m[k]) === JSON.stringify(w[k]) && k in t) d[k] = t[k];
+      });
+      if (!(d.lyrics || []).length && ((m.lyrics || []).length || (t.lyrics || []).length)) d.lyrics = (m.lyrics || []).length ? m.lyrics : t.lyrics;
+      return d;
+    }
+    /* the map changed on both sides: his order, their new names, their new topics; what either one deleted goes if it is empty */
+    function joinMaps(mine, theirs, was) {
+      const all = (chapters) => new Map((chapters || []).flatMap((c) => [["c" + c.id, c.title], ...c.subs.map((s) => ["s" + s.id, s.title])]));
+      const t = all(theirs.chapters), w = all(was.chapters), chapters = JSON.parse(JSON.stringify(mine.chapters));
+      const bare = (id) => isBare((mine.sections || {})[id]) && isBare((theirs.sections || {})[id]);
+      const name = (x, key) => { if (t.has(key) && x.title === w.get(key)) x.title = t.get(key); };
+      chapters.forEach((c) => {
+        name(c, "c" + c.id);
+        c.subs = c.subs.filter((s) => !(w.has("s" + s.id) && !t.has("s" + s.id) && bare(s.id)));
+        c.subs.forEach((s) => name(s, "s" + s.id));
+      });
+      const d = { chapters: chapters.filter((c) => c.subs.length), sections: {} }, m = all(mine.chapters);
+      addChapters(d, theirs, (id) => m.has("s" + id) || !w.has("s" + id) || !bare(id));
+      return d.chapters;
+    }
+    /* mine and theirs joined; gone: an essay deleted on one side and not touched on the other goes */
+    function joinStudios(mine, theirs, was, old) {
+      const out = {};
+      new Set([...Object.keys(theirs), ...Object.keys(mine)]).forEach((id) => {
+        const m = mine[id], t = theirs[id], w = was.get(id);
+        if (m && t) out[id] = joinEssay(m, t, w || NOTHING, old);
+        else if (!w || essayChanged(m || t, w)) out[id] = m || t;
+      });
+      return Object.keys(out).length ? out : mine;
+    }
+    /* takes in what the browser's store holds, if this tab hasn't seen it yet. Gives back what changed here */
+    function catchUp() {
+      if (KEEP.hold) return null;
+      let raw = null;
+      try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+      if (!raw || raw === KEEP.raw) return null;       // compared whole: a tab from before a2.2 writes under somebody else's stamp
+      let fresh = null;
+      try { fresh = JSON.parse(raw); } catch (e) { return null; }
+      if (!fresh || !fresh.docs || !Object.keys(fresh.docs).length) return null;
+      const old = KEEP.bases.some((b) => b.rev === fresh.rev);          // a stamp already met, on another studio: a tab from before a2.2
+      const was = bothKnew(fresh.seen || {}), theirs = lightOf(fresh.docs);
+      const before = vault.docs, place = { activeDocId: vault.activeDocId, activeSectionId: vault.activeSectionId, viewMode: vault.viewMode };
+      const docs = joinStudios(before, fresh.docs, was, old);
+      vault = Object.assign({}, vault, fresh, place, { docs, seen: Object.assign({}, vault.seen, fresh.seen) });
+      KEEP.raw = raw;
+      KEEP.size = raw.length;
+      remember(fresh, theirs);
+      return { before, ahead: Object.values(docs).some((d) => !theirs.has(d.id) || essayChanged(d, theirs.get(d.id))) || Object.keys(fresh.docs).some((id) => !docs[id]) };
+    }
+    /* what another tab wrote, on this screen: every changed chapter starts a new undo history, the caret stays */
+    function show(news) {
+      if (!news) return;
+      const text = (docs, d, s) => ((docs[d] || {}).sections || {})[s];
+      Object.values(vault.docs).forEach((d) => Object.keys(d.sections).forEach((id) => {
+        if (id !== "cover-main" && text(news.before, d.id, id) !== d.sections[id]) delete HIST.bySection[id];
+      }));
+      let moved = false;
+      if (!vault.docs[vault.activeDocId] || !chapterNames(getActiveDoc()).has(vault.activeSectionId)) {
+        if (!vault.docs[vault.activeDocId]) vault.activeDocId = Object.keys(vault.docs)[0];
+        vault.activeSectionId = flattenSections(getActiveDoc())[0].subId;
+        moved = true;
+      }
+      renderChapterTree();
+      const here = getActiveDoc(), id = vault.activeSectionId, old = news.before[here.id];
+      const pad = document.getElementById("unsaidTextarea"), parked = (here.scratchpads || {})[id] || "";
+      if (pad.value !== parked) {
+        const at = pad.selectionStart;
+        pad.value = parked;
+        pad.setSelectionRange(at, at);
+        updateUnsaidCounter(parked);
+      }
+      if (!moved && old && old.sections[id] === here.sections[id] && restOf(old) === restOf(here)) return;
+      const caret = document.activeElement === surfaceEl() ? caretIndexIn(surfaceEl()) : null;
+      if (vault.viewMode === "full") renderFullEssay();
+      else renderActiveChamber();
+      if (caret !== null) putCaret(caret);
+      whisper("Updated from another tab");
+    }
+    function followOtherTabs() {
+      const follow = () => {
+        const news = catchUp();
+        if (!news) return;
+        show(news);
+        if (news.ahead) saveVault();                /* this tab had something the other one didn't know */
+      };
+      window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) follow(); });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) follow(); });
+    }
+
+    /* ---------- 9. the crash copy ---------- */
+    /* the browser writes its small store to disk late (up to a minute; the health check killed it and the words were gone),
+       so the essay being written also goes to the bigger store, asked onto the disk at once */
+    function liveDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("transcriptus_live", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("essays", { keyPath: "id" });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    let liveOpen = null;
+    async function liveTx(mode, fn) {
+      if (!liveOpen) liveOpen = liveDb();
+      const db = await liveOpen;
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("essays", mode, { durability: "strict" });
+        const req = fn(tx.objectStore("essays"));
+        tx.oncomplete = () => resolve(req && req.result);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+    /* a breath after the last letter, and at least every few seconds while he writes on */
+    function keepLive() {
+      const now = Date.now();
+      KEEP.liveIds.add(getActiveDoc().id);
+      if (!KEEP.liveSince) KEEP.liveSince = now;
+      clearTimeout(KEEP.liveT);
+      KEEP.liveT = setTimeout(writeLive, Math.max(0, Math.min(A20.LIVE_REST, KEEP.liveSince + A20.LIVE_LONGEST - now)));
+    }
+    function writeLive() {
+      clearTimeout(KEEP.liveT);
+      if (!KEEP.liveSince) return;
+      KEEP.liveSince = 0;
+      const docs = [...KEEP.liveIds].map((id) => vault.docs[id]).filter(Boolean), at = Date.now();
+      KEEP.liveIds.clear();
+      const seen = Object.assign({}, vault.seen, { [TAB]: KEEP.count + (KEEP.typedT ? 0.5 : 0) });      // half: words that still wait for their save
+      const put = (s) => docs.map((doc) => s.put({ id: doc.id + "/" + TAB, at, tab: TAB, seen, doc })).pop();
+      liveTx("readwrite", put).catch(() => {
+        liveOpen = null;                        /* the phone drops the connection in the background: once more on a new one */
+        return liveTx("readwrite", put).catch(() => { liveOpen = null; });
+      });
+    }
+    /* on opening: words the studio on disk doesn't hold come back. Told by whose saves each one holds, never by the clock:
+       - the studio holds that copy's save: nothing to do
+       - the copy holds everything the studio does, and more: its words are the newer ones
+       - each has something the other lacks: both are kept
+       The copies stay for two days: the browser may take up to a minute to put the studio itself on disk */
+    async function bringBackLive() {
+      let copies = [];
+      try { copies = (await liveTx("readonly", (s) => s.getAll())) || []; } catch (e) { return; }
+      const sound = copies.filter((c) => c.tab && c.seen && c.doc && c.doc.sections && Array.isArray(c.doc.chapters));
+      /* of the copies of one essay, one that is wholly in another goes */
+      const kept = [];
+      const covers = (o, c) => o.doc.id === c.doc.id && o.seen[c.tab] >= c.seen[c.tab];
+      [...sound].sort((a, b) => b.at - a.at).forEach((c) => {
+        if (kept.some((o) => covers(o, c))) return;
+        kept.splice(0, kept.length, ...kept.filter((o) => !covers(c, o)), c);
+      });
+      const old = (c) => !(Math.abs(Date.now() - c.at) < A20.LIVE_DAYS * 86400000);
+      const missing = kept.filter((c) => c.tab !== TAB && !(KEEP.openedSeen[c.tab] >= c.seen[c.tab])).sort((a, b) => a.at - b.at);
+      const apart = (c) => !holds(c.seen, KEEP.openedSeen);
+      if (missing.some(apart)) await autoSnapshot("before words from a crash came back");
+      show(catchUp());
+      const before = vault.docs, seen = Object.assign({}, vault.seen);
+      missing.forEach((c) => {
+        const mine = vault.docs[c.doc.id], was = (apart(c) ? null : KEEP.opened.get(c.doc.id)) || NOTHING;
+        Object.entries(c.seen).forEach(([tab, n]) => { seen[tab] = Math.max(seen[tab] || 0, n); });
+        vault.docs = Object.assign({}, vault.docs, { [c.doc.id]: mine ? joinEssay(mine, c.doc, was) : c.doc });
+        KEEP.liveIds.add(c.doc.id);
+      });
+      const light = lightOf(before);
+      if (missing.length) {
+        vault.seen = seen;
+        saveVault();
+        if (Object.values(vault.docs).some((d) => !light.has(d.id) || essayChanged(d, light.get(d.id)))) {
+          show({ before });
+          whisper("Words from before it closed are back");
+        }
+      }
+      const done = copies.filter((c) => !kept.includes(c) || old(c));
+      if (done.length) liveTx("readwrite", (s) => done.map((c) => s.delete(c.id)).pop()).catch(() => {});
+    }
+
+    /* ---------- 10. can't be read, full, blocked ---------- */
+    /* the saved studio can't be read: nothing is written over it until a copy of it is proven to be on the shelf */
+    async function keepUnreadableVault(raw) {
+      if (!raw) return;
+      KEEP.hold = true;
+      const now = new Date();
+      const entry = { id: now.getTime(), name: snapName(now) + "_unreadable", at: now.toISOString(), note: "couldn't be read", unread: true, essays: 0, words: 0, list: [], bytes: raw.length, text: raw };
+      try {
+        await shelfPut(entry);
+        if ((await shelfText(entry.id)) !== raw) throw new Error("not proven");
+        KEEP.hold = false;
+        showSaveProblem("unread kept");
+        saveVault();
+      } catch (e) {
+        showSaveProblem("unread", () => saveSnapshotFile(entry).then((how) => {
+          if (how === "cancelled") return;
+          KEEP.hold = false;
+          showSaveProblem(null);
+          saveVault();
+        }));
+      }
+    }
+    /* copies the older versions left beside the studio, which took up its room, move to the shelf */
+    async function shelveOldCopies() {
+      let keys = [];
+      try { keys = Object.keys(localStorage).filter((k) => k === STORAGE_KEY + "_before_import" || k.startsWith(STORAGE_KEY + "_unreadable_")); } catch (e) { return; }
+      for (const key of keys) {
+        const raw = localStorage.getItem(key), now = new Date();
+        if (raw === null) continue;                 /* another tab moved it */
+        const entry = { id: now.getTime() + keys.indexOf(key), name: snapName(now) + "_older_copy", at: now.toISOString(), note: "a copy from before an older import", bytes: raw.length, text: raw };
+        try { entry.list = essayList(parseSnapshotText(raw).vault); } catch (e) { Object.assign(entry, { unread: true, list: [] }); }
+        try {
+          await shelfPut(entry);
+          if ((await shelfText(entry.id)) === raw) localStorage.removeItem(key);
+        } catch (e) { return; }
+      }
+    }
+    const storageBlocked = () => {
+      try { return !window.localStorage; } catch (e) { return true; }
+    };
+    const PROBLEMS = {
+      full: ["Not saved: this browser's room is full. Your text is still on screen.", "Take snapshot"],
+      blocked: ["This browser keeps nothing here after you close it. Your text is on screen.", "Take snapshot"],
+      unread: ["The saved studio couldn't be read and there was no room for a copy, so nothing is saved over it.", "Save it as a file"],
+      "unread kept": ["The saved studio couldn't be read. It is kept as it was, on the shelf in Snapshots.", "Open Snapshots"]
+    };
+    /* one line that stays until it is dealt with, with the way out on it */
+    function showSaveProblem(why, act) {
+      const old = document.getElementById("saveProblem");
+      if (old && old.dataset.why === why) return;
+      if (old) old.remove();
+      document.body.classList.toggle("has-problem", Boolean(why));      // the page steps down, so the line covers nothing
+      if (!why) return;
+      const el = part("div", "save-problem", undefined, document.body);
+      el.id = "saveProblem";
+      el.dataset.why = why;
+      el.setAttribute("role", "alert");
+      part("span", "", PROBLEMS[why][0], el);
+      const go = part("button", "holo-mini-btn", PROBLEMS[why][1], el);
+      const shelf = () => {
+        showSaveProblem(null);
+        document.getElementById("btnOpenSnapshots").click();
+      };
+      document.body.style.setProperty("--problem", el.offsetHeight + 12 + "px");
+      go.onclick = act || (why === "unread kept" ? shelf : () => takeSnapshot());
+    }
+    /* closing the page while the last words aren't saved asks first */
+    function askBeforeLosing() {
+      window.addEventListener("beforeunload", (e) => {
+        if (KEEP.leaving || !(KEEP.failing || KEEP.hold)) return;
+        e.preventDefault();
+        e.returnValue = "";
+      });
+      const leave = () => {
+        flushTyped();
+        writeLive();
+      };
+      window.addEventListener("pagehide", leave);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); });
     }
 
     /* the editions carry the expressive edits and this essay's light */
@@ -4863,6 +5706,7 @@ ${a20ExportCss()}
       syncDocArtworkEverywhere = function (doc) { origSync(doc); refreshSurfaceArt(); relight(); };
       const origSetView = setViewMode;
       setViewMode = function (mode) {
+        if (HIST.timer && HIST.pendingId && vault.viewMode !== "full") historyRecordNow(HIST.pendingId);   // his last words first
         origSetView(mode);
         document.getElementById("btnModeSingle").classList.toggle("is-current", mode !== "full");
         document.getElementById("btnModeFull").classList.toggle("is-current", mode === "full");
@@ -5025,13 +5869,16 @@ ${a20ExportCss()}
         e.target.value = "";
         if (f) loadSnapshotFile(f);
       };
-      /* the a1.8 vault buttons now live on the snapshot shelf; their code is unchanged */
-      document.getElementById("btnExpJson").addEventListener("click", () => snap.classList.remove("is-open"));
+      const load = document.getElementById("loadModal");
+      document.getElementById("btnLoadCancel").onclick = closeLoad;
+      document.getElementById("btnLoadMerge").onclick = () => finishLoad(false);
+      document.getElementById("btnLoadReplace").onclick = () => finishLoad(true);
+      load.addEventListener("click", (e) => { if (e.target === load) closeLoad(); });
 
       /* Esc closes the new panels before it ever means Focus */
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        const mine = [studio, snap].filter((m) => m.classList.contains("is-open"));
+        const mine = [studio, snap, load].filter((m) => m.classList.contains("is-open"));
         if (bar.classList.contains("is-open")) closeFloatBar();
         if (mine.length || insertMenu.classList.contains("is-open")) {
           mine.forEach((m) => m.classList.remove("is-open"));
@@ -5044,6 +5891,11 @@ ${a20ExportCss()}
 
     window.addEventListener("DOMContentLoaded", initStudio);
     window.addEventListener("DOMContentLoaded", initA20);
+    window.addEventListener("DOMContentLoaded", async () => {
+      await bringBackLive();
+      await shelveOldCopies();
+      renderShelf();
+    });
   </script>
   <script>
     /* ==========================================================
@@ -5051,7 +5903,7 @@ ${a20ExportCss()}
        Contents:
          1. the timeline: what happens when, in seconds
          2. drawing: the field, the surface and its cone, the hollow bookends, the transcript line, the caret
-         3. the home: shown on open and whenever a piece is opened or made; gone on "write:"
+         3. the home: shown when the app is opened, never when a piece is picked or made (a2.2); gone on "write:"
          4. the icon: the bookends, T at the head and S at the foot, the lit colon between, under the surface
        You start from underneath the song: the surface lights, its light falls, the hollow T catches it, the name is
        written out and its colon lights last (the speaker label), the S closes the foot. Then it waits for you: the
@@ -5330,7 +6182,13 @@ ${a20ExportCss()}
           if (document.hidden) stop();
           else if (H.open && !H.still && !H.raf) H.raf = requestAnimationFrame(tick);
         });
-        show();
+        /* the studio started over on a loaded or rolled back snapshot: straight to the writing (a2.2) */
+        let straight = null;
+        try { straight = sessionStorage.getItem("ts_straight"); sessionStorage.removeItem("ts_straight"); } catch (e) { /* opens through the home */ }
+        if (straight) {
+          H.el.hidden = true;
+          whisper(straight);
+        } else show();
       }
 
       /* for the checks and the picture sheets: held at a moment (seconds, or "rest"), the loop stopped */

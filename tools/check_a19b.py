@@ -33,6 +33,8 @@ async def main():
         async with async_playwright() as p:
             br = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
             ctx = await br.new_context(viewport={"width": 1904, "height": 901}, accept_downloads=True)
+            # the home covers the page when the app opens (a2.1): these lines are about the page under it
+            await ctx.add_init_script("window.addEventListener('load', () => window.TSHome && window.TSHome.hide(true))")
             page = await ctx.new_page()
             errors = []; page.on("pageerror", lambda e: errors.append(str(e)))
             answers = []
@@ -141,27 +143,7 @@ async def main():
             rec("tab one takes tab two's save", got == "Written in tab two", got)
             await p2.close()
 
-            # --- import: damaged file changes nothing; good file replaces and keeps a copy for Undo
-            before_v = await page.evaluate(f"localStorage.getItem('{KEY}')")
-            bad = json.dumps({"docs": {"x": {"title": "no pages"}}})
-            open("/tmp/bad_vault.json", "w").write(bad)
-            await page.click("#btnOpenExport"); await page.wait_for_timeout(200)
-            await page.set_input_files("#importVaultInput", "/tmp/bad_vault.json"); await page.wait_for_timeout(500)
-            rec("damaged vault file: nothing changed", await page.evaluate(f"localStorage.getItem('{KEY}')") == before_v)
-            good = json.loads(before_v); good["docs"][list(good["docs"])[0]]["title"] = "Imported from phone"
-            open("/tmp/good_vault.json", "w").write(json.dumps(good))
-            answers[:] = []
-            await page.set_input_files("#importVaultInput", "/tmp/good_vault.json"); await page.wait_for_timeout(1500)
-            v = await page.evaluate(f"JSON.parse(localStorage.getItem('{KEY}'))")
-            kept = await page.evaluate(f"!!localStorage.getItem('{KEY}_before_import')")
-            rec("good vault file: imported, the old one kept for Undo", "Imported from phone" in json.dumps(v) and kept)
-
-            # --- an unreadable vault is kept aside before anything writes
-            await page.evaluate(f"localStorage.setItem('{KEY}', '{{broken json')")
-            await page.reload(); await page.wait_for_timeout(1200)
-            side = await page.evaluate(f"Object.keys(localStorage).filter(k => k.startsWith('{KEY}_unreadable_'))")
-            val = await page.evaluate(f"side => localStorage.getItem(side)", side[0]) if side else None
-            rec("unreadable vault: its text is kept aside, untouched", val == "{broken json", side)
+            # (vault files and an unreadable studio are proven in check_a22.py since a2.2)
 
             rec("zero page errors", not errors, " | ".join(errors))
             await page.screenshot(path="/tmp/a19b_window.png")

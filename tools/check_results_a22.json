@@ -1,0 +1,537 @@
+[
+ {
+  "check": "load: the window opens and says what would change, with the words on both sides",
+  "result": "PASS",
+  "note": "Gravituum | here 0 · file 80 words | new, comes in | The Push&Pull, Glitches, and the Shrouded Guardian | here 150 · file 0 words | empty in the file, yours stays"
+ },
+ {
+  "check": "load: it names what Replace all would remove",
+  "result": "PASS",
+  "note": "Replace all would remove in \"The Push&Pull, Glitches, and the Shrouded Guardian\": Introduction, its lyrics and their times."
+ },
+ {
+  "check": "load: nothing is changed before he presses",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "merge: an empty 22hrs never goes over the written one (his 6 Dec loss)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "merge: the new essay comes in whole",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "merge: straight back to the writing, no home, and it says so",
+  "result": "PASS",
+  "note": "Merged: TranscriptuS_2026-12-06_0117.json"
+ },
+ {
+  "check": "merge: a snapshot of before is on the shelf, labelled",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "load: a chapter written on both sides asks, and starts on keep both",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian | here 150 · file 52 words | filled from the file: Exposure | comes in: 1 Unsaid line | Introduction: written on both sides | keep this one (150 words) | take the file's (40 words) | keep both, the file's under yours | Gravituum | here 80 · file 0 w"
+ },
+ {
+  "check": "merge: keep both holds both texts",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "merge: an empty chapter is filled from the file, Unsaid lines come along",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "load: a chapter that only grew in the file starts on the file's",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "merge: his pick is what happens (keep this one)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "load: a file with nothing new says so and Merge rests",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "load: the same words with other highlights ask too, and a different title is named as staying",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian | here 201 · file 201 words | differs, yours stays: title | Exposure: the same words, styled differently | keep this one's highlights and looks | take the file's | Gravituum | here 80 · file 0 words | not in the file, stays"
+ },
+ {
+  "check": "merge: the highlight comes in, the words stay once",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "load: different pictures start on keep both",
+  "result": "PASS",
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian | here 204 · file 206 words | comes in: \"Only in the file\", 1 Unsaid line | He&I: written on both sides | keep this one (2 words) | take the file's (2 words) | keep both, the file's under yours | The Clutch of Fidgets: written on both sides | keep t"
+ },
+ {
+  "check": "load: Unsaid lines and an empty new topic are named as coming in",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "load: Replace all names the Unsaid line it would remove",
+  "result": "PASS",
+  "note": "Replace all would remove in \"The Push&Pull, Glitches, and the Shrouded Guardian\": He&I, The Clutch of Fidgets, 2 Unsaid lines; all of \"Gravituum\" (80 words)."
+ },
+ {
+  "check": "merge: what was written while the window was open stays",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "merge: both pictures are there, both Unsaid lines, and the new topic",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "replace all: asks again and names the loss; no keeps everything",
+  "result": "PASS",
+  "note": "[('confirm', 'Replace all removes all of \"Gravituum\" (80 words) from this device.\\n\\nA snapshot of now is kept on the shelf first. Replace?')]"
+ },
+ {
+  "check": "replace all: the file becomes the studio",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "replace all: what it removed is on the shelf",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "roll back: the removed essay is back",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "roll back: straight to the writing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "loading: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "outside: a wrong file is refused and nothing changes",
+  "result": "PASS",
+  "note": "That file isn't a TranscriptuS snapshot or vault"
+ },
+ {
+  "check": "outside: not a file of words at all is refused and nothing changes",
+  "result": "PASS",
+  "note": "That file isn't a TranscriptuS snapshot or vault"
+ },
+ {
+  "check": "outside: a damaged one is refused and nothing changes",
+  "result": "PASS",
+  "note": "That file is damaged (an essay is missing its pages). Nothing was changed."
+ },
+ {
+  "check": "outside: nothing inside a file can run or call out; its words and bold stay",
+  "result": "PASS",
+  "note": "<div>hello [a picture that can't be shown]<a>link</a><b style=\"color: red; background-color: transparent\">bold</b></div>"
+ },
+ {
+  "check": "outside: a chapter with a made-up id is refused",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "outside: a chapter with a made-up id is refused",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "outside: tables, right-to-left and odd pictures stay; words never run together",
+  "result": "PASS",
+  "note": "<div>alpha</div><div>beta</div><table><tbody><tr><td>left</td><td>right</td></tr></tbody></table><p dir=\"rtl\">x</p><img src=\"data:image/heic;base64,AAAA\">"
+ },
+ {
+  "check": "outside: lyrics keep their times, broken lines go",
+  "result": "PASS",
+  "note": "{'title': '5', 'lyrics': [{'line': 'sung', 't': '1:48'}], 'len': 0}"
+ },
+ {
+  "check": "outside: the studio opens again after an odd file",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "outside: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "by itself: a snapshot is taken while he writes, labelled",
+  "result": "PASS",
+  "note": "[{'note': 'by itself, every hour', 'words': 1, 'auto': True, 'unread': False, 'list': [{'id': 'essay-22hrs', 'title': 'The Push&Pull, Glitches, and the Shrouded Guardian', 'words': 1}], 'bytes': 4979}]"
+ },
+ {
+  "check": "by itself: not again within the hour",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "by itself: again once the hour is over",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "by hand: one press, one dated file with the whole studio",
+  "result": "PASS",
+  "note": "TranscriptuS_2026-12-23_0255.json"
+ },
+ {
+  "check": "shelf: thirty emptier ones later, the fullest copy is still there",
+  "result": "PASS",
+  "note": "25 kept, fullest 34 words"
+ },
+ {
+  "check": "shelf: the words are readable as words",
+  "result": "PASS",
+  "note": "1 word"
+ },
+ {
+  "check": "shelf: every row says the words per essay and why it was taken",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the home stays closed when a piece is made",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "the home stays closed when a piece is picked",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "delete pressed twice takes one topic, never its neighbour",
+  "result": "PASS",
+  "note": "['Closing Wordsmith', 'one', 'three']"
+ },
+ {
+  "check": "two deletes at once never leave the studio without a piece",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "deleting a piece: a snapshot first, then it goes",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "vault: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "undo: one chapter's text never lands in another",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "redo: his words are back",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "two tabs: each keeps its own place",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "two tabs: both texts are kept, each in its own chapter",
+  "result": "PASS",
+  "note": "['from A more', 'from B']"
+ },
+ {
+  "check": "two tabs: one that slept never writes its old copy over the newer one",
+  "result": "PASS",
+  "note": "['from A more again', 'from Bfrom B and more from B']"
+ },
+ {
+  "check": "two tabs: Unsaid lines from both are kept",
+  "result": "PASS",
+  "note": "a line\nb line"
+ },
+ {
+  "check": "two tabs: a save made from an old copy can't take newer words away, and its own news stays",
+  "result": "PASS",
+  "note": "written meanwhile and more"
+ },
+ {
+  "check": "a late signal with an older save changes nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "two tabs: undoing one letter leaves the other tab's page",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "full in one tab, the other one saves: the words on screen stay",
+  "result": "PASS",
+  "note": "['kept so far and only on screen', 'from the other tab', 'closing-main', 'unsaid-main', 'from the other tab']"
+ },
+ {
+  "check": "and are saved once there is room, beside the other tab's",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "two tabs: at rest they don't keep saving at each other",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "three tabs: the one that missed a save doesn't undo it",
+  "result": "PASS",
+  "note": "['only B wrote this', 'from C']"
+ },
+ {
+  "check": "two tabs: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "full: it says so where he is looking, with a way out on it",
+  "result": "PASS",
+  "note": "Not saved: this browser's room is full. Your text is still on screen.\nTake snapshot"
+ },
+ {
+  "check": "full: the line covers no tool and no writing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "full: that button hands over every word",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "full: closing asks first",
+  "result": "PASS",
+  "note": "[('beforeunload', '')]"
+ },
+ {
+  "check": "full: even then the words are back after a reload",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "full: once there is room the line goes and it is saved",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "blocked: the studio opens and writes, and says that nothing is kept",
+  "result": "PASS",
+  "note": "This browser keeps nothing here after you close it. Your text is on screen.\nTake snapshot"
+ },
+ {
+  "check": "blocked: the snapshot file still comes out",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "blocked: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "unreadable, 3,000 characters: the original is on the shelf, whole, before anything is written over it",
+  "result": "PASS",
+  "note": "3025 of 3025"
+ },
+ {
+  "check": "unreadable: it says so, truthfully",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "unreadable, 3,000,000 characters: the original is on the shelf, whole, before anything is written over it",
+  "result": "PASS",
+  "note": "3000025 of 3000025"
+ },
+ {
+  "check": "unreadable: it says so, truthfully",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "unreadable and no shelf: the original stays untouched",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "unreadable and no shelf: the button saves it as a file, then writing is kept again",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "older copies: what an old import left behind moves to the shelf and frees its room",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "shelf: the snapshots from a2.1 are all there, with their text",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "crash: a quick second reload doesn't lose the crash copy",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "crash: words typed before it is read stay too",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "crash: a brand new essay comes back",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "crash: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "a tab still on a2.1 beside this one: its words are kept",
+  "result": "PASS",
+  "note": "typed in the old tab"
+ },
+ {
+  "check": "undo: the caret comes back to its own line",
+  "result": "PASS",
+  "note": "'first line\\nsecond line'"
+ },
+ {
+  "check": "a clock that was ahead doesn't stop the hourly snapshots",
+  "result": "PASS",
+  "note": "[1, 2]"
+ },
+ {
+  "check": "load: a longer text without his highlights never replaces them by default",
+  "result": "PASS",
+  "note": "Replace all would remove in \"The Push&Pull, Glitches, and the Shrouded Guardian\": highlights and looks in He&I."
+ },
+ {
+  "check": "load: a 22hrs with his own cover line counts as his",
+  "result": "PASS",
+  "note": "Replace all would remove all of \"The Push&Pull, Glitches, and the Shrouded Guardian\" (0 words)."
+ },
+ {
+  "check": "a topic deleted here while words for it wait there: the words and their topic stay",
+  "result": "PASS",
+  "note": "two words my unsaved page"
+ },
+ {
+  "check": "title and lyrics from one tab, a new topic name from the other: all kept",
+  "result": "PASS",
+  "note": "['Titled here', [{'t': '0:01', 'line': 'typed here'}], 'Renamed there']"
+ },
+ {
+  "check": "second review: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "full storage, reopened four times: the chapter is there once, as he left it",
+  "result": "PASS",
+  "note": "one words ending3"
+ },
+ {
+  "check": "an old crash copy never replaces newer writing",
+  "result": "PASS",
+  "note": "session one. a whole page."
+ },
+ {
+  "check": "heavy: typing doesn't write the whole studio at every letter",
+  "result": "PASS",
+  "note": "7 ms a letter here"
+ },
+ {
+  "check": "heavy: and it is all saved a moment later",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "heavy: leaving right after a letter loses nothing",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "heavy: new topics stay through reloads (a late signal used to undo them)",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "heavy: the shelf opens without reading the studios on it",
+  "result": "PASS",
+  "note": "4 ms"
+ },
+ {
+  "check": "phone: every part of the load window is on screen, pressable, nothing cut",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone: merge keeps his words and brings the essay in",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "check": "phone: every part of the shelf is on screen, pressable, nothing cut",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone: the not-saved line covers no tool and no writing",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "phone: zero page errors",
+  "result": "PASS",
+  "note": "[]"
+ },
+ {
+  "check": "crash: killed 2 s after the last word, every word is back",
+  "result": "PASS",
+  "note": "words right before the power went"
+ },
+ {
+  "check": "crash: killed 5 s after the last word, every word is back",
+  "result": "PASS",
+  "note": "words right before the power went"
+ },
+ {
+  "check": "crash: killed 2 s after the last word, and a reload, every word is back",
+  "result": "PASS",
+  "note": "words right before the power went"
+ }
+]

@@ -30,7 +30,7 @@
   "note": ""
  },
  {
-  "check": "home: opening a piece goes through its home",
+  "check": "home: picking a piece goes straight to the page (his ruling, 23 Dec)",
   "result": "PASS",
   "note": ""
  },
@@ -47,7 +47,7 @@
  {
   "check": "version is the build's own (a2.x)",
   "result": "PASS",
-  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.1"
+  "note": "The Push&Pull, Glitches, and the Shrouded Guardian - TranscriptuS: Verum Simulacrum a2.2"
  },
  {
   "check": "vault key unchanged",
@@ -57,7 +57,7 @@
  {
   "check": "calm: no work at rest",
   "result": "PASS",
-  "note": "0.019 s per 2.5 s"
+  "note": "0.001 s per 2.5 s"
  },
  {
   "check": "calm: no animations running at rest",
@@ -277,7 +277,7 @@
  {
   "check": "Take snapshot: one dated file",
   "result": "PASS",
-  "note": "TranscriptuS_2026-12-07_1503.json"
+  "note": "TranscriptuS_2026-12-23_0254.json"
  },
  {
   "check": "the file is the whole studio (every essay, settings)",
@@ -290,9 +290,9 @@
   "note": ""
  },
  {
-  "check": "the shelf keeps it",
+  "check": "the shelf keeps it (beside the ones taken by itself)",
   "result": "PASS",
-  "note": "1"
+  "note": "2"
  },
  {
   "check": "Roll back: the studio is as it was",
@@ -302,7 +302,7 @@
  {
   "check": "rolling back kept a snapshot of 'now' first",
   "result": "PASS",
-  "note": "today 15:03 · 1 essay · 41 words · 5 KB · before roll back|today 15:03 · 1 essay · 41 words · 5 KB"
+  "note": "today 02:54 · before roll back|today 02:54 · taken by you|today 02:54 · by itself, every hour"
  },
  {
   "check": "Load snapshot: the other device's studio opens",
@@ -320,7 +320,7 @@
   "note": ""
  },
  {
-  "check": "the shelf keeps the last 12",
+  "check": "the shelf keeps the last 12 taken by hand (and the fullest copies)",
   "result": "PASS",
   "note": "12"
  },
